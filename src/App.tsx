@@ -1,0 +1,193 @@
+import { useState, useEffect } from 'react';
+import { AuthProvider, useAuth } from './contexts/AuthContext';
+import ProtectedRoute from './components/ProtectedRoute';
+import LandingPage from './pages/LandingPage';
+import SignUp from './pages/SignUp';
+import Login from './pages/Login';
+import Dashboard from './pages/Dashboard';
+import RevenueAuditor from './pages/RevenueAuditor';
+import ResultsPage from './pages/ResultsPage';
+import TestPage from './pages/TestPage';
+import TestGPTVision from './pages/TestGPTVision';
+import PermitPredictor from './pages/PermitPredictor';
+import PermitPredictorResults from './pages/PermitPredictorResults';
+import Pricing from './pages/Pricing';
+import DiagnosticTest from './pages/DiagnosticTest';
+import ButtonTest from './pages/ButtonTest';
+
+type View = 'landing' | 'signup' | 'login' | 'dashboard' | 'revenue-auditor' | 'results' | 'test' | 'test-gpt-vision' | 'permit-predictor' | 'permit-predictor-results' | 'pricing' | 'diagnostic' | 'button-test';
+
+interface AppState {
+  view: View;
+  analysisId?: string;
+  predictionId?: string;
+}
+
+function AppContent() {
+  const [appState, setAppState] = useState<AppState>(() => {
+    const path = window.location.pathname;
+    const params = new URLSearchParams(window.location.search);
+
+    if (path === '/login' || params.get('confirmed') === 'true') {
+      return { view: 'login' };
+    }
+    if (path === '/signup') {
+      return { view: 'signup' };
+    }
+    if (path === '/test') {
+      return { view: 'test' };
+    }
+    if (path === '/test-gpt-vision') {
+      return { view: 'test-gpt-vision' };
+    }
+    if (path === '/pricing') {
+      return { view: 'pricing' };
+    }
+    if (path === '/diagnostic') {
+      return { view: 'diagnostic' };
+    }
+    if (path === '/button-test') {
+      return { view: 'button-test' };
+    }
+    if (path === '/permit-predictor') {
+      return { view: 'permit-predictor' };
+    }
+    if (path.startsWith('/permit-predictor/results/')) {
+      const predictionId = path.split('/').pop();
+      return { view: 'permit-predictor-results', predictionId };
+    }
+    return { view: 'landing' };
+  });
+  const { user, loading } = useAuth();
+
+  useEffect(() => {
+    const handlePopState = () => {
+      const path = window.location.pathname;
+      if (path === '/login') {
+        setAppState({ view: 'login' });
+      } else if (path === '/signup') {
+        setAppState({ view: 'signup' });
+      } else if (path === '/pricing') {
+        setAppState({ view: 'pricing' });
+      } else {
+        setAppState({ view: 'landing' });
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#FF6B35] mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (user) {
+    if (appState.view === 'revenue-auditor') {
+      return (
+        <RevenueAuditor
+          onBack={() => setAppState({ view: 'dashboard' })}
+          onNavigateToResults={(analysisId) => setAppState({ view: 'results', analysisId })}
+        />
+      );
+    }
+    if (appState.view === 'results' && appState.analysisId) {
+      return (
+        <ResultsPage
+          analysisId={appState.analysisId}
+          onBack={() => setAppState({ view: 'dashboard' })}
+        />
+      );
+    }
+    if (appState.view === 'permit-predictor') {
+      return <PermitPredictor />;
+    }
+    if (appState.view === 'permit-predictor-results' && appState.predictionId) {
+      return <PermitPredictorResults />;
+    }
+    return <Dashboard onNavigateToRevenueAuditor={() => setAppState({ view: 'revenue-auditor' })} />;
+  }
+
+  if (appState.view === 'signup') {
+    return <SignUp onNavigateToLogin={() => {
+      window.history.pushState({}, '', '/login');
+      setAppState({ view: 'login' });
+    }} />;
+  }
+
+  if (appState.view === 'login') {
+    return <Login onNavigateToSignUp={() => {
+      window.history.pushState({}, '', '/signup');
+      setAppState({ view: 'signup' });
+    }} />;
+  }
+
+  if (appState.view === 'test') {
+    return <TestPage />;
+  }
+
+  if (appState.view === 'test-gpt-vision') {
+    return <TestGPTVision onBack={() => setAppState({ view: 'test' })} />;
+  }
+
+  if (appState.view === 'pricing') {
+    return <Pricing />;
+  }
+
+  if (appState.view === 'diagnostic') {
+    return <DiagnosticTest />;
+  }
+
+  if (appState.view === 'button-test') {
+    return <ButtonTest />;
+  }
+
+  return (
+    <div className="min-h-screen bg-white">
+      <div className="fixed top-4 right-4 z-50 flex gap-3">
+        <button
+          onClick={() => setAppState({ view: 'test' })}
+          className="px-4 py-2 bg-gray-600 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition hover:bg-gray-700 text-sm"
+        >
+          Test
+        </button>
+        <button
+          onClick={() => {
+            window.history.pushState({}, '', '/login');
+            setAppState({ view: 'login' });
+          }}
+          className="px-6 py-2 bg-white text-[#FF6B35] font-semibold rounded-lg shadow-lg hover:shadow-xl transition border-2 border-[#FF6B35]"
+        >
+          Login
+        </button>
+        <button
+          onClick={() => {
+            window.history.pushState({}, '', '/signup');
+            setAppState({ view: 'signup' });
+          }}
+          className="px-6 py-2 bg-[#FF6B35] text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition hover:bg-[#ff5722]"
+        >
+          Sign Up
+        </button>
+      </div>
+      <LandingPage />
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
+  );
+}
+
+export default App;
