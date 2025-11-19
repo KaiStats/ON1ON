@@ -177,7 +177,24 @@ function AppContent() {
           Sign Up
         </button>
       </div>
-      <LandingPage />
+      <LandingPage
+        onNavigateToRevenueAuditor={() => {
+          window.history.pushState({}, '', '/signup');
+          setAppState({ view: 'signup' });
+        }}
+        onNavigateToPermitPredictor={() => {
+          window.history.pushState({}, '', '/signup');
+          setAppState({ view: 'signup' });
+        }}
+        onNavigateToPricing={() => {
+          window.history.pushState({}, '', '/pricing');
+          setAppState({ view: 'pricing' });
+        }}
+        onNavigateToSignUp={() => {
+          window.history.pushState({}, '', '/signup');
+          setAppState({ view: 'signup' });
+        }}
+      />
     </div>
   );
 }

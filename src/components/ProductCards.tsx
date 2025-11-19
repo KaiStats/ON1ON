@@ -6,9 +6,10 @@ interface ProductCardProps {
   headline: string;
   bullets: string[];
   buttonText: string;
+  onClick?: () => void;
 }
 
-function ProductCard({ icon, price, headline, bullets, buttonText }: ProductCardProps) {
+function ProductCard({ icon, price, headline, bullets, buttonText, onClick }: ProductCardProps) {
   return (
     <div className="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-shadow border border-gray-100">
       <div className="flex items-center justify-between mb-6">
@@ -29,14 +30,27 @@ function ProductCard({ icon, price, headline, bullets, buttonText }: ProductCard
         ))}
       </ul>
 
-      <button className="w-full bg-[#FF6B35] hover:bg-[#FF5722] text-white font-semibold py-4 px-6 rounded-xl transition-colors text-lg">
+      <button
+        onClick={onClick}
+        className="w-full bg-[#FF6B35] hover:bg-[#FF5722] text-white font-semibold py-4 px-6 rounded-xl transition-colors text-lg"
+      >
         {buttonText}
       </button>
     </div>
   );
 }
 
-export default function ProductCards() {
+interface ProductCardsProps {
+  onNavigateToRevenueAuditor?: () => void;
+  onNavigateToPermitPredictor?: () => void;
+  onNavigateToPricing?: () => void;
+}
+
+export default function ProductCards({
+  onNavigateToRevenueAuditor,
+  onNavigateToPermitPredictor,
+  onNavigateToPricing
+}: ProductCardsProps) {
   const products = [
     {
       icon: <DollarSign size={40} />,
@@ -47,7 +61,8 @@ export default function ProductCards() {
         'AI finds $5K-$15K in lost revenue',
         'Get specific fixes (costs $0-$500 each)'
       ],
-      buttonText: 'Scan My Truck →'
+      buttonText: 'Scan My Truck →',
+      onClick: onNavigateToRevenueAuditor
     },
     {
       icon: <Target size={40} />,
@@ -58,7 +73,8 @@ export default function ProductCards() {
         'Know your odds BEFORE applying',
         'Save $300+ in rejection fees'
       ],
-      buttonText: 'Check My Odds →'
+      buttonText: 'Check My Odds →',
+      onClick: onNavigateToPermitPredictor
     },
     {
       icon: <FileText size={40} />,
@@ -69,7 +85,8 @@ export default function ProductCards() {
         'Auto-generate applications',
         'Life is Beautiful, EDC, Punk Rock Bowling'
       ],
-      buttonText: 'See Events →'
+      buttonText: 'See Events →',
+      onClick: onNavigateToPricing
     }
   ];
 

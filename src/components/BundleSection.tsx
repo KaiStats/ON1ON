@@ -1,6 +1,10 @@
 import { Flame, Star } from 'lucide-react';
 
-export default function BundleSection() {
+interface BundleSectionProps {
+  onNavigateToPricing?: () => void;
+}
+
+export default function BundleSection({ onNavigateToPricing }: BundleSectionProps) {
   return (
     <section className="bg-white py-16 px-4">
       <div className="max-w-4xl mx-auto">
@@ -22,7 +26,10 @@ export default function BundleSection() {
           <p className="text-3xl sm:text-4xl font-bold text-[#FFD700] mb-8">
             Save $144!
           </p>
-          <button className="bg-white text-[#FF6B35] hover:bg-gray-100 font-bold py-6 px-16 rounded-xl transition-colors text-2xl shadow-lg">
+          <button
+            onClick={onNavigateToPricing}
+            className="bg-white text-[#FF6B35] hover:bg-gray-100 font-bold py-6 px-16 rounded-xl transition-colors text-2xl shadow-lg"
+          >
             Get The Bundle →
           </button>
           <p className="text-white mt-6 font-semibold text-lg">

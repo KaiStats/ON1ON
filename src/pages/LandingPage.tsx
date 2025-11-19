@@ -7,13 +7,29 @@ import Testimonials from '../components/Testimonials';
 import FAQ from '../components/FAQ';
 import Footer from '../components/Footer';
 
-export default function LandingPage() {
+interface LandingPageProps {
+  onNavigateToRevenueAuditor?: () => void;
+  onNavigateToPermitPredictor?: () => void;
+  onNavigateToPricing?: () => void;
+  onNavigateToSignUp?: () => void;
+}
+
+export default function LandingPage({
+  onNavigateToRevenueAuditor,
+  onNavigateToPermitPredictor,
+  onNavigateToPricing,
+  onNavigateToSignUp
+}: LandingPageProps) {
   return (
     <>
       <Hero />
       <TrustBadge />
-      <ProductCards />
-      <BundleSection />
+      <ProductCards
+        onNavigateToRevenueAuditor={onNavigateToRevenueAuditor}
+        onNavigateToPermitPredictor={onNavigateToPermitPredictor}
+        onNavigateToPricing={onNavigateToPricing}
+      />
+      <BundleSection onNavigateToPricing={onNavigateToPricing} />
       <SocialProof />
       <Testimonials />
       <FAQ />
