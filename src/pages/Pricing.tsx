@@ -125,10 +125,10 @@ const Pricing: React.FC = () => {
     },
     {
       key: 'eventBlueprint',
-      badge: 'Coming Soon',
-      badgeColor: 'bg-gray-500',
-      icon: <FileText className="w-8 h-8 text-gray-600" />,
-      iconBg: 'bg-gray-100',
+      badge: 'Save Time & Money',
+      badgeColor: 'bg-purple-500',
+      icon: <FileText className="w-8 h-8 text-purple-600" />,
+      iconBg: 'bg-purple-100',
       title: 'Event Blueprint',
       price: PRODUCT_PRICES.eventBlueprint.price,
       description: PRODUCT_PRICES.eventBlueprint.description,
@@ -139,8 +139,8 @@ const Pricing: React.FC = () => {
         'Generate in 30 seconds',
       ],
       buttonText: 'Get Access',
-      buttonColor: 'bg-gray-400 cursor-not-allowed',
-      disabled: true,
+      buttonColor: 'bg-purple-600 hover:bg-purple-700',
+      disabled: false,
     },
   ];
 
