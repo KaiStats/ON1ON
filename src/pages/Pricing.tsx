@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import {
   Check,
   ArrowRight,
@@ -26,7 +25,6 @@ interface ProductOwnership {
 }
 
 const Pricing: React.FC = () => {
-  const navigate = useNavigate();
   const { user } = useAuth();
   const [ownership, setOwnership] = useState<ProductOwnership>({
     revenueAuditor: false,
@@ -65,7 +63,7 @@ const Pricing: React.FC = () => {
 
   const handlePurchase = async (productKey: string) => {
     if (!user) {
-      navigate(`/signup?redirect=/pricing`);
+      window.location.href = '/signup?redirect=/pricing';
       return;
     }
 
