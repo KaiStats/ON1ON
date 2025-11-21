@@ -3,6 +3,7 @@ import WhereYourMoneyGoes from '../components/WhereYourMoneyGoes';
 import TrustBadge from '../components/TrustBadge';
 import HowSISavesYouMoney from '../components/HowSISavesYouMoney';
 import WhatIsSI from '../components/WhatIsSI';
+import StartFreeDashboard from '../components/StartFreeDashboard';
 import ProductCards from '../components/ProductCards';
 import BundleSection from '../components/BundleSection';
 import SocialProof from '../components/SocialProof';
@@ -34,6 +35,7 @@ export default function LandingPage({
         onNavigateToPricing={onNavigateToPricing}
       />
       <WhatIsSI onStartAudit={onNavigateToSignUp} />
+      <StartFreeDashboard onNavigateToSignUp={onNavigateToSignUp} />
       <SocialProof />
       <Testimonials />
       <FAQ />
