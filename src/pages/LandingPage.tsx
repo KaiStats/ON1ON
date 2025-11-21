@@ -1,4 +1,5 @@
 import Hero from '../components/Hero';
+import WhereYourMoneyGoes from '../components/WhereYourMoneyGoes';
 import TrustBadge from '../components/TrustBadge';
 import ProductCards from '../components/ProductCards';
 import BundleSection from '../components/BundleSection';
@@ -23,6 +24,7 @@ export default function LandingPage({
   return (
     <>
       <Hero />
+      <WhereYourMoneyGoes onStartAudit={onNavigateToSignUp} />
       <TrustBadge />
       <ProductCards
         onNavigateToRevenueAuditor={onNavigateToRevenueAuditor}
