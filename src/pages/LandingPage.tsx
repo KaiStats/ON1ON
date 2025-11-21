@@ -1,6 +1,7 @@
 import Hero from '../components/Hero';
 import WhereYourMoneyGoes from '../components/WhereYourMoneyGoes';
 import TrustBadge from '../components/TrustBadge';
+import HowSISavesYouMoney from '../components/HowSISavesYouMoney';
 import ProductCards from '../components/ProductCards';
 import BundleSection from '../components/BundleSection';
 import SocialProof from '../components/SocialProof';
@@ -26,12 +27,11 @@ export default function LandingPage({
       <Hero />
       <WhereYourMoneyGoes onStartAudit={onNavigateToSignUp} />
       <TrustBadge />
-      <ProductCards
+      <HowSISavesYouMoney
         onNavigateToRevenueAuditor={onNavigateToRevenueAuditor}
         onNavigateToPermitPredictor={onNavigateToPermitPredictor}
         onNavigateToPricing={onNavigateToPricing}
       />
-      <BundleSection onNavigateToPricing={onNavigateToPricing} />
       <SocialProof />
       <Testimonials />
       <FAQ />
