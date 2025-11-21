@@ -32,7 +32,6 @@ Deno.serve(async (req: Request) => {
 
     const supabase = Supabase.createClient(supabaseUrl, supabaseServiceKey);
 
-    // Get alerts that need to be sent
     const now = new Date().toISOString();
     const { data: alerts, error: alertsError } = await supabase
       .from("si_alerts")
@@ -52,7 +51,6 @@ Deno.serve(async (req: Request) => {
     const notificationsSent = [];
     const notificationsFailed = [];
 
-    // Process each alert
     for (const alert of alerts || []) {
       try {
         const settings = alert.user_preferences?.notification_settings || {
@@ -61,7 +59,6 @@ Deno.serve(async (req: Request) => {
           sms: false,
         };
 
-        // Get user email
         const { data: userData, error: userError } = await supabase.auth.admin.getUserById(
           alert.user_id
         );
@@ -73,7 +70,6 @@ Deno.serve(async (req: Request) => {
 
         const userEmail = userData.user.email;
 
-        // Send notifications based on user preferences
         if (settings.email && userEmail) {
           await sendEmailNotification(alert, userEmail);
         }
@@ -82,7 +78,6 @@ Deno.serve(async (req: Request) => {
           await sendPushNotification(alert, alert.user_id);
         }
 
-        // Update alert as notified
         const { error: updateError } = await supabase
           .from("si_alerts")
           .update({
@@ -146,77 +141,178 @@ Deno.serve(async (req: Request) => {
 });
 
 /**
- * Send email notification
+ * Send email notification via SendGrid
  */
 async function sendEmailNotification(alert: any, userEmail: string) {
-  // In production, integrate with email service (SendGrid, AWS SES, etc.)
-  console.log(`📧 Email notification sent to ${userEmail}:`);
-  console.log(`   Subject: ${alert.title}`);
-  console.log(`   Message: ${alert.message}`);
+  const sendgridApiKey = Deno.env.get('SENDGRID_API_KEY');
 
-  // Example structure for email integration:
-  /*
-  const emailData = {
-    to: userEmail,
-    from: 'alerts@on1on.live',
-    subject: `[${alert.severity.toUpperCase()}] ${alert.title}`,
-    html: `
-      <h2>${alert.title}</h2>
-      <p>${alert.message}</p>
-      ${alert.action_required ? `<p><strong>Action Required:</strong> ${alert.action_required}</p>` : ''}
-      ${alert.action_url ? `<p><a href="https://on1on.live${alert.action_url}">Take Action</a></p>` : ''}
-      <hr>
-      <p><small>Trigger Date: ${new Date(alert.trigger_date).toLocaleString()}</small></p>
-    `,
-  };
+  if (!sendgridApiKey) {
+    console.error('SendGrid API key not configured');
+    return false;
+  }
 
-  await fetch('https://api.sendgrid.com/v3/mail/send', {
-    method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${Deno.env.get('SENDGRID_API_KEY')}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(emailData),
-  });
-  */
+  try {
+    const severityColor = alert.severity === 'critical' ? '#dc2626' :
+                         alert.severity === 'high' ? '#ea580c' :
+                         alert.severity === 'medium' ? '#ca8a04' : '#16a34a';
 
-  return true;
+    const emailData = {
+      personalizations: [{
+        to: [{ email: userEmail }],
+        subject: `[${alert.severity.toUpperCase()}] ${alert.title}`,
+      }],
+      from: {
+        email: 'alerts@on1on.live',
+        name: 'ON1ON Alerts'
+      },
+      content: [{
+        type: 'text/html',
+        value: `
+          <!DOCTYPE html>
+          <html>
+            <head>
+              <style>
+                body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+                .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+                .header { background-color: ${severityColor}; color: white; padding: 20px; border-radius: 8px 8px 0 0; }
+                .content { background-color: #f9fafb; padding: 30px; border-radius: 0 0 8px 8px; }
+                .alert-title { margin: 0; font-size: 24px; }
+                .alert-message { margin: 20px 0; font-size: 16px; }
+                .action-box { background-color: white; padding: 20px; border-left: 4px solid ${severityColor}; margin: 20px 0; }
+                .button { display: inline-block; background-color: ${severityColor}; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; }
+                .footer { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; color: #6b7280; font-size: 14px; }
+              </style>
+            </head>
+            <body>
+              <div class="container">
+                <div class="header">
+                  <h1 class="alert-title">${alert.title}</h1>
+                </div>
+                <div class="content">
+                  <p class="alert-message">${alert.message}</p>
+
+                  ${alert.action_required ? `
+                    <div class="action-box">
+                      <strong>Action Required:</strong>
+                      <p>${alert.action_required}</p>
+                      ${alert.action_url ? `<a href="https://on1on.live${alert.action_url}" class="button">Take Action Now</a>` : ''}
+                    </div>
+                  ` : ''}
+
+                  ${alert.estimated_revenue ? `
+                    <p><strong>Estimated Revenue Impact:</strong> $${alert.estimated_revenue.toLocaleString()}</p>
+                  ` : ''}
+
+                  <div class="footer">
+                    <p>Triggered: ${new Date(alert.trigger_date).toLocaleString()}</p>
+                    <p>You're receiving this because you have S.I. monitoring enabled.</p>
+                    <p><a href="https://on1on.live/si-dashboard">View in Dashboard</a></p>
+                  </div>
+                </div>
+              </div>
+            </body>
+          </html>
+        `,
+      }],
+    };
+
+    const response = await fetch('https://api.sendgrid.com/v3/mail/send', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${sendgridApiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(emailData),
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('SendGrid API error:', response.status, errorText);
+      return false;
+    }
+
+    console.log(`✅ Email notification sent to ${userEmail}: ${alert.title}`);
+    return true;
+  } catch (error) {
+    console.error('Error sending email notification:', error);
+    return false;
+  }
 }
 
 /**
- * Send push notification
+ * Send push notification via OneSignal
  */
 async function sendPushNotification(alert: any, userId: string) {
-  // In production, integrate with push notification service (Firebase, OneSignal, etc.)
-  console.log(`🔔 Push notification sent to user ${userId}:`);
-  console.log(`   Title: ${alert.title}`);
-  console.log(`   Body: ${alert.message.substring(0, 100)}...`);
+  const oneSignalApiKey = Deno.env.get('ONESIGNAL_API_KEY');
 
-  // Example structure for push notification:
-  /*
-  const pushData = {
-    user_id: userId,
-    notification: {
-      title: alert.title,
-      body: alert.message,
+  if (!oneSignalApiKey) {
+    console.error('OneSignal API key not configured');
+    return false;
+  }
+
+  try {
+    const priorityMap = {
+      'critical': 10,
+      'high': 8,
+      'medium': 5,
+      'low': 3
+    };
+
+    const priority = priorityMap[alert.severity as keyof typeof priorityMap] || 5;
+
+    const notificationData = {
+      app_id: Deno.env.get('ONESIGNAL_APP_ID'),
+      include_external_user_ids: [userId],
+      headings: {
+        en: alert.title
+      },
+      contents: {
+        en: alert.message
+      },
       data: {
         alert_id: alert.id,
         alert_type: alert.alert_type,
+        severity: alert.severity,
         action_url: alert.action_url,
+        estimated_revenue: alert.estimated_revenue,
       },
-      priority: alert.severity === 'critical' ? 'high' : 'normal',
-    },
-  };
+      priority: priority,
+      ios_badgeType: 'Increase',
+      ios_badgeCount: 1,
+      buttons: alert.action_url ? [
+        {
+          id: 'view-alert',
+          text: 'View Details',
+          icon: 'ic_menu_info'
+        }
+      ] : undefined,
+      web_url: alert.action_url ? `https://on1on.live${alert.action_url}` : 'https://on1on.live/si-dashboard',
+      chrome_web_icon: 'https://on1on.live/icon.png',
+      chrome_web_badge: 'https://on1on.live/badge.png',
+    };
 
-  await fetch('https://api.onesignal.com/notifications', {
-    method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${Deno.env.get('ONESIGNAL_API_KEY')}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(pushData),
-  });
-  */
+    const response = await fetch('https://onesignal.com/api/v1/notifications', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Basic ${oneSignalApiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(notificationData),
+    });
 
-  return true;
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('OneSignal API error:', response.status, errorText);
+      return false;
+    }
+
+    const result = await response.json();
+    console.log(`✅ Push notification sent to user ${userId}: ${alert.title}`);
+    console.log(`   Recipients: ${result.recipients || 0}`);
+
+    return true;
+  } catch (error) {
+    console.error('Error sending push notification:', error);
+    return false;
+  }
 }
