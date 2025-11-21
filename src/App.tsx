@@ -15,8 +15,9 @@ import Pricing from './pages/Pricing';
 import DiagnosticTest from './pages/DiagnosticTest';
 import ButtonTest from './pages/ButtonTest';
 import SIDashboard from './pages/SIDashboard';
+import TestSendGrid from './pages/TestSendGrid';
 
-type View = 'landing' | 'signup' | 'login' | 'dashboard' | 'si-dashboard' | 'revenue-auditor' | 'results' | 'test' | 'test-gpt-vision' | 'permit-predictor' | 'permit-predictor-results' | 'pricing' | 'diagnostic' | 'button-test';
+type View = 'landing' | 'signup' | 'login' | 'dashboard' | 'si-dashboard' | 'revenue-auditor' | 'results' | 'test' | 'test-gpt-vision' | 'permit-predictor' | 'permit-predictor-results' | 'pricing' | 'diagnostic' | 'button-test' | 'test-sendgrid';
 
 interface AppState {
   view: View;
@@ -49,6 +50,9 @@ function AppContent() {
     }
     if (path === '/button-test') {
       return { view: 'button-test' };
+    }
+    if (path === '/test-sendgrid') {
+      return { view: 'test-sendgrid' };
     }
     if (path === '/permit-predictor') {
       return { view: 'permit-predictor' };
@@ -154,6 +158,10 @@ function AppContent() {
 
   if (appState.view === 'button-test') {
     return <ButtonTest />;
+  }
+
+  if (appState.view === 'test-sendgrid') {
+    return <TestSendGrid />;
   }
 
   return (
