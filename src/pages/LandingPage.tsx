@@ -6,6 +6,7 @@ import WhatIsSI from '../components/WhatIsSI';
 import StartFreeDashboard from '../components/StartFreeDashboard';
 import ProductCards from '../components/ProductCards';
 import BundleSection from '../components/BundleSection';
+import PricingSection from '../components/PricingSection';
 import SocialProof from '../components/SocialProof';
 import Testimonials from '../components/Testimonials';
 import FAQ from '../components/FAQ';
@@ -38,6 +39,11 @@ export default function LandingPage({
       <StartFreeDashboard onNavigateToSignUp={onNavigateToSignUp} />
       <SocialProof />
       <Testimonials />
+      <PricingSection
+        onNavigateToSignUp={onNavigateToSignUp}
+        onNavigateToRevenueAuditor={onNavigateToRevenueAuditor}
+        onNavigateToPricing={onNavigateToPricing}
+      />
       <FAQ />
       <Footer />
     </>
