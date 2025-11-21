@@ -242,7 +242,7 @@ function LeakCard({ leak, index }: { leak: Leak; index: number }) {
               {!expanded && (
                 <p className="text-gray-600 text-sm">
                   {leak.explanation?.split('.')[0]}.
-                  <span className="text-[#FF6B35] font-semibold ml-2">
+                  <span className="text-[#00D9FF] font-semibold ml-2">
                     Tap to see how to fix →
                   </span>
                 </p>
@@ -272,7 +272,7 @@ function LeakCard({ leak, index }: { leak: Leak; index: number }) {
 
             <div className="bg-gradient-to-r from-orange-100 via-orange-50 to-yellow-50 p-6 rounded-xl border-2 border-orange-400 shadow-md">
               <div className="flex items-center gap-2 mb-4">
-                <div className="bg-orange-500 text-white p-2 rounded-lg">
+                <div className="bg-[#00D9FF]/100 text-white p-2 rounded-lg">
                   <CheckCircle size={20} />
                 </div>
                 <h4 className="text-lg font-black text-orange-900 uppercase tracking-wide">
@@ -283,7 +283,7 @@ function LeakCard({ leak, index }: { leak: Leak; index: number }) {
                 <p className="text-gray-900 leading-relaxed whitespace-pre-wrap font-medium">
                   {leak.fix}
                 </p>
-                <div className="grid grid-cols-3 gap-4 mt-4 pt-4 border-t border-orange-200">
+                <div className="grid grid-cols-3 gap-4 mt-4 pt-4 border-t border-[#00D9FF]/50">
                   <div>
                     <div className="text-xs text-gray-600 mb-1">Cost</div>
                     <div className="text-lg font-bold text-gray-900">{leak.costToFix}</div>
@@ -335,7 +335,7 @@ function LeakCard({ leak, index }: { leak: Leak; index: number }) {
             </div>
 
             <div className="flex gap-3">
-              <button className="flex-1 bg-[#FF6B35] hover:bg-[#ff5722] text-white font-bold py-4 px-6 rounded-xl transition shadow-lg hover:shadow-xl">
+              <button className="flex-1 bg-gradient-to-r from-[#00FF88] to-[#00D9FF] hover:shadow-[0_0_30px_rgba(0,255,136,0.6)] text-white font-bold py-4 px-6 rounded-xl transition shadow-lg hover:shadow-xl">
                 ✓ Mark as Implemented
               </button>
               <button className="px-6 py-4 bg-white border-2 border-gray-300 text-gray-700 font-semibold rounded-xl hover:bg-gray-50 transition">
@@ -540,7 +540,7 @@ AI-Powered Revenue Analysis for Food Trucks
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-orange-50 to-white py-12 px-4">
+      <div className="min-h-screen bg-gradient-to-br from-[#0a0a0a] via-[#1a1a2e] to-[#0a0a0a] py-12 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="animate-pulse space-y-6">
             <div className="h-12 bg-gray-200 rounded w-1/4"></div>
@@ -559,7 +559,7 @@ AI-Powered Revenue Analysis for Food Trucks
 
   if (error || !data) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-orange-50 to-white py-12 px-4 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-[#0a0a0a] via-[#1a1a2e] to-[#0a0a0a] py-12 px-4 flex items-center justify-center">
         <div className="bg-white rounded-2xl shadow-xl p-12 text-center max-w-md">
           <AlertTriangle className="mx-auto text-red-600 mb-4" size={64} />
           <h1 className="text-2xl font-bold text-gray-900 mb-2">Analysis Not Found</h1>
@@ -568,7 +568,7 @@ AI-Powered Revenue Analysis for Food Trucks
           </p>
           <button
             onClick={onBack}
-            className="bg-[#FF6B35] hover:bg-[#ff5722] text-white font-bold py-3 px-8 rounded-lg transition"
+            className="bg-gradient-to-r from-[#00FF88] to-[#00D9FF] hover:shadow-[0_0_30px_rgba(0,255,136,0.6)] text-white font-bold py-3 px-8 rounded-lg transition"
           >
             Go to Dashboard
           </button>
@@ -593,13 +593,13 @@ AI-Powered Revenue Analysis for Food Trucks
   const paybackDays = totalFixCost > 0 ? Math.ceil(totalFixCost / (data.total_annual_loss / 365)) : 0;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-orange-50 py-12 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#0a0a0a] via-white to-orange-50 py-12 px-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between mb-8 animate-in fade-in slide-in-from-top duration-500">
           <button
             onClick={onBack}
-            className="flex items-center gap-2 text-gray-600 hover:text-[#FF6B35] transition font-semibold"
+            className="flex items-center gap-2 text-gray-600 hover:text-[#00D9FF] transition font-semibold"
           >
             <ArrowLeft size={20} />
             Dashboard
@@ -776,7 +776,7 @@ AI-Powered Revenue Analysis for Food Trucks
               </div>
               <div className="h-4 bg-orange-200 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-orange-500 rounded-full transition-all duration-1000"
+                  className="h-full bg-[#00D9FF]/100 rounded-full transition-all duration-1000"
                   style={{ width: `${((84000 - (data.total_annual_loss || 0)) / 84000) * 100}%` }}
                 ></div>
               </div>
@@ -858,7 +858,7 @@ AI-Powered Revenue Analysis for Food Trucks
             className="w-full p-6 flex items-center justify-between hover:bg-gray-50 transition"
           >
             <div className="flex items-center gap-3">
-              <Brain className="text-[#FF6B35]" size={24} />
+              <Brain className="text-[#00D9FF]" size={24} />
               <div className="text-left">
                 <h3 className="text-xl font-bold text-gray-900">How This Analysis Works</h3>
                 <p className="text-sm text-gray-600">Transparency & Methodology</p>
@@ -940,7 +940,7 @@ AI-Powered Revenue Analysis for Food Trucks
                         href={source.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#FF6B35] font-semibold hover:underline flex items-center gap-2"
+                        className="text-[#00D9FF] font-semibold hover:underline flex items-center gap-2"
                       >
                         {source.name || source.title}
                         <ExternalLink size={14} />
@@ -1016,14 +1016,14 @@ AI-Powered Revenue Analysis for Food Trucks
           </button>
           <button
             onClick={onBack}
-            className="bg-[#FF6B35] hover:bg-[#ff5722] text-white font-bold py-4 px-6 rounded-xl transition shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
+            className="bg-gradient-to-r from-[#00FF88] to-[#00D9FF] hover:shadow-[0_0_30px_rgba(0,255,136,0.6)] text-white font-bold py-4 px-6 rounded-xl transition shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
           >
             🔄 Scan Another Truck
           </button>
         </div>
 
         {/* Upsell Section */}
-        <div className="bg-gradient-to-r from-orange-500 to-red-500 rounded-2xl shadow-2xl p-8 text-white">
+        <div className="bg-gradient-to-r from-[#0a0a0a]0 to-red-500 rounded-2xl shadow-2xl p-8 text-white">
           <h2 className="text-3xl font-bold mb-3">Need Help Implementing These Fixes?</h2>
           <p className="text-xl opacity-90 mb-6">Get hands-on support from Vegas food truck experts</p>
           <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 mb-6">
@@ -1051,7 +1051,7 @@ AI-Powered Revenue Analysis for Food Trucks
               </li>
             </ul>
           </div>
-          <button className="w-full bg-white text-[#FF6B35] font-bold py-4 px-8 rounded-xl hover:bg-gray-100 transition text-lg shadow-xl">
+          <button className="w-full bg-white text-[#00D9FF] font-bold py-4 px-8 rounded-xl hover:bg-gray-100 transition text-lg shadow-xl">
             Get Implementation Help →
           </button>
           <p className="text-center text-sm mt-3 opacity-80">100% money-back guarantee</p>

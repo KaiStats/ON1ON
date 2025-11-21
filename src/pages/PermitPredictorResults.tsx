@@ -171,7 +171,7 @@ const PermitPredictorResults: React.FC = () => {
           <p className="text-gray-600 mb-6">{error || 'Could not load prediction results'}</p>
           <button
             onClick={() => navigate('/permit-predictor')}
-            className="bg-orange-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-600"
+            className="bg-[#00D9FF]/100 text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-600"
           >
             Try Again
           </button>
@@ -188,7 +188,7 @@ const PermitPredictorResults: React.FC = () => {
       case 'critical':
         return 'bg-red-500 text-white';
       case 'high':
-        return 'bg-orange-500 text-white';
+        return 'bg-[#00D9FF]/100 text-white';
       case 'medium':
         return 'bg-yellow-500 text-white';
       case 'low':
@@ -330,12 +330,12 @@ const PermitPredictorResults: React.FC = () => {
         </div>
 
         {result.quick_fixes && result.quick_fixes.length > 0 && (
-          <div className="bg-gradient-to-r from-orange-500 to-orange-600 rounded-2xl shadow-xl p-8 mb-8 text-white">
+          <div className="bg-gradient-to-r from-[#0a0a0a]0 to-orange-600 rounded-2xl shadow-xl p-8 mb-8 text-white">
             <div className="flex items-center mb-4">
               <Zap className="w-8 h-8 mr-3" />
               <div>
                 <h2 className="text-2xl font-bold">Start Here: Quick Wins</h2>
-                <p className="text-orange-100">Fix these today to boost your score</p>
+                <p className="text-white/90">Fix these today to boost your score</p>
               </div>
             </div>
             <div className="space-y-3 mt-6">
@@ -350,7 +350,7 @@ const PermitPredictorResults: React.FC = () => {
                       {fix.impact}
                     </span>
                   </div>
-                  <div className="flex items-center space-x-4 text-sm text-orange-100">
+                  <div className="flex items-center space-x-4 text-sm text-white/90">
                     <span>⏱️ Takes: {fix.timeframe}</span>
                     <span>💰 Cost: {fix.cost}</span>
                   </div>
@@ -514,7 +514,7 @@ const PermitPredictorResults: React.FC = () => {
               <p className="text-gray-600 mb-4">
                 Priority: {result.recommendations.slice(0, 3).map((r) => r.issue).join(', ')}
               </p>
-              <button className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-lg transition">
+              <button className="bg-[#00D9FF]/100 hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-lg transition">
                 Get Custom Implementation Plan - $147
               </button>
             </div>
@@ -525,7 +525,7 @@ const PermitPredictorResults: React.FC = () => {
               </p>
               <p className="text-gray-600 mb-1">Time needed: {result.estimated_time_to_ready}</p>
               <p className="text-gray-600 mb-4">Critical issues to address: {criticalCount}</p>
-              <button className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-lg transition">
+              <button className="bg-[#00D9FF]/100 hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-lg transition">
                 Get Step-by-Step Guidance - $147
               </button>
             </div>
@@ -533,7 +533,7 @@ const PermitPredictorResults: React.FC = () => {
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4">
-          <button className="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-6 rounded-lg transition flex items-center justify-center space-x-2">
+          <button className="flex-1 bg-[#00D9FF]/100 hover:bg-orange-600 text-white font-bold py-4 px-6 rounded-lg transition flex items-center justify-center space-x-2">
             <Mail className="w-5 h-5" />
             <span>Email Me This Report</span>
           </button>
@@ -551,7 +551,7 @@ const PermitPredictorResults: React.FC = () => {
           <p className="text-gray-300 mb-4">
             Get personalized 1-on-1 guidance to maximize your approval odds
           </p>
-          <button className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-lg transition">
+          <button className="bg-[#00D9FF]/100 hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-lg transition">
             Get Implementation Help - $147
           </button>
         </div>

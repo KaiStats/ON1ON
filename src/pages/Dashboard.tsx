@@ -24,19 +24,19 @@ interface NavigationCardProps {
 
 function NavigationCard({ icon, title, description, buttonText, owned, onClick }: NavigationCardProps) {
   return (
-    <div className="bg-white rounded-xl border-2 border-gray-200 hover:border-[#FF6B35] transition-all p-6 relative">
+    <div className="bg-gradient-to-br from-[#1a1a2e] to-[#0f0f1e] rounded-xl border border-[#00D9FF]/30 hover:border-[#00FF88]/50 transition-all p-6 relative shadow-[0_0_20px_rgba(0,217,255,0.1)] hover:shadow-[0_0_30px_rgba(0,255,136,0.2)]">
       {owned && (
-        <div className="absolute top-4 right-4 bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+        <div className="absolute top-4 right-4 bg-[#00FF88]/20 text-[#00FF88] px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 border border-[#00FF88]">
           <CheckCircle size={14} />
           OWNED
         </div>
       )}
       <div className="text-4xl mb-3">{icon}</div>
-      <h3 className="text-xl font-bold text-gray-900 mb-2">{title}</h3>
-      <p className="text-gray-600 mb-4">{description}</p>
+      <h3 className="text-xl font-bold text-white mb-2">{title}</h3>
+      <p className="text-gray-400 mb-4">{description}</p>
       <button
         onClick={onClick}
-        className="w-full bg-[#FF6B35] hover:bg-[#ff5722] text-white font-semibold py-3 px-4 rounded-lg transition flex items-center justify-center gap-2"
+        className="w-full bg-gradient-to-r from-[#00FF88] to-[#00D9FF] hover:shadow-[0_0_20px_rgba(0,255,136,0.5)] text-black font-semibold py-3 px-4 rounded-lg transition-all transform hover:scale-105 flex items-center justify-center gap-2"
       >
         {buttonText}
       </button>
@@ -108,27 +108,27 @@ export default function Dashboard({ onNavigateToRevenueAuditor }: DashboardProps
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-orange-50 to-white flex items-center justify-center">
-        <div className="text-xl text-gray-600">Loading...</div>
+      <div className="min-h-screen bg-gradient-to-br from-[#0a0a0a] via-[#1a1a2e] to-[#0a0a0a] flex items-center justify-center">
+        <div className="text-xl text-gray-300">Loading...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 to-white">
+    <div className="min-h-screen bg-gradient-to-br from-[#0a0a0a] via-[#1a1a2e] to-[#0a0a0a]">
       <div className="max-w-7xl mx-auto px-4 py-8 sm:py-12">
         {/* Header Section */}
-        <div className="bg-white rounded-2xl shadow-xl p-6 sm:p-8 mb-8">
+        <div className="bg-gradient-to-br from-[#1a1a2e] to-[#0f0f1e] rounded-2xl shadow-[0_0_40px_rgba(0,217,255,0.2)] border border-[#00D9FF]/30 p-6 sm:p-8 mb-8">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
+              <h1 className="text-2xl sm:text-3xl font-bold text-white mb-2">
                 Hey {profile?.truck_name}! 👋
               </h1>
-              <p className="text-gray-600 text-sm sm:text-base">{profile?.email}</p>
+              <p className="text-gray-400 text-sm sm:text-base">{profile?.email}</p>
             </div>
             <button
               onClick={handleLogout}
-              className="flex items-center justify-center gap-2 px-4 py-2 text-gray-600 hover:text-[#FF6B35] hover:bg-orange-50 rounded-lg transition self-start sm:self-auto"
+              className="flex items-center justify-center gap-2 px-4 py-2 text-gray-400 hover:text-[#00FF88] hover:bg-[#00FF88]/10 rounded-lg transition self-start sm:self-auto"
             >
               <LogOut size={20} />
               <span className="font-semibold">Logout</span>
@@ -139,33 +139,33 @@ export default function Dashboard({ onNavigateToRevenueAuditor }: DashboardProps
         {/* Stats Section - Only show if user has scans */}
         {scanCount > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-            <div className="bg-white rounded-xl shadow-md p-6">
+            <div className="bg-gradient-to-br from-[#1a1a2e] to-[#0f0f1e] rounded-xl shadow-[0_0_20px_rgba(0,217,255,0.1)] border border-[#00D9FF]/30 p-6">
               <div className="flex items-center gap-3 mb-2">
                 <FileBarChart className="text-[#FF6B35]" size={24} />
-                <h3 className="text-sm font-semibold text-gray-600">Scans Completed</h3>
+                <h3 className="text-sm font-semibold text-gray-400">Scans Completed</h3>
               </div>
-              <p className="text-3xl font-bold text-gray-900">{scanCount}</p>
+              <p className="text-3xl font-bold text-white">{scanCount}</p>
             </div>
-            <div className="bg-white rounded-xl shadow-md p-6">
+            <div className="bg-gradient-to-br from-[#1a1a2e] to-[#0f0f1e] rounded-xl shadow-[0_0_20px_rgba(0,217,255,0.1)] border border-[#00D9FF]/30 p-6">
               <div className="flex items-center gap-3 mb-2">
-                <TrendingUp className="text-green-500" size={24} />
-                <h3 className="text-sm font-semibold text-gray-600">Potential Savings</h3>
+                <TrendingUp className="text-[#00FF88]" size={24} />
+                <h3 className="text-sm font-semibold text-gray-400">Potential Savings</h3>
               </div>
-              <p className="text-3xl font-bold text-gray-900">${totalSavings.toLocaleString()}</p>
+              <p className="text-3xl font-bold text-white">${totalSavings.toLocaleString()}</p>
             </div>
-            <div className="bg-white rounded-xl shadow-md p-6">
+            <div className="bg-gradient-to-br from-[#1a1a2e] to-[#0f0f1e] rounded-xl shadow-[0_0_20px_rgba(0,217,255,0.1)] border border-[#00D9FF]/30 p-6">
               <div className="flex items-center gap-3 mb-2">
-                <CheckCircle className="text-blue-500" size={24} />
-                <h3 className="text-sm font-semibold text-gray-600">Products Owned</h3>
+                <CheckCircle className="text-[#00D9FF]" size={24} />
+                <h3 className="text-sm font-semibold text-gray-400">Products Owned</h3>
               </div>
-              <p className="text-3xl font-bold text-gray-900">{purchases.length}</p>
+              <p className="text-3xl font-bold text-white">{purchases.length}</p>
             </div>
           </div>
         )}
 
         {/* Navigation Menu */}
         <div className="mb-8">
-          <h2 className="text-xl font-bold text-gray-900 mb-6">Your Tools</h2>
+          <h2 className="text-xl font-bold text-white mb-6">Your Tools</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <NavigationCard
               icon="💰"
@@ -212,13 +212,13 @@ export default function Dashboard({ onNavigateToRevenueAuditor }: DashboardProps
 
         {/* Upsell Section - Show if no purchases */}
         {purchases.length === 0 && (
-          <div className="bg-gradient-to-r from-[#FF6B35] to-[#ff5722] rounded-2xl shadow-xl p-8 text-white">
+          <div className="bg-gradient-to-r from-[#FF6B35] to-[#FF006E] rounded-2xl shadow-[0_0_40px_rgba(255,107,53,0.4)] border-2 border-[#FF6B35] p-8 text-white">
             <div className="flex items-start gap-3 mb-4">
-              <Flame size={32} />
+              <Flame size={32} className="text-[#00FF88]" />
               <div>
                 <h2 className="text-2xl font-bold mb-2">Unlock Full Access</h2>
-                <p className="text-orange-100 mb-6">Get all 3 products for $597 (save $144)</p>
-                <button className="bg-white text-[#FF6B35] font-bold py-3 px-8 rounded-lg hover:bg-gray-100 transition inline-flex items-center gap-2">
+                <p className="text-white/90 mb-6">Get all 3 products for $597 (save $144)</p>
+                <button className="bg-gradient-to-r from-[#00FF88] to-[#00D9FF] text-black font-bold py-3 px-8 rounded-lg hover:shadow-[0_0_30px_rgba(0,255,136,0.6)] transition-all transform hover:scale-105 inline-flex items-center gap-2">
                   Buy Bundle →
                 </button>
               </div>

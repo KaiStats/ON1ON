@@ -222,7 +222,7 @@ const PermitPredictor: React.FC = () => {
           </div>
           <div className="w-full bg-gray-200 rounded-full h-2">
             <div
-              className="bg-orange-500 h-2 rounded-full transition-all duration-300"
+              className="bg-[#00D9FF]/100 h-2 rounded-full transition-all duration-300"
               style={{ width: `${progressPercentage}%` }}
             />
           </div>
@@ -243,9 +243,9 @@ const PermitPredictor: React.FC = () => {
                 <button
                   key={String(option.value)}
                   onClick={() => handleAnswer(question.id, option.value)}
-                  className={`w-full text-left p-4 rounded-lg border-2 transition-all hover:border-orange-500 hover:bg-orange-50 ${
+                  className={`w-full text-left p-4 rounded-lg border-2 transition-all hover:border-orange-500 hover:bg-[#00D9FF]/10 ${
                     answers[question.id as keyof FormAnswers] === option.value
-                      ? 'border-orange-500 bg-orange-50'
+                      ? 'border-orange-500 bg-[#00D9FF]/10'
                       : 'border-gray-200'
                   }`}
                 >
@@ -284,7 +284,7 @@ const PermitPredictor: React.FC = () => {
           disabled={!allQuestionsAnswered() || isSubmitting}
           className={`w-full py-4 px-6 rounded-lg font-bold text-lg transition-all ${
             allQuestionsAnswered() && !isSubmitting
-              ? 'bg-orange-500 text-white hover:bg-orange-600 shadow-lg hover:shadow-xl'
+              ? 'bg-[#00D9FF]/100 text-white hover:bg-orange-600 shadow-lg hover:shadow-xl'
               : 'bg-gray-300 text-gray-500 cursor-not-allowed'
           }`}
         >

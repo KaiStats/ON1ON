@@ -102,29 +102,29 @@ export default function SignUp({ onNavigateToLogin }: SignUpProps) {
 
   if (showEmailSent) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-orange-50 to-white flex items-center justify-center px-4 py-12">
-        <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8">
+      <div className="min-h-screen bg-gradient-to-br from-[#0a0a0a] via-[#1a1a2e] to-[#0a0a0a] flex items-center justify-center px-4 py-12">
+        <div className="max-w-md w-full bg-gradient-to-br from-[#1a1a2e] to-[#0f0f1e] rounded-2xl shadow-[0_0_40px_rgba(0,217,255,0.2)] border border-[#00D9FF]/30 p-8">
           <div className="text-center">
-            <div className="inline-flex items-center justify-center w-20 h-20 bg-green-100 rounded-full mb-6">
-              <Mail className="text-green-600" size={40} />
+            <div className="inline-flex items-center justify-center w-20 h-20 bg-[#00FF88]/20 rounded-full mb-6 border-2 border-[#00FF88]">
+              <Mail className="text-[#00FF88]" size={40} />
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">
+            <h1 className="text-2xl sm:text-3xl font-bold text-white mb-4">
               Check your email!
             </h1>
-            <p className="text-gray-600 mb-2">
+            <p className="text-gray-300 mb-2">
               We sent a confirmation link to:
             </p>
-            <p className="text-[#FF6B35] font-semibold mb-6">
+            <p className="text-[#00FF88] font-semibold mb-6">
               {submittedEmail}
             </p>
-            <div className="bg-orange-50 border border-orange-200 rounded-lg p-4 mb-6">
-              <p className="text-sm text-gray-700">
+            <div className="bg-[#00D9FF]/10 border border-[#00D9FF]/50 rounded-lg p-4 mb-6">
+              <p className="text-sm text-gray-300">
                 Click the link to activate your account, then come back and log in.
               </p>
             </div>
             <button
               onClick={onNavigateToLogin}
-              className="w-full bg-[#FF6B35] hover:bg-[#ff5722] text-white font-bold py-3 px-6 rounded-lg transition"
+              className="w-full bg-gradient-to-r from-[#00FF88] to-[#00D9FF] hover:shadow-[0_0_30px_rgba(0,255,136,0.6)] text-black font-bold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105"
             >
               Go to Login
             </button>
@@ -135,25 +135,25 @@ export default function SignUp({ onNavigateToLogin }: SignUpProps) {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 to-white flex items-center justify-center px-4 py-12">
-      <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8">
+    <div className="min-h-screen bg-gradient-to-br from-[#0a0a0a] via-[#1a1a2e] to-[#0a0a0a] flex items-center justify-center px-4 py-12">
+      <div className="max-w-md w-full bg-gradient-to-br from-[#1a1a2e] to-[#0f0f1e] rounded-2xl shadow-[0_0_40px_rgba(0,217,255,0.2)] border border-[#00D9FF]/30 p-8">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-[#FF6B35] rounded-full mb-4">
-            <Truck className="text-white" size={32} />
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-[#00FF88] to-[#00D9FF] rounded-full mb-4">
+            <Truck className="text-black" size={32} />
           </div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Start Finding Money in Your Truck</h1>
-          <p className="text-gray-600">Create your free account in 30 seconds</p>
+          <h1 className="text-3xl font-bold text-white mb-2">Start Finding Money in Your Truck</h1>
+          <p className="text-gray-300">Create your free account in 30 seconds</p>
         </div>
 
         {error && (
-          <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+          <div className="mb-6 p-4 bg-[#FF006E]/10 border border-[#FF006E] rounded-lg text-[#FF006E] text-sm">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
+            <label htmlFor="email" className="block text-sm font-semibold text-white mb-2">
               Email Address
             </label>
             <input
@@ -163,16 +163,16 @@ export default function SignUp({ onNavigateToLogin }: SignUpProps) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               onBlur={(e) => validateEmail(e.target.value)}
-              className="w-full px-4 py-4 text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none transition min-h-[44px]"
+              className="w-full px-4 py-4 text-base bg-[#0a0a0a] border border-[#00D9FF]/30 rounded-lg focus:ring-2 focus:ring-[#00FF88] focus:border-[#00FF88] outline-none transition min-h-[44px] text-white placeholder-gray-500"
               placeholder="your@email.com"
             />
             {emailError && (
-              <p className="mt-1 text-sm text-red-600">{emailError}</p>
+              <p className="mt-1 text-sm text-[#FF006E]">{emailError}</p>
             )}
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm font-semibold text-gray-700 mb-2">
+            <label htmlFor="password" className="block text-sm font-semibold text-white mb-2">
               Password
             </label>
             <div className="relative">
@@ -183,25 +183,25 @@ export default function SignUp({ onNavigateToLogin }: SignUpProps) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 onBlur={(e) => validatePassword(e.target.value)}
-                className="w-full px-4 py-4 pr-12 text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none transition min-h-[44px]"
+                className="w-full px-4 py-4 pr-12 text-base bg-[#0a0a0a] border border-[#00D9FF]/30 rounded-lg focus:ring-2 focus:ring-[#00FF88] focus:border-[#00FF88] outline-none transition min-h-[44px] text-white placeholder-gray-500"
                 placeholder="Minimum 8 characters"
                 minLength={8}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 p-2"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#00D9FF] p-2"
               >
                 {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
             </div>
             {passwordError && (
-              <p className="mt-1 text-sm text-red-600">{passwordError}</p>
+              <p className="mt-1 text-sm text-[#FF006E]">{passwordError}</p>
             )}
           </div>
 
           <div>
-            <label htmlFor="truckName" className="block text-sm font-semibold text-gray-700 mb-2">
+            <label htmlFor="truckName" className="block text-sm font-semibold text-white mb-2">
               Truck Name
             </label>
             <input
@@ -210,13 +210,13 @@ export default function SignUp({ onNavigateToLogin }: SignUpProps) {
               required
               value={truckName}
               onChange={(e) => setTruckName(e.target.value)}
-              className="w-full px-4 py-4 text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none transition min-h-[44px]"
+              className="w-full px-4 py-4 text-base bg-[#0a0a0a] border border-[#00D9FF]/30 rounded-lg focus:ring-2 focus:ring-[#00FF88] focus:border-[#00FF88] outline-none transition min-h-[44px] text-white placeholder-gray-500"
               placeholder="Tacos El Gordo"
             />
           </div>
 
           <div>
-            <label htmlFor="phoneNumber" className="block text-sm font-semibold text-gray-700 mb-2">
+            <label htmlFor="phoneNumber" className="block text-sm font-semibold text-white mb-2">
               Phone Number <span className="text-gray-400 font-normal">(Optional)</span>
             </label>
             <input
@@ -224,7 +224,7 @@ export default function SignUp({ onNavigateToLogin }: SignUpProps) {
               type="tel"
               value={phoneNumber}
               onChange={handlePhoneChange}
-              className="w-full px-4 py-4 text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none transition min-h-[44px]"
+              className="w-full px-4 py-4 text-base bg-[#0a0a0a] border border-[#00D9FF]/30 rounded-lg focus:ring-2 focus:ring-[#00FF88] focus:border-[#00FF88] outline-none transition min-h-[44px] text-white placeholder-gray-500"
               placeholder="(702) 555-0123"
               maxLength={14}
             />
@@ -233,7 +233,7 @@ export default function SignUp({ onNavigateToLogin }: SignUpProps) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#FF6B35] hover:bg-[#ff5722] text-white font-bold py-4 px-6 rounded-lg transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl flex items-center justify-center gap-2 text-lg min-h-[60px]"
+            className="w-full bg-gradient-to-r from-[#00FF88] to-[#00D9FF] hover:shadow-[0_0_30px_rgba(0,255,136,0.6)] text-black font-bold py-4 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_0_20px_rgba(0,217,255,0.3)] flex items-center justify-center gap-2 text-lg min-h-[60px]"
           >
             {loading ? (
               <>
@@ -250,11 +250,11 @@ export default function SignUp({ onNavigateToLogin }: SignUpProps) {
         </form>
 
         <div className="mt-6 text-center">
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-gray-400">
             Already have an account?{' '}
             <button
               onClick={onNavigateToLogin}
-              className="text-[#FF6B35] font-semibold hover:underline"
+              className="text-[#00FF88] font-semibold hover:underline"
             >
               Log in
             </button>

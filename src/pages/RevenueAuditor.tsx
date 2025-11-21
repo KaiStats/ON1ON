@@ -248,11 +248,11 @@ export default function RevenueAuditor({ onBack, onNavigateToResults }: RevenueA
 
   if (results) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-orange-50 to-white py-12 px-4">
+      <div className="min-h-screen bg-gradient-to-br from-[#0a0a0a] via-[#1a1a2e] to-[#0a0a0a] py-12 px-4">
         <div className="max-w-6xl mx-auto">
           <button
             onClick={() => setResults(null)}
-            className="flex items-center gap-2 text-gray-600 hover:text-[#FF6B35] mb-6 transition"
+            className="flex items-center gap-2 text-gray-600 hover:text-[#00D9FF] mb-6 transition"
           >
             <ArrowLeft size={20} />
             <span className="font-semibold">Back to Scanner</span>
@@ -270,13 +270,13 @@ export default function RevenueAuditor({ onBack, onNavigateToResults }: RevenueA
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-              <div className="bg-gradient-to-br from-red-50 to-orange-50 p-6 rounded-xl border-2 border-orange-200">
-                <DollarSign className="text-[#FF6B35] mb-2" size={32} />
+              <div className="bg-gradient-to-br from-red-50 to-orange-50 p-6 rounded-xl border-2 border-[#00D9FF]/50">
+                <DollarSign className="text-[#00D9FF] mb-2" size={32} />
                 <div className="text-3xl font-bold text-gray-900 mb-1">
                   {formatCurrency(results.totalAnnualLoss)}
                 </div>
                 <div className="text-sm text-gray-600">Annual Revenue Loss</div>
-                <div className="text-xs text-[#FF6B35] font-semibold mt-2">
+                <div className="text-xs text-[#00D9FF] font-semibold mt-2">
                   {results.leaks.length} leaks found
                 </div>
               </div>
@@ -329,7 +329,7 @@ export default function RevenueAuditor({ onBack, onNavigateToResults }: RevenueA
                           </div>
                         </div>
                         <div className="text-right ml-4">
-                          <div className="text-2xl font-bold text-[#FF6B35]">
+                          <div className="text-2xl font-bold text-[#00D9FF]">
                             {formatCurrency(leak.annualLoss)}
                           </div>
                           <div className="text-xs text-gray-500">per year</div>
@@ -425,7 +425,7 @@ export default function RevenueAuditor({ onBack, onNavigateToResults }: RevenueA
                           {inspectionReport.violations.map((violation, index) => (
                             <div key={index} className={`bg-white p-4 rounded-lg border-2 ${
                               violation.severity === 'CRITICAL' ? 'border-red-500 bg-red-50' :
-                              violation.severity === 'HIGH' ? 'border-orange-500 bg-orange-50' :
+                              violation.severity === 'HIGH' ? 'border-orange-500 bg-[#00D9FF]/10' :
                               violation.severity === 'MEDIUM' ? 'border-yellow-500 bg-yellow-50' :
                               'border-gray-300'
                             }`}>
@@ -519,11 +519,11 @@ export default function RevenueAuditor({ onBack, onNavigateToResults }: RevenueA
         />
       )}
 
-      <div className="min-h-screen bg-gradient-to-br from-orange-50 to-white py-12 px-4">
+      <div className="min-h-screen bg-gradient-to-br from-[#0a0a0a] via-[#1a1a2e] to-[#0a0a0a] py-12 px-4">
         <div className="max-w-6xl mx-auto">
           <button
             onClick={onBack}
-            className="flex items-center gap-2 text-gray-600 hover:text-[#FF6B35] mb-6 transition"
+            className="flex items-center gap-2 text-gray-600 hover:text-[#00D9FF] mb-6 transition"
           >
             <ArrowLeft size={20} />
             <span className="font-semibold">Back to Dashboard</span>
@@ -543,47 +543,47 @@ export default function RevenueAuditor({ onBack, onNavigateToResults }: RevenueA
           <div className="flex items-center justify-center gap-2 mb-8 max-w-2xl mx-auto">
             <div className="flex items-center gap-2 flex-1">
               <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${
-                currentStep >= 1 ? 'bg-[#FF6B35] text-white' : 'bg-gray-200 text-gray-500'
+                currentStep >= 1 ? 'bg-gradient-to-r from-[#00FF88] to-[#00D9FF] text-white' : 'bg-gray-200 text-gray-500'
               }`}>
                 1
               </div>
               <div className="flex-1">
                 <div className={`font-semibold text-sm ${
-                  currentStep >= 1 ? 'text-[#FF6B35]' : 'text-gray-400'
+                  currentStep >= 1 ? 'text-[#00D9FF]' : 'text-gray-400'
                 }`}>
                   Upload Photos
                 </div>
               </div>
             </div>
             <div className={`h-1 w-12 ${
-              currentStep >= 2 ? 'bg-[#FF6B35]' : 'bg-gray-200'
+              currentStep >= 2 ? 'bg-gradient-to-r from-[#00FF88] to-[#00D9FF]' : 'bg-gray-200'
             }`}></div>
             <div className="flex items-center gap-2 flex-1">
               <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${
-                currentStep >= 2 ? 'bg-[#FF6B35] text-white' : 'bg-gray-200 text-gray-500'
+                currentStep >= 2 ? 'bg-gradient-to-r from-[#00FF88] to-[#00D9FF] text-white' : 'bg-gray-200 text-gray-500'
               }`}>
                 2
               </div>
               <div className="flex-1">
                 <div className={`font-semibold text-sm ${
-                  currentStep >= 2 ? 'text-[#FF6B35]' : 'text-gray-400'
+                  currentStep >= 2 ? 'text-[#00D9FF]' : 'text-gray-400'
                 }`}>
                   AI Analysis
                 </div>
               </div>
             </div>
             <div className={`h-1 w-12 ${
-              currentStep >= 3 ? 'bg-[#FF6B35]' : 'bg-gray-200'
+              currentStep >= 3 ? 'bg-gradient-to-r from-[#00FF88] to-[#00D9FF]' : 'bg-gray-200'
             }`}></div>
             <div className="flex items-center gap-2 flex-1">
               <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${
-                currentStep >= 3 ? 'bg-[#FF6B35] text-white' : 'bg-gray-200 text-gray-500'
+                currentStep >= 3 ? 'bg-gradient-to-r from-[#00FF88] to-[#00D9FF] text-white' : 'bg-gray-200 text-gray-500'
               }`}>
                 3
               </div>
               <div className="flex-1">
                 <div className={`font-semibold text-sm ${
-                  currentStep >= 3 ? 'text-[#FF6B35]' : 'text-gray-400'
+                  currentStep >= 3 ? 'text-[#00D9FF]' : 'text-gray-400'
                 }`}>
                   View Results
                 </div>
@@ -636,7 +636,7 @@ export default function RevenueAuditor({ onBack, onNavigateToResults }: RevenueA
           </div>
 
           {/* File Requirements */}
-          <div className="bg-orange-50 border border-orange-200 rounded-lg p-4 mb-6">
+          <div className="bg-[#00D9FF]/10 border border-[#00D9FF]/50 rounded-lg p-4 mb-6">
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-700">
               <div className="flex items-center gap-2">
                 <CheckCircle size={16} className="text-green-600" />
@@ -656,7 +656,7 @@ export default function RevenueAuditor({ onBack, onNavigateToResults }: RevenueA
           <button
             onClick={handleScan}
             disabled={!allFilesUploaded || analyzing}
-            className="w-full md:max-w-md mx-auto block bg-[#FF6B35] hover:bg-[#ff5722] text-white font-bold py-4 px-6 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl text-lg min-h-[60px]"
+            className="w-full md:max-w-md mx-auto block bg-gradient-to-r from-[#00FF88] to-[#00D9FF] hover:shadow-[0_0_30px_rgba(0,255,136,0.6)] text-white font-bold py-4 px-6 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl text-lg min-h-[60px]"
           >
             {analyzing ? (
               <div className="flex items-center justify-center gap-2">
@@ -682,7 +682,7 @@ export default function RevenueAuditor({ onBack, onNavigateToResults }: RevenueA
             <div className="mt-6 text-center">
               <button
                 onClick={() => setShowPastScans(!showPastScans)}
-                className="text-[#FF6B35] font-semibold hover:underline flex items-center justify-center gap-2 mx-auto"
+                className="text-[#00D9FF] font-semibold hover:underline flex items-center justify-center gap-2 mx-auto"
               >
                 <Clock size={16} />
                 {showPastScans ? 'Hide' : 'View'} Past Scans ({pastScans.length})
@@ -725,7 +725,7 @@ export default function RevenueAuditor({ onBack, onNavigateToResults }: RevenueA
             <div className="text-center">
               <div className="mb-6 flex justify-center">
                 <div className="relative">
-                  <div className="w-20 h-20 border-4 border-orange-200 rounded-full"></div>
+                  <div className="w-20 h-20 border-4 border-[#00D9FF]/50 rounded-full"></div>
                   <div className="absolute top-0 left-0 w-20 h-20 border-4 border-t-[#FF6B35] rounded-full animate-spin"></div>
                 </div>
               </div>
@@ -803,7 +803,7 @@ export default function RevenueAuditor({ onBack, onNavigateToResults }: RevenueA
                   setShowErrorModal(false);
                   handleScan();
                 }}
-                className="flex-1 bg-[#FF6B35] hover:bg-[#ff5722] text-white font-bold py-3 px-6 rounded-lg transition"
+                className="flex-1 bg-gradient-to-r from-[#00FF88] to-[#00D9FF] hover:shadow-[0_0_30px_rgba(0,255,136,0.6)] text-white font-bold py-3 px-6 rounded-lg transition"
               >
                 Try Again
               </button>
@@ -818,7 +818,7 @@ export default function RevenueAuditor({ onBack, onNavigateToResults }: RevenueA
             <div className="mt-4 text-center">
               <a
                 href="mailto:support@ON1ON.live"
-                className="text-sm text-[#FF6B35] hover:underline"
+                className="text-sm text-[#00D9FF] hover:underline"
               >
                 Contact Support
               </a>
