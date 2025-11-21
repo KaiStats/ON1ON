@@ -160,13 +160,13 @@ export default function DiagnosticTest() {
   const getStatusIcon = (status: TestResult['status']) => {
     switch (status) {
       case 'running':
-        return <Loader2 className="w-5 h-5 text-blue-500 animate-spin" />;
+        return <Loader2 className="w-5 h-5 text-[#00D9FF] animate-spin" />;
       case 'passed':
-        return <CheckCircle2 className="w-5 h-5 text-green-500" />;
+        return <CheckCircle2 className="w-5 h-5 text-[#00FF88]" />;
       case 'failed':
-        return <XCircle className="w-5 h-5 text-red-500" />;
+        return <XCircle className="w-5 h-5 text-[#FF006E]" />;
       default:
-        return <AlertCircle className="w-5 h-5 text-gray-400" />;
+        return <AlertCircle className="w-5 h-5 text-gray-500" />;
     }
   };
 
@@ -175,26 +175,26 @@ export default function DiagnosticTest() {
   const totalTests = tests.length;
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#0a0a0a] via-[#1a1a2e] to-[#0a0a0a] py-12 px-4">
       <div className="max-w-4xl mx-auto">
-        <div className="bg-white rounded-lg shadow-lg p-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">System Diagnostics</h1>
-          <p className="text-gray-600 mb-8">
+        <div className="bg-gradient-to-br from-[#1a1a2e] to-[#0f0f1e] rounded-lg shadow-[0_0_40px_rgba(0,217,255,0.2)] border border-[#00D9FF]/30 p-8">
+          <h1 className="text-3xl font-bold text-white mb-2">System Diagnostics</h1>
+          <p className="text-gray-300 mb-8">
             Comprehensive test of all system components and integrations
           </p>
 
           <div className="mb-8 grid grid-cols-3 gap-4">
-            <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-              <div className="text-2xl font-bold text-green-700">{passedCount}</div>
-              <div className="text-sm text-green-600">Passed</div>
+            <div className="bg-[#00FF88]/10 border border-[#00FF88]/50 rounded-lg p-4">
+              <div className="text-2xl font-bold text-[#00FF88]">{passedCount}</div>
+              <div className="text-sm text-gray-400">Passed</div>
             </div>
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-              <div className="text-2xl font-bold text-red-700">{failedCount}</div>
-              <div className="text-sm text-red-600">Failed</div>
+            <div className="bg-[#FF006E]/10 border border-[#FF006E]/50 rounded-lg p-4">
+              <div className="text-2xl font-bold text-[#FF006E]">{failedCount}</div>
+              <div className="text-sm text-gray-400">Failed</div>
             </div>
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <div className="text-2xl font-bold text-blue-700">{totalTests}</div>
-              <div className="text-sm text-blue-600">Total Tests</div>
+            <div className="bg-[#00D9FF]/10 border border-[#00D9FF]/50 rounded-lg p-4">
+              <div className="text-2xl font-bold text-[#00D9FF]">{totalTests}</div>
+              <div className="text-sm text-gray-400">Total Tests</div>
             </div>
           </div>
 
@@ -202,27 +202,27 @@ export default function DiagnosticTest() {
             {tests.map((test) => (
               <div
                 key={test.name}
-                className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
+                className="bg-[#0a0a0a] border border-[#00D9FF]/30 rounded-lg p-4 hover:border-[#00FF88]/50 hover:shadow-[0_0_20px_rgba(0,217,255,0.2)] transition-all"
               >
                 <div className="flex items-start gap-3">
                   <div className="mt-0.5">{getStatusIcon(test.status)}</div>
                   <div className="flex-1">
                     <div className="flex items-center justify-between mb-1">
-                      <h3 className="font-semibold text-gray-900">{test.name}</h3>
+                      <h3 className="font-semibold text-white">{test.name}</h3>
                       <span className={`text-xs px-2 py-1 rounded ${
-                        test.status === 'passed' ? 'bg-green-100 text-green-700' :
-                        test.status === 'failed' ? 'bg-red-100 text-red-700' :
-                        test.status === 'running' ? 'bg-blue-100 text-blue-700' :
-                        'bg-gray-100 text-gray-700'
+                        test.status === 'passed' ? 'bg-[#00FF88]/20 text-[#00FF88] border border-[#00FF88]/50' :
+                        test.status === 'failed' ? 'bg-[#FF006E]/20 text-[#FF006E] border border-[#FF006E]/50' :
+                        test.status === 'running' ? 'bg-[#00D9FF]/20 text-[#00D9FF] border border-[#00D9FF]/50' :
+                        'bg-gray-800 text-gray-400 border border-gray-700'
                       }`}>
                         {test.status}
                       </span>
                     </div>
                     {test.message && (
-                      <p className="text-sm text-gray-600 mb-2">{test.message}</p>
+                      <p className="text-sm text-gray-400 mb-2">{test.message}</p>
                     )}
                     {test.details && (
-                      <p className="text-xs text-gray-500 bg-gray-50 p-2 rounded">
+                      <p className="text-xs text-gray-500 bg-[#00D9FF]/10 p-2 rounded border border-[#00D9FF]/30">
                         💡 {test.details}
                       </p>
                     )}
@@ -236,38 +236,38 @@ export default function DiagnosticTest() {
             <button
               onClick={runDiagnostics}
               disabled={isRunning}
-              className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="px-6 py-3 bg-gradient-to-r from-[#00FF88] to-[#00D9FF] text-black font-bold rounded-lg hover:shadow-[0_0_30px_rgba(0,255,136,0.6)] disabled:opacity-50 disabled:cursor-not-allowed transition-all transform hover:scale-105"
             >
               {isRunning ? 'Running Tests...' : 'Run Tests Again'}
             </button>
             <a
               href="/"
-              className="px-6 py-3 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition-colors"
+              className="px-6 py-3 bg-[#1a1a2e] text-gray-300 border border-[#00D9FF]/30 font-semibold rounded-lg hover:bg-[#0a0a0a] hover:border-[#00FF88]/50 transition-all"
             >
               Back to Home
             </a>
           </div>
 
           {failedCount === 0 && passedCount === totalTests && (
-            <div className="mt-6 bg-green-50 border border-green-200 rounded-lg p-4">
-              <div className="flex items-center gap-2 text-green-800">
+            <div className="mt-6 bg-[#00FF88]/10 border border-[#00FF88] rounded-lg p-4">
+              <div className="flex items-center gap-2 text-[#00FF88]">
                 <CheckCircle2 className="w-5 h-5" />
                 <span className="font-semibold">All Systems Operational!</span>
               </div>
-              <p className="text-sm text-green-700 mt-1">
+              <p className="text-sm text-gray-300 mt-1">
                 Your application is fully configured and ready for testing.
               </p>
             </div>
           )}
         </div>
 
-        <div className="mt-8 bg-white rounded-lg shadow-lg p-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">Manual Testing Checklist</h2>
+        <div className="mt-8 bg-gradient-to-br from-[#1a1a2e] to-[#0f0f1e] rounded-lg shadow-[0_0_40px_rgba(0,217,255,0.2)] border border-[#00D9FF]/30 p-8">
+          <h2 className="text-2xl font-bold text-white mb-4">Manual Testing Checklist</h2>
 
           <div className="space-y-6">
             <div>
-              <h3 className="text-lg font-semibold text-gray-800 mb-2">Revenue Leak Auditor</h3>
-              <ul className="space-y-2 text-sm text-gray-600">
+              <h3 className="text-lg font-semibold text-[#00FF88] mb-2">Revenue Leak Auditor</h3>
+              <ul className="space-y-2 text-sm text-gray-400">
                 <li>✓ Navigate to Revenue Leak Auditor</li>
                 <li>✓ Upload 3 photos (menu, interior, exterior)</li>
                 <li>✓ Click "Start Analysis" button</li>
@@ -278,8 +278,8 @@ export default function DiagnosticTest() {
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold text-gray-800 mb-2">AI Permit Predictor</h3>
-              <ul className="space-y-2 text-sm text-gray-600">
+              <h3 className="text-lg font-semibold text-[#00D9FF] mb-2">AI Permit Predictor</h3>
+              <ul className="space-y-2 text-sm text-gray-400">
                 <li>✓ Navigate to AI Permit Predictor</li>
                 <li>✓ Fill out venue information form</li>
                 <li>✓ Upload venue photos</li>
@@ -290,8 +290,8 @@ export default function DiagnosticTest() {
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold text-gray-800 mb-2">Event Compliance Blueprint</h3>
-              <ul className="space-y-2 text-sm text-gray-600">
+              <h3 className="text-lg font-semibold text-[#FF6B35] mb-2">Event Compliance Blueprint</h3>
+              <ul className="space-y-2 text-sm text-gray-400">
                 <li>✓ Navigate to pricing page</li>
                 <li>✓ Find Event Compliance Blueprint card</li>
                 <li>✓ Click "Get Started" button</li>
@@ -300,8 +300,8 @@ export default function DiagnosticTest() {
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold text-gray-800 mb-2">Authentication</h3>
-              <ul className="space-y-2 text-sm text-gray-600">
+              <h3 className="text-lg font-semibold text-[#00FF88] mb-2">Authentication</h3>
+              <ul className="space-y-2 text-sm text-gray-400">
                 <li>✓ Click "Sign Up" button</li>
                 <li>✓ Create new account with email/password</li>
                 <li>✓ Verify redirect to dashboard</li>
@@ -313,8 +313,8 @@ export default function DiagnosticTest() {
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold text-gray-800 mb-2">Navigation & UI</h3>
-              <ul className="space-y-2 text-sm text-gray-600">
+              <h3 className="text-lg font-semibold text-[#00D9FF] mb-2">Navigation & UI</h3>
+              <ul className="space-y-2 text-sm text-gray-400">
                 <li>✓ Test all header navigation links</li>
                 <li>✓ Test all footer links</li>
                 <li>✓ Test pricing page buttons</li>

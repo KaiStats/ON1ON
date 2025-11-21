@@ -61,29 +61,29 @@ export default function DiagnosticCheck() {
   };
 
   return (
-    <div className="bg-gray-100 border-2 border-gray-300 rounded-lg p-6 m-6">
-      <h3 className="text-xl font-bold mb-4 text-gray-900">Diagnostic Panel</h3>
+    <div className="bg-gradient-to-br from-[#1a1a2e] to-[#0f0f1e] border-2 border-[#00D9FF]/50 rounded-lg shadow-[0_0_30px_rgba(0,217,255,0.2)] p-6 m-6">
+      <h3 className="text-xl font-bold mb-4 text-white">Diagnostic Panel</h3>
       <div className="space-y-3">
         <button
           onClick={checkEnv}
-          className="w-full px-4 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition"
+          className="w-full px-4 py-3 bg-gradient-to-r from-[#00D9FF] to-[#00FF88] text-black font-bold rounded-lg hover:shadow-[0_0_25px_rgba(0,217,255,0.6)] transition-all transform hover:scale-105"
         >
           Check Environment Variables
         </button>
         <button
           onClick={checkSupabase}
-          className="w-full px-4 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition"
+          className="w-full px-4 py-3 bg-gradient-to-r from-[#00FF88] to-[#00D9FF] text-black font-bold rounded-lg hover:shadow-[0_0_25px_rgba(0,255,136,0.6)] transition-all transform hover:scale-105"
         >
           Check Supabase Connection
         </button>
         <button
           onClick={checkComponents}
-          className="w-full px-4 py-3 bg-purple-600 text-white font-semibold rounded-lg hover:bg-purple-700 transition"
+          className="w-full px-4 py-3 bg-gradient-to-r from-[#FF6B35] to-[#FF006E] text-white font-bold rounded-lg hover:shadow-[0_0_25px_rgba(255,107,53,0.6)] transition-all transform hover:scale-105"
         >
           Check Components
         </button>
       </div>
-      <p className="text-sm text-gray-600 mt-4">
+      <p className="text-sm text-gray-400 mt-4">
         Open browser console (F12) to see detailed results
       </p>
     </div>
