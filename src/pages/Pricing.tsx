@@ -222,31 +222,31 @@ const Pricing: React.FC = () => {
         </div>
 
         <div className="mb-12">
-          <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-3xl shadow-2xl p-10 border-4 border-orange-400 relative overflow-hidden">
+          <div className="bg-gradient-to-br from-[#FF6B35] to-[#FF006E] rounded-3xl shadow-[0_0_60px_rgba(255,107,53,0.5)] p-10 border-4 border-[#00FF88] relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-10 rounded-full -mr-32 -mt-32"></div>
             <div className="absolute bottom-0 left-0 w-48 h-48 bg-white opacity-10 rounded-full -ml-24 -mb-24"></div>
 
             <div className="relative z-10">
               <div className="flex items-center justify-between mb-6">
-                <div className="bg-yellow-400 text-orange-900 text-sm font-bold px-4 py-2 rounded-full inline-block">
+                <div className="bg-[#00FF88] text-black text-sm font-bold px-4 py-2 rounded-full inline-block">
                   BEST VALUE - Save $144
                 </div>
-                <Flame className="w-12 h-12 text-yellow-300" />
+                <Flame className="w-12 h-12 text-[#00FF88]" />
               </div>
 
               <div className="flex items-start justify-between mb-6">
                 <div>
-                  <div className="bg-orange-400 w-20 h-20 rounded-2xl flex items-center justify-center mb-4">
-                    <Crown className="w-10 h-10 text-white" />
+                  <div className="bg-gradient-to-br from-[#00FF88] to-[#00D9FF] w-20 h-20 rounded-2xl flex items-center justify-center mb-4">
+                    <Crown className="w-10 h-10 text-black" />
                   </div>
                   <h3 className="text-4xl font-bold text-white mb-2">Empire Starter Bundle</h3>
-                  <p className="text-orange-100 text-lg">Everything you need to dominate Vegas</p>
+                  <p className="text-white/90 text-lg">Everything you need to dominate Vegas</p>
                 </div>
 
                 <div className="text-right">
                   <div className="text-white text-lg line-through opacity-75">$741</div>
                   <div className="text-6xl font-bold text-white mb-2">$597</div>
-                  <div className="bg-yellow-400 text-orange-900 text-sm font-bold px-3 py-1 rounded-full inline-block">
+                  <div className="bg-[#00FF88] text-black text-sm font-bold px-3 py-1 rounded-full inline-block">
                     Save $144!
                   </div>
                 </div>

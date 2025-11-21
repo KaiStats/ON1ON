@@ -80,10 +80,10 @@ function AppContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-[#0a0a0a] via-[#1a1a2e] to-[#0a0a0a] flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#FF6B35] mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#00FF88] mx-auto mb-4"></div>
+          <p className="text-gray-300">Loading...</p>
         </div>
       </div>
     );
@@ -150,11 +150,11 @@ function AppContent() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-gradient-to-br from-[#0a0a0a] via-[#1a1a2e] to-[#0a0a0a]">
       <div className="fixed top-4 right-4 z-50 flex gap-3">
         <button
           onClick={() => setAppState({ view: 'test' })}
-          className="px-4 py-2 bg-gray-600 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition hover:bg-gray-700 text-sm"
+          className="px-4 py-2 bg-[#1a1a2e] text-gray-300 font-semibold rounded-lg border border-[#00D9FF]/30 shadow-[0_0_15px_rgba(0,217,255,0.2)] hover:shadow-[0_0_25px_rgba(0,217,255,0.4)] transition hover:border-[#00FF88]/50 text-sm"
         >
           Test
         </button>
@@ -163,7 +163,7 @@ function AppContent() {
             window.history.pushState({}, '', '/login');
             setAppState({ view: 'login' });
           }}
-          className="px-6 py-2 bg-white text-[#FF6B35] font-semibold rounded-lg shadow-lg hover:shadow-xl transition border-2 border-[#FF6B35]"
+          className="px-6 py-2 bg-[#1a1a2e] text-[#00D9FF] font-bold rounded-lg shadow-[0_0_15px_rgba(0,217,255,0.3)] hover:shadow-[0_0_25px_rgba(0,217,255,0.5)] transition border-2 border-[#00D9FF]/50 hover:scale-105 transform"
         >
           Login
         </button>
@@ -172,7 +172,7 @@ function AppContent() {
             window.history.pushState({}, '', '/signup');
             setAppState({ view: 'signup' });
           }}
-          className="px-6 py-2 bg-[#FF6B35] text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition hover:bg-[#ff5722]"
+          className="px-6 py-2 bg-gradient-to-r from-[#00FF88] to-[#00D9FF] text-black font-bold rounded-lg shadow-[0_0_20px_rgba(0,255,136,0.4)] hover:shadow-[0_0_30px_rgba(0,255,136,0.6)] transition hover:scale-105 transform"
         >
           Sign Up
         </button>
