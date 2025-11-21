@@ -5,9 +5,9 @@ interface FAQItemProps {
 
 function FAQItem({ question, answer }: FAQItemProps) {
   return (
-    <div className="bg-white rounded-xl p-6 shadow-md border border-gray-100">
-      <h3 className="text-xl font-bold text-black mb-3">{question}</h3>
-      <p className="text-gray-700 leading-relaxed">{answer}</p>
+    <div className="bg-gradient-to-br from-[#1a1a2e] to-[#0f0f1e] rounded-xl p-6 border border-[#00D9FF]/30 hover:border-[#00FF88]/50 transition-all duration-300">
+      <h3 className="text-xl font-bold text-[#00D9FF] mb-3">{question}</h3>
+      <p className="text-gray-300 leading-relaxed">{answer}</p>
     </div>
   );
 }
@@ -16,7 +16,7 @@ export default function FAQ() {
   const faqs = [
     {
       question: 'How does it work?',
-      answer: 'Upload photos or answer questions. Our AI analyzes everything in 60 seconds and shows you exactly what\'s costing you money.'
+      answer: 'Upload photos or answer questions. Our S.I. analyzes everything in 60 seconds and shows you exactly what\'s costing you money.'
     },
     {
       question: 'What if it doesn\'t find revenue leaks?',
@@ -33,10 +33,10 @@ export default function FAQ() {
   ];
 
   return (
-    <section className="bg-gray-50 py-16 px-4">
+    <section className="relative bg-gradient-to-b from-[#0a0a0a] to-[#1a1a2e] py-20 px-4">
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-3xl sm:text-4xl font-bold text-black mb-12 text-center">
-          Common Questions
+        <h2 className="text-3xl sm:text-4xl font-bold text-white mb-12 text-center">
+          Common <span className="text-[#00FF88]">Questions</span>
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

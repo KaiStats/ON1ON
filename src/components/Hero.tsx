@@ -1,49 +1,174 @@
-import { AlertTriangle } from 'lucide-react';
+import { Zap, X } from 'lucide-react';
 
 export default function Hero() {
+  const handleStartAudit = () => {
+    const signUpButton = document.querySelector('[data-cta="signup"]') as HTMLElement;
+    if (signUpButton) {
+      signUpButton.click();
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const topSignUp = document.querySelector('button[class*="bg-[#FF6B35]"]') as HTMLElement;
+      if (topSignUp) {
+        setTimeout(() => topSignUp.click(), 300);
+      }
+    }
+  };
+
+  const handleSeeHow = () => {
+    const productsSection = document.querySelector('[data-section="products"]');
+    if (productsSection) {
+      productsSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
-    <section className="bg-white pt-12 pb-16 px-4 sm:pt-16 sm:pb-20">
-      <div className="max-w-4xl mx-auto text-center">
-        <h1 className="text-5xl sm:text-7xl font-bold mb-4 tracking-tight">
-          <span className="text-[#FF6B35]">ON1ON</span>
-          <span className="text-gray-900">.live</span>
+    <section className="relative min-h-screen bg-gradient-to-br from-[#0a0a0a] via-[#1a1a2e] to-[#0a0a0a] pt-20 pb-16 px-4 sm:pt-24 sm:pb-20 overflow-hidden">
+      {/* Animated background pattern */}
+      <div className="absolute inset-0 opacity-20">
+        <div className="absolute inset-0" style={{
+          backgroundImage: `linear-gradient(rgba(0, 217, 255, 0.1) 1px, transparent 1px),
+                           linear-gradient(90deg, rgba(0, 217, 255, 0.1) 1px, transparent 1px)`,
+          backgroundSize: '50px 50px',
+          animation: 'slideDown 20s linear infinite'
+        }}></div>
+      </div>
+
+      {/* Glowing orbs */}
+      <div className="absolute top-20 left-10 w-72 h-72 bg-[#00D9FF] rounded-full filter blur-[100px] opacity-20 animate-pulse"></div>
+      <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#00FF88] rounded-full filter blur-[120px] opacity-20 animate-pulse" style={{ animationDelay: '1s' }}></div>
+
+      <div className="relative max-w-5xl mx-auto text-center">
+        {/* Pre-headline */}
+        <div className="inline-flex items-center gap-2 bg-gradient-to-r from-[#00D9FF]/20 to-[#00FF88]/20 border border-[#00D9FF]/50 rounded-full px-6 py-2 mb-8 animate-pulse">
+          <Zap className="text-[#00FF88]" size={18} />
+          <span className="text-[#00D9FF] font-semibold text-sm sm:text-base tracking-wide">
+            Powered by Synthetic Intelligence
+          </span>
+        </div>
+
+        {/* Main Headline */}
+        <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black mb-6 tracking-tight leading-tight">
+          <span className="bg-gradient-to-r from-[#00D9FF] via-[#00FF88] to-[#00D9FF] bg-clip-text text-transparent animate-gradient">
+            The S.I. That Saves
+          </span>
+          <br />
+          <span className="text-white">
+            Food Trucks{' '}
+            <span className="text-[#00FF88]">$10,000+</span>
+          </span>
+          <br />
+          <span className="text-white">Per Year</span>
         </h1>
-        <p className="text-2xl sm:text-3xl font-semibold text-black mb-3">
-          The S.I. That Saves Food Trucks $10,000+ Per Year
-        </p>
-        <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto mb-8">
-          Smart compliance + Revenue optimization for Vegas food trucks
+
+        {/* Subheadline */}
+        <p className="text-xl sm:text-2xl text-gray-300 max-w-3xl mx-auto mb-12 font-medium">
+          Smart compliance + revenue optimization for Las Vegas food trucks.{' '}
+          <span className="text-[#FF006E] font-bold">Stop leaving money on the table.</span>
         </p>
 
-        <div className="bg-amber-50 border-2 border-amber-400 rounded-xl p-6 sm:p-8 max-w-3xl mx-auto mt-8">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <AlertTriangle className="text-amber-600" size={28} />
-            <h2 className="text-xl sm:text-2xl font-bold text-amber-900">
-              REALITY CHECK
+        {/* Reality Check Box */}
+        <div className="relative bg-gradient-to-br from-[#1a1a2e] to-[#0f0f1e] border-2 border-[#00D9FF] rounded-2xl p-6 sm:p-10 max-w-3xl mx-auto mb-12 shadow-[0_0_50px_rgba(0,217,255,0.3)]">
+          {/* Neon glow effect */}
+          <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-[#00D9FF]/20 to-[#00FF88]/20 blur-xl"></div>
+
+          <div className="relative">
+            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6 tracking-tight">
+              The average Vegas food truck loses{' '}
+              <span className="text-[#FF006E] text-3xl sm:text-4xl">$18,000/year</span> to:
             </h2>
+
+            <div className="space-y-4 text-left max-w-2xl mx-auto mb-8">
+              <div className="flex items-start gap-4 bg-black/30 rounded-lg p-4 border border-[#00D9FF]/20">
+                <span className="text-[#00FF88] text-2xl font-bold">•</span>
+                <div>
+                  <span className="text-white text-lg sm:text-xl font-medium">Missed high-revenue events</span>
+                  <span className="text-[#00FF88] text-xl sm:text-2xl font-bold ml-3">$8K</span>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 bg-black/30 rounded-lg p-4 border border-[#00D9FF]/20">
+                <span className="text-[#00FF88] text-2xl font-bold">•</span>
+                <div>
+                  <span className="text-white text-lg sm:text-xl font-medium">Preventable violations & fines</span>
+                  <span className="text-[#00FF88] text-xl sm:text-2xl font-bold ml-3">$4K</span>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 bg-black/30 rounded-lg p-4 border border-[#00D9FF]/20">
+                <span className="text-[#00FF88] text-2xl font-bold">•</span>
+                <div>
+                  <span className="text-white text-lg sm:text-xl font-medium">Operating in low-traffic zones</span>
+                  <span className="text-[#00FF88] text-xl sm:text-2xl font-bold ml-3">$6K</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-center gap-2 mb-8">
+              <X className="text-[#FF006E]" size={32} />
+              <p className="text-xl sm:text-2xl font-bold text-white">
+                How much are{' '}
+                <span className="text-[#FF006E]">YOU</span>{' '}
+                leaving on the table?
+              </p>
+            </div>
           </div>
-          <p className="text-base sm:text-lg text-gray-800 mb-4">
-            The average Vegas food truck loses $18,000/year to:
-          </p>
-          <ul className="text-left max-w-xl mx-auto space-y-2 text-gray-800">
-            <li className="flex items-start gap-2">
-              <span className="text-amber-600 font-bold">•</span>
-              <span className="text-base sm:text-lg">Missed high-revenue events ($8K)</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-amber-600 font-bold">•</span>
-              <span className="text-base sm:text-lg">Preventable violations & fines ($4K)</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-amber-600 font-bold">•</span>
-              <span className="text-base sm:text-lg">Operating in low-traffic zones ($6K)</span>
-            </li>
-          </ul>
-          <p className="text-lg sm:text-xl font-bold text-amber-900 mt-6">
-            How much are YOU leaving on the table?
-          </p>
+        </div>
+
+        {/* CTAs */}
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
+          <button
+            onClick={handleStartAudit}
+            className="group relative px-8 sm:px-12 py-4 sm:py-5 bg-gradient-to-r from-[#00FF88] to-[#00D9FF] text-black font-bold text-lg sm:text-xl rounded-xl shadow-[0_0_30px_rgba(0,255,136,0.5)] hover:shadow-[0_0_50px_rgba(0,255,136,0.8)] transition-all duration-300 transform hover:scale-105"
+          >
+            <span className="relative z-10">Start Free Audit</span>
+            <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#00D9FF] to-[#00FF88] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </button>
+
+          <button
+            onClick={handleSeeHow}
+            className="px-8 sm:px-12 py-4 sm:py-5 border-2 border-[#00D9FF] text-[#00D9FF] font-bold text-lg sm:text-xl rounded-xl hover:bg-[#00D9FF]/10 transition-all duration-300 transform hover:scale-105"
+          >
+            See How S.I. Works
+          </button>
+        </div>
+
+        {/* Trust badge */}
+        <div className="inline-flex items-center gap-2 text-gray-400">
+          <div className="flex -space-x-2">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#00D9FF] to-[#00FF88] border-2 border-[#0a0a0a]"></div>
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#00FF88] to-[#00D9FF] border-2 border-[#0a0a0a]"></div>
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#00D9FF] to-[#FF006E] border-2 border-[#0a0a0a]"></div>
+          </div>
+          <span className="text-sm sm:text-base font-medium">
+            Trusted by <span className="text-[#00FF88] font-bold">50+ Vegas food trucks</span>
+          </span>
         </div>
       </div>
+
+      <style>{`
+        @keyframes slideDown {
+          0% {
+            transform: translateY(0);
+          }
+          100% {
+            transform: translateY(50px);
+          }
+        }
+
+        @keyframes gradient {
+          0%, 100% {
+            background-position: 0% 50%;
+          }
+          50% {
+            background-position: 100% 50%;
+          }
+        }
+
+        .animate-gradient {
+          background-size: 200% auto;
+          animation: gradient 3s ease infinite;
+        }
+      `}</style>
     </section>
   );
 }
