@@ -86,23 +86,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         throw new Error('No user returned from signup');
       }
 
-      // Create profile immediately if trigger fails
-      const { error: profileError } = await supabase
-        .from('user_profiles')
-        .insert({
-          id: data.user.id,
-          email: data.user.email || email,
-          truck_name: truckName,
-          phone_number: phoneNumber,
-        })
-        .select()
-        .maybeSingle();
-
-      if (profileError && !profileError.message.includes('duplicate')) {
-        console.error('Profile creation error:', profileError);
-      }
-
-      console.log('User signup successful, profile created');
+      console.log('User signup successful, profile will be created by database trigger');
 
       return { error: null };
     } catch (error) {
