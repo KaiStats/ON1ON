@@ -1,27 +1,77 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient } from '@supabase/supabase-js'
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || '';
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
 
 if (!supabaseUrl || !supabaseAnonKey) {
-  console.error('Missing Supabase environment variables. Auth features will not work.');
+  throw new Error('Missing Supabase environment variables')
 }
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+  auth: {
+    autoRefreshToken: true,
+    persistSession: true,
+    detectSessionInUrl: true
+  }
+})
 
-export type UserProfile = {
-  id: string;
-  email: string;
-  truck_name: string;
-  phone_number: string | null;
-  created_at: string;
-  updated_at: string;
-};
-
-export type UserPurchase = {
-  id: string;
-  user_id: string;
-  product_name: string;
-  purchased_at: string;
-  price: number;
-};
+export type Database = {
+  public: {
+    Tables: {
+      user_profiles: {
+        Row: {
+          id: string
+          email: string
+          truck_name: string
+          phone_number: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id: string
+          email: string
+          truck_name: string
+          phone_number?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          email?: string
+          truck_name?: string
+          phone_number?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+      }
+      stripe_user_subscriptions: {
+        Row: {
+          customer_id: string
+          subscription_id: string | null
+          subscription_status: string
+          price_id: string | null
+          current_period_start: number | null
+          current_period_end: number | null
+          cancel_at_period_end: boolean | null
+          payment_method_brand: string | null
+          payment_method_last4: string | null
+        }
+      }
+    }
+    Views: {
+      stripe_user_subscriptions: {
+        Row: {
+          customer_id: string
+          subscription_id: string | null
+          subscription_status: string
+          price_id: string | null
+          current_period_start: number | null
+          current_period_end: number | null
+          cancel_at_period_end: boolean | null
+          payment_method_brand: string | null
+          payment_method_last4: string | null
+        }
+      }
+    }
+  }
+}
