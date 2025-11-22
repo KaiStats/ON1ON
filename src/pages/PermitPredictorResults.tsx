@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
   Target,
@@ -55,9 +54,17 @@ interface PredictionResult {
   ai_tokens_used?: number;
 }
 
-const PermitPredictorResults: React.FC = () => {
-  const { predictionId } = useParams<{ predictionId: string }>();
-  const navigate = useNavigate();
+interface PermitPredictorResultsProps {
+  predictionId: string;
+  onNavigateToDashboard?: () => void;
+  onNavigateToPermitPredictor?: () => void;
+}
+
+const PermitPredictorResults: React.FC<PermitPredictorResultsProps> = ({
+  predictionId,
+  onNavigateToDashboard,
+  onNavigateToPermitPredictor
+}) => {
   const [result, setResult] = useState<PredictionResult | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -69,7 +76,7 @@ const PermitPredictorResults: React.FC = () => {
   useEffect(() => {
     const fetchResults = async () => {
       if (!user || !predictionId) {
-        navigate('/dashboard');
+        if (onNavigateToDashboard) onNavigateToDashboard();
         return;
       }
 
@@ -83,7 +90,7 @@ const PermitPredictorResults: React.FC = () => {
 
         if (dbError) throw dbError;
         if (!data) {
-          navigate('/dashboard');
+          if (onNavigateToDashboard) onNavigateToDashboard();
           return;
         }
 
@@ -170,7 +177,7 @@ const PermitPredictorResults: React.FC = () => {
           <h2 className="text-2xl font-bold text-gray-900 mb-2">Results Not Found</h2>
           <p className="text-gray-600 mb-6">{error || 'Could not load prediction results'}</p>
           <button
-            onClick={() => navigate('/permit-predictor')}
+            onClick={onNavigateToPermitPredictor}
             className="bg-[#00D9FF]/100 text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-600"
           >
             Try Again
@@ -224,7 +231,7 @@ const PermitPredictorResults: React.FC = () => {
       <div className="max-w-5xl mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-6">
           <button
-            onClick={() => navigate('/dashboard')}
+            onClick={onNavigateToDashboard}
             className="flex items-center text-gray-600 hover:text-gray-900 transition-colors"
           >
             <ArrowLeft className="w-5 h-5 mr-2" />
@@ -538,7 +545,7 @@ const PermitPredictorResults: React.FC = () => {
             <span>Email Me This Report</span>
           </button>
           <button
-            onClick={() => navigate('/permit-predictor')}
+            onClick={onNavigateToPermitPredictor}
             className="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-4 px-6 rounded-lg transition flex items-center justify-center space-x-2"
           >
             <RefreshCw className="w-5 h-5" />

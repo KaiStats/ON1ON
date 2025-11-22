@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { ArrowLeft, Target, CheckCircle2, AlertCircle } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import { calculateApprovalScore } from '../services/permitPredictor';
@@ -16,8 +15,12 @@ interface FormAnswers {
   staffCertified: boolean | null;
 }
 
-const PermitPredictor: React.FC = () => {
-  const navigate = useNavigate();
+interface PermitPredictorProps {
+  onNavigateToDashboard?: () => void;
+  onNavigateToResults?: (predictionId: string) => void;
+}
+
+const PermitPredictor: React.FC<PermitPredictorProps> = ({ onNavigateToDashboard, onNavigateToResults }) => {
   const { user } = useAuth();
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<FormAnswers>({
@@ -164,7 +167,9 @@ const PermitPredictor: React.FC = () => {
 
       if (dbError) throw dbError;
 
-      navigate(`/permit-predictor/results/${predictionId}`);
+      if (onNavigateToResults) {
+        onNavigateToResults(predictionId);
+      }
     } catch (err) {
       console.error('Error saving prediction:', err);
       setError('Failed to calculate your odds. Please try again.');
@@ -178,7 +183,7 @@ const PermitPredictor: React.FC = () => {
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-3xl mx-auto px-4 py-8">
         <button
-          onClick={() => navigate('/dashboard')}
+          onClick={onNavigateToDashboard}
           className="flex items-center text-gray-600 hover:text-gray-900 mb-6 transition-colors"
         >
           <ArrowLeft className="w-5 h-5 mr-2" />

@@ -113,10 +113,29 @@ function AppContent() {
       );
     }
     if (appState.view === 'permit-predictor') {
-      return <PermitPredictor />;
+      return <PermitPredictor
+        onNavigateToDashboard={() => {
+          window.history.pushState({}, '', '/dashboard');
+          setAppState({ view: 'dashboard' });
+        }}
+        onNavigateToResults={(predictionId) => {
+          window.history.pushState({}, '', `/permit-predictor/results/${predictionId}`);
+          setAppState({ view: 'permit-predictor-results', predictionId });
+        }}
+      />;
     }
     if (appState.view === 'permit-predictor-results' && appState.predictionId) {
-      return <PermitPredictorResults />;
+      return <PermitPredictorResults
+        predictionId={appState.predictionId}
+        onNavigateToDashboard={() => {
+          window.history.pushState({}, '', '/dashboard');
+          setAppState({ view: 'dashboard' });
+        }}
+        onNavigateToPermitPredictor={() => {
+          window.history.pushState({}, '', '/permit-predictor');
+          setAppState({ view: 'permit-predictor' });
+        }}
+      />;
     }
     return <Dashboard
       onNavigateToRevenueAuditor={() => setAppState({ view: 'revenue-auditor' })}
