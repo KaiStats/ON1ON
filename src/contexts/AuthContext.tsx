@@ -6,7 +6,7 @@ interface AuthContextType {
   user: User | null;
   profile: UserProfile | null;
   loading: boolean;
-  signUp: (email: string, password: string, truckName: string, phoneNumber: string) => Promise<{ error: Error | null; needsEmailConfirmation?: boolean }>;
+  signUp: (email: string, password: string, truckName: string, phoneNumber: string) => Promise<{ error: Error | null }>;
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
   signOut: () => Promise<void>;
 }
@@ -62,13 +62,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signUp = async (email: string, password: string, truckName: string, phoneNumber: string) => {
     try {
-      const siteUrl = window.location.origin;
-
-      const { data, error: signUpError } = await supabase.auth.signUp({
+      const { error: signUpError } = await supabase.auth.signUp({
         email,
         password,
         options: {
-          emailRedirectTo: `${siteUrl}/login?confirmed=true`,
           data: {
             truck_name: truckName,
             phone_number: phoneNumber,
@@ -82,12 +79,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
 
       console.log('User signup successful. Profile will be auto-created by database trigger.');
-      console.log('Email confirmation required:', data.user?.identities?.length === 0);
 
-      return {
-        error: null,
-        needsEmailConfirmation: data.user?.identities?.length === 0
-      };
+      return { error: null };
     } catch (error) {
       console.error('SignUp process failed:', error);
       return { error: error as Error };

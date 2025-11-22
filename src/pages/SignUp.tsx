@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
-import { Truck, Eye, EyeOff, Loader2, Mail } from 'lucide-react';
+import { Truck, Eye, EyeOff, Loader2 } from 'lucide-react';
 
 interface SignUpProps {
   onNavigateToLogin: () => void;
@@ -16,8 +16,6 @@ export default function SignUp({ onNavigateToLogin }: SignUpProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [emailError, setEmailError] = useState('');
   const [passwordError, setPasswordError] = useState('');
-  const [showEmailSent, setShowEmailSent] = useState(false);
-  const [submittedEmail, setSubmittedEmail] = useState('');
   const { signUp } = useAuth();
 
   const formatPhoneNumber = (value: string) => {
@@ -72,7 +70,7 @@ export default function SignUp({ onNavigateToLogin }: SignUpProps) {
 
     setLoading(true);
 
-    const { error: signUpError, needsEmailConfirmation } = await signUp(email, password, truckName, phoneNumber);
+    const { error: signUpError } = await signUp(email, password, truckName, phoneNumber);
 
     if (signUpError) {
       const errorMessage = signUpError.message.toLowerCase();
@@ -87,52 +85,9 @@ export default function SignUp({ onNavigateToLogin }: SignUpProps) {
 
       setLoading(false);
     } else {
-      if (needsEmailConfirmation) {
-        setSubmittedEmail(email);
-        setShowEmailSent(true);
-        setLoading(false);
-      } else {
-        setLoading(false);
-        setTimeout(() => {
-          onNavigateToLogin();
-        }, 500);
-      }
+      setLoading(false);
     }
   };
-
-  if (showEmailSent) {
-    return (
-      <div className="min-h-screen bg-vegas-gradient flex items-center justify-center px-4 py-12">
-        <div className="max-w-md w-full bg-card-gradient rounded-2xl shadow-neon-cyan border border-vegas-neon-cyan/30 p-8">
-          <div className="text-center">
-            <div className="inline-flex items-center justify-center w-20 h-20 bg-vegas-neon-green/20 rounded-full mb-6 border-2 border-vegas-neon-green shadow-neon-green">
-              <Mail className="text-vegas-neon-green" size={40} />
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-white mb-4">
-              Check your email!
-            </h1>
-            <p className="text-gray-300 mb-2">
-              We sent a confirmation link to:
-            </p>
-            <p className="text-vegas-neon-green font-semibold mb-6">
-              {submittedEmail}
-            </p>
-            <div className="bg-vegas-neon-cyan/10 border border-vegas-neon-cyan/50 rounded-lg p-4 mb-6">
-              <p className="text-sm text-gray-300">
-                Click the link to activate your account, then come back and log in.
-              </p>
-            </div>
-            <button
-              onClick={onNavigateToLogin}
-              className="w-full bg-gradient-to-r from-vegas-neon-green to-vegas-neon-cyan hover:shadow-neon-cyan text-black font-bold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-neon-green"
-            >
-              Go to Login
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-vegas-gradient flex items-center justify-center px-4 py-12">
