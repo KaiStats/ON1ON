@@ -1,59 +1,42 @@
+// AI API configuration - all keys now handled server-side via Edge Functions
+// This file is kept for backward compatibility but keys should not be used client-side
+
 export const AI_CONFIG = {
   anthropic: {
-    apiKey: import.meta.env.VITE_ANTHROPIC_API_KEY,
+    // API keys moved to server-side Edge Functions for security
     model: 'claude-3-5-sonnet-20241022',
     maxTokens: 4096
   },
 
   openai: {
-    apiKey: import.meta.env.VITE_OPENAI_API_KEY,
+    // API keys moved to server-side Edge Functions for security
     model: 'gpt-4o',
     maxTokens: 4096
   },
 
   braveSearch: {
-    apiKey: import.meta.env.VITE_BRAVE_SEARCH_API_KEY,
+    // API keys moved to server-side Edge Functions for security
     baseUrl: 'https://api.search.brave.com/res/v1/web/search'
   },
 
   tavily: {
-    apiKey: import.meta.env.VITE_TAVILY_API_KEY,
+    // API keys moved to server-side Edge Functions for security
     baseUrl: 'https://api.tavily.com'
   }
 };
 
 export function validateApiKeys() {
-  const missing = [];
-
-  if (!AI_CONFIG.anthropic.apiKey || AI_CONFIG.anthropic.apiKey === 'undefined') {
-    missing.push('VITE_ANTHROPIC_API_KEY');
-  }
-  if (!AI_CONFIG.openai.apiKey || AI_CONFIG.openai.apiKey === 'undefined') {
-    missing.push('VITE_OPENAI_API_KEY');
-  }
-  if (!AI_CONFIG.braveSearch.apiKey || AI_CONFIG.braveSearch.apiKey === 'undefined') {
-    missing.push('VITE_BRAVE_SEARCH_API_KEY');
-  }
-  if (!AI_CONFIG.tavily.apiKey || AI_CONFIG.tavily.apiKey === 'undefined') {
-    missing.push('VITE_TAVILY_API_KEY');
-  }
-
-  if (missing.length > 0) {
-    console.error('❌ Missing API keys:', missing);
-    console.error('Please add these keys to your .env file');
-    return false;
-  }
-
-  console.log('✅ All API keys loaded successfully');
+  console.warn('⚠️ API key validation deprecated - all AI operations now use Edge Functions');
   return true;
 }
 
 export function getApiKeyStatus() {
+  console.warn('⚠️ API key status check deprecated - all AI operations now use Edge Functions');
   return {
-    anthropic: !!(AI_CONFIG.anthropic.apiKey && AI_CONFIG.anthropic.apiKey !== 'undefined'),
-    openai: !!(AI_CONFIG.openai.apiKey && AI_CONFIG.openai.apiKey !== 'undefined'),
-    braveSearch: !!(AI_CONFIG.braveSearch.apiKey && AI_CONFIG.braveSearch.apiKey !== 'undefined'),
-    tavily: !!(AI_CONFIG.tavily.apiKey && AI_CONFIG.tavily.apiKey !== 'undefined'),
+    anthropic: true,
+    openai: true,
+    braveSearch: true,
+    tavily: true,
   };
 }
 

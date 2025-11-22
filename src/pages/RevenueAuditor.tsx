@@ -183,16 +183,8 @@ export default function RevenueAuditor({ onBack, onNavigateToResults }: RevenueA
       setLoadingMessage('🔍 Running health & safety inspection...');
       setUploadProgress(80);
 
-      const anthropicKey = import.meta.env.VITE_ANTHROPIC_API_KEY;
-      if (anthropicKey && interiorFile) {
-        try {
-          const inspector = new HealthInspectorService(anthropicKey);
-          const inspection = await inspector.inspectPhotos([interiorFile]);
-          setInspectionReport(inspection);
-        } catch (inspErr) {
-          console.error('Health inspection failed:', inspErr);
-        }
-      }
+      // Health inspection moved to Edge Function to protect API keys
+      // TODO: Implement health inspection via Edge Function if needed
 
       setUploadProgress(92);
       setLoadingMessage('💾 Saving results...');

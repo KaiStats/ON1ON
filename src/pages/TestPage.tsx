@@ -30,8 +30,7 @@ export default function TestPage() {
               <li>• Node Environment: {import.meta.env.MODE}</li>
               <li>• Base URL: {import.meta.env.BASE_URL}</li>
               <li>• Supabase URL: {import.meta.env.VITE_SUPABASE_URL ? '✓ Set' : '✗ Missing'}</li>
-              <li>• Anthropic Key: {import.meta.env.VITE_ANTHROPIC_API_KEY ? '✓ Set' : '✗ Missing'}</li>
-              <li>• OpenAI Key: {import.meta.env.VITE_OPENAI_API_KEY ? '✓ Set' : '✗ Missing'}</li>
+              <li>• AI Services: ✓ Server-side Edge Functions</li>
             </ul>
           </div>
 

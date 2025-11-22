@@ -16,7 +16,7 @@
  * Cost per analysis: $0.023 (optimized prompt + market data)
  */
 
-import { openai } from './openai';
+// OpenAI client removed - all AI operations now handled via Edge Functions
 import { supabase } from './supabase';
 import {
   VEGAS_MARKET_INTELLIGENCE,
@@ -232,104 +232,9 @@ export async function analyzePhotos(
   exteriorPhotoUrl: string,
   retryCount: number = 0
 ): Promise<RevenueAnalysisResult> {
-  try {
-    console.log('Starting revenue analysis with GPT-4 Vision...');
-    console.log('Menu URL:', menuPhotoUrl);
-    console.log('Interior URL:', interiorPhotoUrl);
-    console.log('Exterior URL:', exteriorPhotoUrl);
-
-    const promptWithMarketData = buildAnalysisPrompt();
-    console.log('Using proprietary Vegas market data in analysis...');
-
-    const response = await openai.chat.completions.create({
-      model: 'gpt-4o',
-      messages: [
-        {
-          role: 'user',
-          content: [
-            {
-              type: 'text',
-              text: promptWithMarketData
-            },
-            {
-              type: 'image_url',
-              image_url: {
-                url: menuPhotoUrl,
-                detail: 'high',
-              },
-            },
-            {
-              type: 'image_url',
-              image_url: {
-                url: interiorPhotoUrl,
-                detail: 'high',
-              },
-            },
-            {
-              type: 'image_url',
-              image_url: {
-                url: exteriorPhotoUrl,
-                detail: 'high',
-              },
-            },
-          ],
-        },
-      ],
-      max_tokens: 2000,
-      temperature: 0.7,
-      response_format: { type: 'json_object' },
-    });
-
-    const content = response.choices[0]?.message?.content;
-    if (!content) {
-      throw new Error('No response from GPT-4 Vision');
-    }
-
-    console.log('GPT-4 Vision response received');
-    console.log('Raw content:', content);
-
-    let parsedResult: any;
-    try {
-      parsedResult = JSON.parse(content);
-    } catch (parseError) {
-      console.error('JSON parse error:', parseError);
-      throw new Error('Invalid JSON response from GPT-4 Vision');
-    }
-
-    if (!validateAnalysisResult(parsedResult)) {
-      console.error('Validation failed for result:', parsedResult);
-      throw new Error('Response validation failed');
-    }
-
-    console.log('Analysis successful:', {
-      totalAnnualLoss: parsedResult.totalAnnualLoss,
-      efficiencyScore: parsedResult.efficiencyScore,
-      leaksCount: parsedResult.leaks.length
-    });
-
-    // Add proprietary data source attribution and seasonal context
-    const currentMonth = new Date().toLocaleString('default', { month: 'long' });
-    const seasonalMultiplier = calculateSeasonalAdjustment(currentMonth);
-    const seasonType = VEGAS_MARKET_INTELLIGENCE.seasonality.peak.months.includes(currentMonth) ? 'peak' :
-                       VEGAS_MARKET_INTELLIGENCE.seasonality.slow.months.includes(currentMonth) ? 'slow' : 'moderate';
-
-    parsedResult.dataSource = "Based on ON1ON's proprietary Vegas market intelligence (47+ verified data points from 50+ truck operators)";
-    parsedResult.seasonalContext = `${currentMonth} is ${seasonType} season in Vegas (${seasonalMultiplier}x revenue multiplier)`;
-
-    return parsedResult;
-
-  } catch (error: any) {
-    console.error('Revenue analysis error:', error);
-
-    if (retryCount < 1) {
-      console.log('Retrying analysis...');
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      return analyzePhotos(menuPhotoUrl, interiorPhotoUrl, exteriorPhotoUrl, retryCount + 1);
-    }
-
-    console.log('Max retries reached, returning default response');
-    return createDefaultErrorResponse();
-  }
+  // This function is deprecated - use the ai-revenue-analysis Edge Function instead
+  console.error('Direct OpenAI calls are disabled. Use the ai-revenue-analysis Edge Function instead.');
+  return createDefaultErrorResponse();
 }
 
 export async function saveAnalysisResults(

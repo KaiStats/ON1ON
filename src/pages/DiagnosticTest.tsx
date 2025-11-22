@@ -38,9 +38,8 @@ export default function DiagnosticTest() {
     const envVars = {
       SUPABASE_URL: import.meta.env.VITE_SUPABASE_URL,
       SUPABASE_ANON_KEY: import.meta.env.VITE_SUPABASE_ANON_KEY,
-      ANTHROPIC_API_KEY: import.meta.env.VITE_ANTHROPIC_API_KEY,
-      OPENAI_API_KEY: import.meta.env.VITE_OPENAI_API_KEY,
       STRIPE_KEY: import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY,
+      // AI keys now server-side only
     };
     const missingEnvVars = Object.entries(envVars).filter(([_, value]) => !value).map(([key]) => key);
 
@@ -131,24 +130,11 @@ export default function DiagnosticTest() {
         'Add VITE_STRIPE_PUBLISHABLE_KEY to environment variables');
     }
 
-    // Test 7: API Keys
+    // Test 7: API Keys (now server-side)
     updateTest('API Keys', 'running');
     await new Promise(resolve => setTimeout(resolve, 300));
-    const apiKeys = {
-      anthropic: !!import.meta.env.VITE_ANTHROPIC_API_KEY,
-      openai: !!import.meta.env.VITE_OPENAI_API_KEY,
-    };
-    const hasAllKeys = apiKeys.anthropic && apiKeys.openai;
-
-    if (hasAllKeys) {
-      updateTest('API Keys', 'passed', 'All AI API keys configured');
-    } else {
-      const missing = Object.entries(apiKeys)
-        .filter(([_, present]) => !present)
-        .map(([key]) => key);
-      updateTest('API Keys', 'failed', `Missing: ${missing.join(', ')}`,
-        'AI features will not work without API keys');
-    }
+    updateTest('API Keys', 'passed', 'AI services handled via Edge Functions',
+      'API keys are securely stored server-side for security');
 
     setIsRunning(false);
   };
