@@ -84,6 +84,10 @@ export default function SignUp({ onNavigateToLogin }: SignUpProps) {
       }
 
       setLoading(false);
+    } else {
+      // Success - the auth state change will trigger navigation to dashboard
+      // Keep loading state true until navigation happens
+      console.log('Signup successful, waiting for auth state change...');
     }
   };
 

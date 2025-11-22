@@ -86,7 +86,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         throw new Error('No user returned from signup');
       }
 
-      console.log('User signup successful, profile will be created by database trigger');
+      console.log('User signup successful:', {
+        userId: data.user.id,
+        email: data.user.email,
+        hasSession: !!data.session
+      });
+
+      // If session exists, set user immediately
+      if (data.session) {
+        setUser(data.user);
+        // Load profile after a short delay to allow trigger to complete
+        setTimeout(() => loadProfile(data.user.id), 500);
+      }
 
       return { error: null };
     } catch (error) {

@@ -118,7 +118,13 @@ function AppContent() {
     if (appState.view === 'permit-predictor-results' && appState.predictionId) {
       return <PermitPredictorResults />;
     }
-    return <Dashboard onNavigateToRevenueAuditor={() => setAppState({ view: 'revenue-auditor' })} />;
+    return <Dashboard
+      onNavigateToRevenueAuditor={() => setAppState({ view: 'revenue-auditor' })}
+      onNavigateToPermitPredictor={() => {
+        window.history.pushState({}, '', '/permit-predictor');
+        setAppState({ view: 'permit-predictor' });
+      }}
+    />;
   }
 
   if (appState.view === 'signup') {

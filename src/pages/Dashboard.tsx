@@ -46,9 +46,10 @@ function NavigationCard({ icon, title, description, buttonText, owned, onClick }
 
 interface DashboardProps {
   onNavigateToRevenueAuditor: () => void;
+  onNavigateToPermitPredictor?: () => void;
 }
 
-export default function Dashboard({ onNavigateToRevenueAuditor }: DashboardProps) {
+export default function Dashboard({ onNavigateToRevenueAuditor, onNavigateToPermitPredictor }: DashboardProps) {
   const { profile, signOut } = useAuth();
   const [purchases, setPurchases] = useState<UserPurchase[]>([]);
   const [loading, setLoading] = useState(true);
@@ -181,10 +182,7 @@ export default function Dashboard({ onNavigateToRevenueAuditor }: DashboardProps
               description="Check approval odds before applying"
               buttonText="Check Odds →"
               owned={hasPurchased('Permit Predictor')}
-              onClick={() => {
-                window.history.pushState({}, '', '/permit-predictor');
-                window.location.reload();
-              }}
+              onClick={onNavigateToPermitPredictor}
             />
             <NavigationCard
               icon="📋"
