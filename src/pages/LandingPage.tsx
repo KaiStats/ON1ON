@@ -36,6 +36,11 @@ export default function LandingPage({
         onNavigateToPricing={onNavigateToPricing}
       />
       <WhatIsSI onStartAudit={onNavigateToSignUp} />
+      <ProductCards
+        onNavigateToRevenueAuditor={onNavigateToRevenueAuditor}
+        onNavigateToPermitPredictor={onNavigateToPermitPredictor}
+        onNavigateToPricing={onNavigateToPricing}
+      />
       <StartFreeDashboard onNavigateToSignUp={onNavigateToSignUp} />
       <SocialProof />
       <Testimonials />
