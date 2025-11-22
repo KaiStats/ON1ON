@@ -152,12 +152,6 @@ function AppContent() {
     <div className="min-h-screen bg-vegas-gradient">
       <div className="fixed top-4 right-4 z-50 flex gap-3">
         <button
-          onClick={() => setAppState({ view: 'test' })}
-          className="px-4 py-2 bg-vegas-dark-deep text-gray-300 font-semibold rounded-lg border border-vegas-neon-cyan/30 shadow-neon-cyan hover:shadow-neon-green transition hover:border-vegas-neon-green/50 text-sm"
-        >
-          Test
-        </button>
-        <button
           onClick={() => {
             window.history.pushState({}, '', '/login');
             setAppState({ view: 'login' });
