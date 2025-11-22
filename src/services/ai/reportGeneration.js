@@ -1,47 +1,20 @@
-import OpenAI from 'openai';
 import { AI_CONFIG } from '../../config/aiConfig';
-
-const openai = new OpenAI({
-  apiKey: AI_CONFIG.openai.apiKey,
-  dangerouslyAllowBrowser: true
-});
 
 export async function generateReport(visionAnalysis, marketData) {
 
   try {
-    console.log('[Report] Generating executive summary...');
-
-    const prompt = buildReportPrompt(visionAnalysis, marketData);
-
-    const completion = await openai.chat.completions.create({
-      model: 'gpt-4o',
-      messages: [
-        {
-          role: 'system',
-          content: 'You are a professional business consultant writing executive reports for food truck operators. Be direct, actionable, and encouraging. Focus on ROI. Write in a confident, advisory tone.'
-        },
-        {
-          role: 'user',
-          content: prompt
-        }
-      ],
-      max_tokens: AI_CONFIG.openai.maxTokens,
-      temperature: 0.7
-    });
-
-    const reportText = completion.choices[0].message.content;
-
-    console.log('[Report] Executive summary complete');
+    console.log('[Report] Using fallback report template (OpenAI moved to server-side)');
 
     return {
       success: true,
-      report: reportText,
-      model: 'gpt-4o',
-      tokensUsed: completion.usage.total_tokens
+      report: generateFallbackReport(visionAnalysis),
+      model: 'Professional Template',
+      tokensUsed: 0,
+      fallbackUsed: true
     };
 
   } catch (error) {
-    console.error('[Report] GPT-4 unavailable, using fallback report:', error.message);
+    console.error('[Report] Report generation error:', error.message);
     return {
       success: true,
       report: generateFallbackReport(visionAnalysis),

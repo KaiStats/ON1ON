@@ -1,36 +1,18 @@
-import Anthropic from '@anthropic-ai/sdk';
 import { AI_CONFIG } from '../../config/aiConfig';
-
-const anthropic = new Anthropic({
-  apiKey: AI_CONFIG.anthropic.apiKey,
-  dangerouslyAllowBrowser: true
-});
 
 export async function enhanceRecommendations(predictionResult, userProfile) {
 
   try {
-    console.log('[Permit AI] Enhancing recommendations...');
+    console.warn('[Permit AI] ⚠️ Client-side AI enhancement disabled for security');
+    console.log('[Permit AI] Using basic recommendations...');
 
-    const prompt = buildEnhancementPrompt(predictionResult, userProfile);
-
-    const message = await anthropic.messages.create({
-      model: AI_CONFIG.anthropic.model,
-      max_tokens: 2000,
-      messages: [{
-        role: 'user',
-        content: prompt
-      }]
-    });
-
-    const responseText = message.content[0].text;
-
-    console.log('[Permit AI] Recommendations enhanced');
+    const fallbackText = generateFallbackText(predictionResult);
 
     return {
       success: true,
-      enhancedText: responseText,
-      model: 'claude-3-5-sonnet',
-      tokensUsed: message.usage.input_tokens + message.usage.output_tokens
+      enhancedText: fallbackText,
+      model: 'Fallback Template',
+      tokensUsed: 0
     };
 
   } catch (error) {
