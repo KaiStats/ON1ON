@@ -84,8 +84,6 @@ export default function SignUp({ onNavigateToLogin }: SignUpProps) {
       }
 
       setLoading(false);
-    } else {
-      setLoading(false);
     }
   };
 

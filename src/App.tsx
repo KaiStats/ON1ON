@@ -60,6 +60,13 @@ function AppContent() {
   const { user, loading } = useAuth();
 
   useEffect(() => {
+    if (user && (appState.view === 'login' || appState.view === 'signup')) {
+      window.history.pushState({}, '', '/dashboard');
+      setAppState({ view: 'dashboard' });
+    }
+  }, [user, appState.view]);
+
+  useEffect(() => {
     const handlePopState = () => {
       const path = window.location.pathname;
       if (path === '/login') {
