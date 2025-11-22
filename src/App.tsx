@@ -80,9 +80,9 @@ function AppContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#0a0a0a] via-[#1a1a2e] to-[#0a0a0a] flex items-center justify-center">
+      <div className="min-h-screen bg-vegas-gradient flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#00FF88] mx-auto mb-4"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-vegas-neon-green mx-auto mb-4 shadow-neon-green"></div>
           <p className="text-gray-300">Loading...</p>
         </div>
       </div>
@@ -150,11 +150,11 @@ function AppContent() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0a0a0a] via-[#1a1a2e] to-[#0a0a0a]">
+    <div className="min-h-screen bg-vegas-gradient">
       <div className="fixed top-4 right-4 z-50 flex gap-3">
         <button
           onClick={() => setAppState({ view: 'test' })}
-          className="px-4 py-2 bg-[#1a1a2e] text-gray-300 font-semibold rounded-lg border border-[#00D9FF]/30 shadow-[0_0_15px_rgba(0,217,255,0.2)] hover:shadow-[0_0_25px_rgba(0,217,255,0.4)] transition hover:border-[#00FF88]/50 text-sm"
+          className="px-4 py-2 bg-vegas-dark-deep text-gray-300 font-semibold rounded-lg border border-vegas-neon-cyan/30 shadow-neon-cyan hover:shadow-neon-green transition hover:border-vegas-neon-green/50 text-sm"
         >
           Test
         </button>
@@ -163,7 +163,7 @@ function AppContent() {
             window.history.pushState({}, '', '/login');
             setAppState({ view: 'login' });
           }}
-          className="px-6 py-2 bg-[#1a1a2e] text-[#00D9FF] font-bold rounded-lg shadow-[0_0_15px_rgba(0,217,255,0.3)] hover:shadow-[0_0_25px_rgba(0,217,255,0.5)] transition border-2 border-[#00D9FF]/50 hover:scale-105 transform"
+          className="px-6 py-2 bg-vegas-dark-deep text-vegas-neon-cyan font-bold rounded-lg shadow-neon-cyan hover:shadow-neon-green transition border-2 border-vegas-neon-cyan/50 hover:scale-105 transform"
         >
           Login
         </button>
@@ -172,7 +172,7 @@ function AppContent() {
             window.history.pushState({}, '', '/signup');
             setAppState({ view: 'signup' });
           }}
-          className="px-6 py-2 bg-gradient-to-r from-[#00FF88] to-[#00D9FF] text-black font-bold rounded-lg shadow-[0_0_20px_rgba(0,255,136,0.4)] hover:shadow-[0_0_30px_rgba(0,255,136,0.6)] transition hover:scale-105 transform"
+          className="px-6 py-2 bg-gradient-to-r from-vegas-neon-green to-vegas-neon-cyan text-black font-bold rounded-lg shadow-neon-green hover:shadow-neon-cyan transition hover:scale-105 transform animate-glow"
         >
           Sign Up
         </button>
