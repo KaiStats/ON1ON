@@ -37,10 +37,10 @@ export default function Login({ onNavigateToSignUp }: LoginProps) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0a0a0a] via-[#1a1a2e] to-[#0a0a0a] flex items-center justify-center px-4 py-12">
-      <div className="max-w-md w-full bg-gradient-to-br from-[#1a1a2e] to-[#0f0f1e] rounded-2xl shadow-[0_0_40px_rgba(0,217,255,0.2)] border border-[#00D9FF]/30 p-8">
+    <div className="min-h-screen bg-vegas-gradient flex items-center justify-center px-4 py-12">
+      <div className="max-w-md w-full bg-card-gradient rounded-2xl shadow-neon-cyan border border-vegas-neon-cyan/30 p-8">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-[#00FF88] to-[#00D9FF] rounded-full mb-4">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-vegas-neon-green to-vegas-neon-cyan rounded-full mb-4 shadow-neon-green">
             <Truck className="text-black" size={32} />
           </div>
           <h1 className="text-3xl font-bold text-white mb-2">Welcome Back</h1>
@@ -48,14 +48,14 @@ export default function Login({ onNavigateToSignUp }: LoginProps) {
         </div>
 
         {showConfirmed && (
-          <div className="mb-6 p-4 bg-[#00FF88]/10 border border-[#00FF88] rounded-lg text-[#00FF88] text-sm flex items-center gap-2">
+          <div className="mb-6 p-4 bg-vegas-neon-green/10 border border-vegas-neon-green rounded-lg text-vegas-neon-green text-sm flex items-center gap-2">
             <CheckCircle size={20} />
             <span>Email confirmed! You can now log in.</span>
           </div>
         )}
 
         {error && (
-          <div className="mb-6 p-4 bg-[#FF006E]/10 border border-[#FF006E] rounded-lg text-[#FF006E] text-sm">
+          <div className="mb-6 p-4 bg-vegas-neon-pink/10 border border-vegas-neon-pink rounded-lg text-vegas-neon-pink text-sm">
             {error}
           </div>
         )}
@@ -71,7 +71,7 @@ export default function Login({ onNavigateToSignUp }: LoginProps) {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-4 text-base bg-[#0a0a0a] border border-[#00D9FF]/30 rounded-lg focus:ring-2 focus:ring-[#00FF88] focus:border-[#00FF88] outline-none transition min-h-[44px] text-white placeholder-gray-500"
+              className="w-full px-4 py-4 text-base bg-vegas-dark-deepest border border-vegas-neon-cyan/30 rounded-lg focus:ring-2 focus:ring-vegas-neon-green focus:border-vegas-neon-green outline-none transition min-h-[44px] text-white placeholder-gray-500"
               placeholder="your@email.com"
             />
           </div>
@@ -87,13 +87,13 @@ export default function Login({ onNavigateToSignUp }: LoginProps) {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-4 pr-12 text-base bg-[#0a0a0a] border border-[#00D9FF]/30 rounded-lg focus:ring-2 focus:ring-[#00FF88] focus:border-[#00FF88] outline-none transition min-h-[44px] text-white placeholder-gray-500"
+                className="w-full px-4 py-4 pr-12 text-base bg-vegas-dark-deepest border border-vegas-neon-cyan/30 rounded-lg focus:ring-2 focus:ring-vegas-neon-green focus:border-vegas-neon-green outline-none transition min-h-[44px] text-white placeholder-gray-500"
                 placeholder="Your password"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#00D9FF] p-2"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-vegas-neon-cyan p-2"
               >
                 {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
@@ -103,7 +103,7 @@ export default function Login({ onNavigateToSignUp }: LoginProps) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-gradient-to-r from-[#00FF88] to-[#00D9FF] hover:shadow-[0_0_30px_rgba(0,255,136,0.6)] text-black font-bold py-4 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_0_20px_rgba(0,217,255,0.3)] flex items-center justify-center gap-2 text-lg min-h-[60px]"
+            className="w-full bg-gradient-to-r from-vegas-neon-green to-vegas-neon-cyan hover:shadow-neon-cyan text-black font-bold py-4 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed shadow-neon-green flex items-center justify-center gap-2 text-lg min-h-[60px]"
           >
             {loading ? (
               <>
@@ -122,7 +122,7 @@ export default function Login({ onNavigateToSignUp }: LoginProps) {
         <div className="mt-6 space-y-3 text-center">
           <button
             type="button"
-            className="text-sm text-[#00D9FF] hover:underline"
+            className="text-sm text-vegas-neon-cyan hover:underline"
           >
             Forgot your password?
           </button>
@@ -130,7 +130,7 @@ export default function Login({ onNavigateToSignUp }: LoginProps) {
             Don't have an account?{' '}
             <button
               onClick={onNavigateToSignUp}
-              className="text-[#00FF88] font-semibold hover:underline"
+              className="text-vegas-neon-green font-semibold hover:underline"
             >
               Sign up
             </button>

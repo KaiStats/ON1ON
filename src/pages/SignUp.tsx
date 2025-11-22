@@ -102,11 +102,11 @@ export default function SignUp({ onNavigateToLogin }: SignUpProps) {
 
   if (showEmailSent) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#0a0a0a] via-[#1a1a2e] to-[#0a0a0a] flex items-center justify-center px-4 py-12">
-        <div className="max-w-md w-full bg-gradient-to-br from-[#1a1a2e] to-[#0f0f1e] rounded-2xl shadow-[0_0_40px_rgba(0,217,255,0.2)] border border-[#00D9FF]/30 p-8">
+      <div className="min-h-screen bg-vegas-gradient flex items-center justify-center px-4 py-12">
+        <div className="max-w-md w-full bg-card-gradient rounded-2xl shadow-neon-cyan border border-vegas-neon-cyan/30 p-8">
           <div className="text-center">
-            <div className="inline-flex items-center justify-center w-20 h-20 bg-[#00FF88]/20 rounded-full mb-6 border-2 border-[#00FF88]">
-              <Mail className="text-[#00FF88]" size={40} />
+            <div className="inline-flex items-center justify-center w-20 h-20 bg-vegas-neon-green/20 rounded-full mb-6 border-2 border-vegas-neon-green shadow-neon-green">
+              <Mail className="text-vegas-neon-green" size={40} />
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold text-white mb-4">
               Check your email!
@@ -114,17 +114,17 @@ export default function SignUp({ onNavigateToLogin }: SignUpProps) {
             <p className="text-gray-300 mb-2">
               We sent a confirmation link to:
             </p>
-            <p className="text-[#00FF88] font-semibold mb-6">
+            <p className="text-vegas-neon-green font-semibold mb-6">
               {submittedEmail}
             </p>
-            <div className="bg-[#00D9FF]/10 border border-[#00D9FF]/50 rounded-lg p-4 mb-6">
+            <div className="bg-vegas-neon-cyan/10 border border-vegas-neon-cyan/50 rounded-lg p-4 mb-6">
               <p className="text-sm text-gray-300">
                 Click the link to activate your account, then come back and log in.
               </p>
             </div>
             <button
               onClick={onNavigateToLogin}
-              className="w-full bg-gradient-to-r from-[#00FF88] to-[#00D9FF] hover:shadow-[0_0_30px_rgba(0,255,136,0.6)] text-black font-bold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105"
+              className="w-full bg-gradient-to-r from-vegas-neon-green to-vegas-neon-cyan hover:shadow-neon-cyan text-black font-bold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-neon-green"
             >
               Go to Login
             </button>
@@ -135,10 +135,10 @@ export default function SignUp({ onNavigateToLogin }: SignUpProps) {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0a0a0a] via-[#1a1a2e] to-[#0a0a0a] flex items-center justify-center px-4 py-12">
-      <div className="max-w-md w-full bg-gradient-to-br from-[#1a1a2e] to-[#0f0f1e] rounded-2xl shadow-[0_0_40px_rgba(0,217,255,0.2)] border border-[#00D9FF]/30 p-8">
+    <div className="min-h-screen bg-vegas-gradient flex items-center justify-center px-4 py-12">
+      <div className="max-w-md w-full bg-card-gradient rounded-2xl shadow-neon-cyan border border-vegas-neon-cyan/30 p-8">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-[#00FF88] to-[#00D9FF] rounded-full mb-4">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-vegas-neon-green to-vegas-neon-cyan rounded-full mb-4 shadow-neon-green">
             <Truck className="text-black" size={32} />
           </div>
           <h1 className="text-3xl font-bold text-white mb-2">Start Finding Money in Your Truck</h1>
@@ -146,7 +146,7 @@ export default function SignUp({ onNavigateToLogin }: SignUpProps) {
         </div>
 
         {error && (
-          <div className="mb-6 p-4 bg-[#FF006E]/10 border border-[#FF006E] rounded-lg text-[#FF006E] text-sm">
+          <div className="mb-6 p-4 bg-vegas-neon-pink/10 border border-vegas-neon-pink rounded-lg text-vegas-neon-pink text-sm">
             {error}
           </div>
         )}
