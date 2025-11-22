@@ -27,7 +27,7 @@ export default function LandingPage({
 }: LandingPageProps) {
   return (
     <>
-      <Hero />
+      <Hero onNavigateToSignUp={onNavigateToSignUp} />
       <WhereYourMoneyGoes onStartAudit={onNavigateToSignUp} />
       <TrustBadge />
       <HowSISavesYouMoney

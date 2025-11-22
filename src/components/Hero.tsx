@@ -1,16 +1,13 @@
 import { Zap, X } from 'lucide-react';
 
-export default function Hero() {
+interface HeroProps {
+  onNavigateToSignUp?: () => void;
+}
+
+export default function Hero({ onNavigateToSignUp }: HeroProps) {
   const handleStartAudit = () => {
-    const signUpButton = document.querySelector('[data-cta="signup"]') as HTMLElement;
-    if (signUpButton) {
-      signUpButton.click();
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      const topSignUp = document.querySelector('button[class*="bg-[#FF6B35]"]') as HTMLElement;
-      if (topSignUp) {
-        setTimeout(() => topSignUp.click(), 300);
-      }
+    if (onNavigateToSignUp) {
+      onNavigateToSignUp();
     }
   };
 
