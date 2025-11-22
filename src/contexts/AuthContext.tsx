@@ -43,18 +43,33 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => subscription.unsubscribe();
   }, []);
 
-  const loadProfile = async (userId: string) => {
-    try {
-      const { data, error } = await supabase
-        .from('user_profiles')
-        .select('*')
-        .eq('id', userId)
-        .maybeSingle();
+  const loadProfile = async (userId: string, maxWaitTime = 3000) => {
+    const startTime = Date.now();
 
-      if (error) throw error;
-      setProfile(data);
+    try {
+      while (Date.now() - startTime < maxWaitTime) {
+        const { data, error } = await supabase
+          .from('user_profiles')
+          .select('*')
+          .eq('id', userId)
+          .maybeSingle();
+
+        if (error) throw error;
+
+        if (data) {
+          setProfile(data);
+          setLoading(false);
+          return;
+        }
+
+        await new Promise(resolve => setTimeout(resolve, 500));
+      }
+
+      console.warn('Profile not found after max wait time, proceeding anyway');
+      setProfile(null);
     } catch (error) {
       console.error('Error loading profile:', error);
+      setProfile(null);
     } finally {
       setLoading(false);
     }
