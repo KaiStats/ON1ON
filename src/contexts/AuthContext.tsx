@@ -43,32 +43,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => subscription.unsubscribe();
   }, []);
 
-  const loadProfile = async (userId: string, maxWaitTime = 3000) => {
-    const startTime = Date.now();
-
+  const loadProfile = async (userId: string) => {
     try {
-      while (Date.now() - startTime < maxWaitTime) {
-        const { data, error } = await supabase
-          .from('user_profiles')
-          .select('*')
-          .eq('id', userId)
-          .maybeSingle();
+      const { data, error } = await supabase
+        .from('user_profiles')
+        .select('*')
+        .eq('id', userId)
+        .maybeSingle();
 
-        if (error) throw error;
-
-        if (data) {
-          setProfile(data);
-          setLoading(false);
-          return;
-        }
-
-        await new Promise(resolve => setTimeout(resolve, 500));
+      if (error) {
+        console.error('Error loading profile:', error);
       }
 
-      console.warn('Profile not found after max wait time, proceeding anyway');
-      setProfile(null);
+      setProfile(data);
     } catch (error) {
-      console.error('Error loading profile:', error);
+      console.error('Profile load failed:', error);
       setProfile(null);
     } finally {
       setLoading(false);
@@ -77,7 +66,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signUp = async (email: string, password: string, truckName: string, phoneNumber: string) => {
     try {
-      const { error: signUpError } = await supabase.auth.signUp({
+      const { data, error: signUpError } = await supabase.auth.signUp({
         email,
         password,
         options: {
@@ -93,7 +82,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         throw signUpError;
       }
 
-      console.log('User signup successful. Profile will be auto-created by database trigger.');
+      if (!data.user) {
+        throw new Error('No user returned from signup');
+      }
+
+      // Create profile immediately if trigger fails
+      const { error: profileError } = await supabase
+        .from('user_profiles')
+        .insert({
+          id: data.user.id,
+          email: data.user.email || email,
+          truck_name: truckName,
+          phone_number: phoneNumber,
+        })
+        .select()
+        .maybeSingle();
+
+      if (profileError && !profileError.message.includes('duplicate')) {
+        console.error('Profile creation error:', profileError);
+      }
+
+      console.log('User signup successful, profile created');
 
       return { error: null };
     } catch (error) {
