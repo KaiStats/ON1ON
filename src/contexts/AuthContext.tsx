@@ -89,13 +89,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       console.log('User signup successful:', {
         userId: data.user.id,
         email: data.user.email,
-        hasSession: !!data.session
+        hasSession: !!data.session,
+        identities: data.user.identities?.length
       });
 
-      // If session exists, set user immediately
+      // If session exists, set user immediately and load profile
       if (data.session) {
+        console.log('Session created immediately, setting user state');
         setUser(data.user);
         // Load profile after a short delay to allow trigger to complete
+        setTimeout(() => loadProfile(data.user.id), 500);
+      } else {
+        // No session means email confirmation is required
+        console.log('No session - email confirmation may be required');
+        // Still set the user to allow navigation to dashboard
+        setUser(data.user);
         setTimeout(() => loadProfile(data.user.id), 500);
       }
 

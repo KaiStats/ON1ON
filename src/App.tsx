@@ -128,10 +128,16 @@ function AppContent() {
   }
 
   if (appState.view === 'signup') {
-    return <SignUp onNavigateToLogin={() => {
-      window.history.pushState({}, '', '/login');
-      setAppState({ view: 'login' });
-    }} />;
+    return <SignUp
+      onNavigateToLogin={() => {
+        window.history.pushState({}, '', '/login');
+        setAppState({ view: 'login' });
+      }}
+      onNavigateToDashboard={() => {
+        window.history.pushState({}, '', '/dashboard');
+        setAppState({ view: 'dashboard' });
+      }}
+    />;
   }
 
   if (appState.view === 'login') {

@@ -4,9 +4,10 @@ import { Truck, Eye, EyeOff, Loader2 } from 'lucide-react';
 
 interface SignUpProps {
   onNavigateToLogin: () => void;
+  onNavigateToDashboard?: () => void;
 }
 
-export default function SignUp({ onNavigateToLogin }: SignUpProps) {
+export default function SignUp({ onNavigateToLogin, onNavigateToDashboard }: SignUpProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [truckName, setTruckName] = useState('');
@@ -85,9 +86,14 @@ export default function SignUp({ onNavigateToLogin }: SignUpProps) {
 
       setLoading(false);
     } else {
-      // Success - the auth state change will trigger navigation to dashboard
-      // Keep loading state true until navigation happens
-      console.log('Signup successful, waiting for auth state change...');
+      // Success - navigate to dashboard immediately
+      console.log('Signup successful, navigating to dashboard...');
+      if (onNavigateToDashboard) {
+        // Small delay to allow auth state to update
+        setTimeout(() => {
+          onNavigateToDashboard();
+        }, 100);
+      }
     }
   };
 
