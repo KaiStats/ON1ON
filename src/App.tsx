@@ -14,10 +14,8 @@ import PermitPredictorResults from './pages/PermitPredictorResults';
 import Pricing from './pages/Pricing';
 import DiagnosticTest from './pages/DiagnosticTest';
 import ButtonTest from './pages/ButtonTest';
-import SIDashboard from './pages/SIDashboard';
-import TestSendGrid from './pages/TestSendGrid';
 
-type View = 'landing' | 'signup' | 'login' | 'dashboard' | 'si-dashboard' | 'revenue-auditor' | 'results' | 'test' | 'test-gpt-vision' | 'permit-predictor' | 'permit-predictor-results' | 'pricing' | 'diagnostic' | 'button-test' | 'test-sendgrid';
+type View = 'landing' | 'signup' | 'login' | 'dashboard' | 'revenue-auditor' | 'results' | 'test' | 'test-gpt-vision' | 'permit-predictor' | 'permit-predictor-results' | 'pricing' | 'diagnostic' | 'button-test';
 
 interface AppState {
   view: View;
@@ -51,18 +49,12 @@ function AppContent() {
     if (path === '/button-test') {
       return { view: 'button-test' };
     }
-    if (path === '/test-sendgrid') {
-      return { view: 'test-sendgrid' };
-    }
     if (path === '/permit-predictor') {
       return { view: 'permit-predictor' };
     }
     if (path.startsWith('/permit-predictor/results/')) {
       const predictionId = path.split('/').pop();
       return { view: 'permit-predictor-results', predictionId };
-    }
-    if (path === '/si-dashboard') {
-      return { view: 'si-dashboard' };
     }
     return { view: 'landing' };
   });
@@ -120,9 +112,6 @@ function AppContent() {
     if (appState.view === 'permit-predictor-results' && appState.predictionId) {
       return <PermitPredictorResults />;
     }
-    if (appState.view === 'si-dashboard') {
-      return <SIDashboard />;
-    }
     return <Dashboard onNavigateToRevenueAuditor={() => setAppState({ view: 'revenue-auditor' })} />;
   }
 
@@ -158,10 +147,6 @@ function AppContent() {
 
   if (appState.view === 'button-test') {
     return <ButtonTest />;
-  }
-
-  if (appState.view === 'test-sendgrid') {
-    return <TestSendGrid />;
   }
 
   return (
