@@ -10,7 +10,8 @@ import {
   LogOut,
   CheckCircle,
   Flame,
-  TrendingUp
+  TrendingUp,
+  CreditCard
 } from 'lucide-react';
 
 interface NavigationCardProps {
