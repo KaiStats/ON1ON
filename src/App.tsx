@@ -207,6 +207,10 @@ function AppContent() {
         window.history.pushState({}, '', '/account-settings');
         setAppState({ view: 'account-settings' });
       }}
+      onNavigateToPricing={() => {
+        window.history.pushState({}, '', '/pricing');
+        setAppState({ view: 'pricing' });
+      }}
     />;
   }
 
@@ -239,7 +243,16 @@ function AppContent() {
   }
 
   if (appState.view === 'pricing') {
-    return <Pricing />;
+    return <Pricing
+      onNavigateToSignup={() => {
+        window.history.pushState({}, '', '/signup');
+        setAppState({ view: 'signup' });
+      }}
+      onNavigateToLogin={() => {
+        window.history.pushState({}, '', '/login');
+        setAppState({ view: 'login' });
+      }}
+    />;
   }
 
   if (appState.view === 'diagnostic') {

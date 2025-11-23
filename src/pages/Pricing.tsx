@@ -24,7 +24,12 @@ interface ProductOwnership {
   bundle: boolean;
 }
 
-const Pricing: React.FC = () => {
+interface PricingProps {
+  onNavigateToSignup?: () => void;
+  onNavigateToLogin?: () => void;
+}
+
+const Pricing: React.FC<PricingProps> = ({ onNavigateToSignup, onNavigateToLogin }) => {
   const { user } = useAuth();
   const [ownership, setOwnership] = useState<ProductOwnership>({
     revenueAuditor: false,
@@ -63,7 +68,11 @@ const Pricing: React.FC = () => {
 
   const handlePurchase = async (productKey: string) => {
     if (!user) {
-      window.location.href = '/signup?redirect=/pricing';
+      if (onNavigateToSignup) {
+        onNavigateToSignup();
+      } else {
+        window.location.href = '/signup?redirect=/pricing';
+      }
       return;
     }
 
