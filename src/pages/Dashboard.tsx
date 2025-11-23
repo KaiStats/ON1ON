@@ -217,21 +217,27 @@ export default function Dashboard({ onNavigateToRevenueAuditor, onNavigateToPerm
 
         {/* Upsell Section - Show if no purchases */}
         {purchases.length === 0 && (
-          <div className="bg-gradient-to-r from-[#FF6B35] to-[#FF006E] rounded-2xl shadow-[0_0_40px_rgba(255,107,53,0.4)] border-2 border-[#FF6B35] p-8 text-white">
-            <div className="flex items-start gap-3 mb-4">
-              <Flame size={32} className="text-[#00FF88]" />
-              <div>
+          <div className="bg-gradient-to-r from-[#FF6B35] to-[#FF006E] rounded-2xl shadow-[0_0_40px_rgba(255,107,53,0.4)] border-2 border-[#FF6B35] p-8 text-white relative z-10">
+            <div className="flex items-start gap-6">
+              <Flame size={32} className="text-[#00FF88] flex-shrink-0" />
+              <div className="flex-1">
                 <h2 className="text-2xl font-bold mb-2">Unlock Full Access</h2>
                 <p className="text-white/90 mb-6">Get all 3 products for $597 (save $144)</p>
                 <button
-                  onClick={() => {
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    console.log('Buy Bundle clicked!', { onNavigateToPricing });
                     if (onNavigateToPricing) {
+                      console.log('Calling onNavigateToPricing');
                       onNavigateToPricing();
                     } else {
+                      console.log('Fallback to window.location');
                       window.location.href = '/pricing';
                     }
                   }}
-                  className="bg-gradient-to-r from-[#00FF88] to-[#00D9FF] text-black font-bold py-3 px-8 rounded-lg hover:shadow-[0_0_30px_rgba(0,255,136,0.6)] transition-all transform hover:scale-105 inline-flex items-center gap-2"
+                  className="relative z-20 bg-gradient-to-r from-[#00FF88] to-[#00D9FF] text-black font-bold py-3 px-8 rounded-lg hover:shadow-[0_0_30px_rgba(0,255,136,0.6)] transition-all transform hover:scale-105 inline-flex items-center gap-2 cursor-pointer"
                 >
                   Buy Bundle →
                 </button>
