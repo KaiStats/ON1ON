@@ -93,7 +93,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         identities: data.user.identities?.length
       });
 
-      // With email confirmation disabled, session should be created immediately
+      // Session should be created immediately
       if (data.session) {
         console.log('Session created - user is authenticated, setting user state');
         setUser(data.user);
@@ -101,38 +101,41 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setTimeout(() => loadProfile(data.user.id), 500);
         return { error: null };
       } else {
-        // No session returned - automatically log in the user after a brief delay
-        console.log('No session from signup, waiting then attempting automatic login...');
+        // No session - email confirmation may be required or account needs a moment
+        console.log('No session from signup - will need to sign in');
 
-        // Wait 1 second for account to be fully created
-        await new Promise(resolve => setTimeout(resolve, 1000));
+        // Wait a bit longer for account to be fully ready
+        await new Promise(resolve => setTimeout(resolve, 2000));
 
+        // Try to sign in with the credentials
+        console.log('Attempting to sign in after account creation...');
         const { data: loginData, error: loginError } = await supabase.auth.signInWithPassword({
           email,
           password
         });
 
         if (loginError) {
-          console.error('Auto-login failed:', loginError);
-          console.error('Login error details:', {
-            message: loginError.message,
-            status: loginError.status,
-            name: loginError.name
-          });
+          console.error('Sign in after signup failed:', loginError);
+          // If it's an "Email not confirmed" error, that's the actual issue
+          if (loginError.message.toLowerCase().includes('email not confirmed')) {
+            return {
+              error: new Error('Please check your email to confirm your account before logging in.')
+            };
+          }
+          // Otherwise, the account was created but can't log in yet
           return {
-            error: new Error(`Account created. ${loginError.message}`)
+            error: new Error('Account created! Please wait a moment, then try logging in.')
           };
         }
 
         if (loginData.session) {
-          console.log('Auto-login successful');
+          console.log('Sign in successful after signup');
           setUser(loginData.user);
           setTimeout(() => loadProfile(loginData.user.id), 500);
           return { error: null };
         } else {
-          console.error('Auto-login did not create session');
           return {
-            error: new Error('Account created. Please log in to continue.')
+            error: new Error('Account created! Please try logging in.')
           };
         }
       }
