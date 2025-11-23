@@ -146,9 +146,19 @@ const PermitPredictor: React.FC<PermitPredictorProps> = ({ onNavigateToDashboard
     setError(null);
 
     try {
+      console.log('Calculating approval score for user:', user.id);
       const result = calculateApprovalScore(answers);
+      console.log('Approval score calculated:', result.score, result.status);
 
       const predictionId = `pred_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+
+      // Verify we have an active session
+      const { data: { session } } = await supabase.auth.getSession();
+      console.log('Current session status:', session ? 'Active' : 'No session');
+
+      if (!session) {
+        throw new Error('No active session. Please log in again.');
+      }
 
       const { error: dbError } = await supabase.from('permit_predictions').insert({
         user_id: user.id,
@@ -167,12 +177,15 @@ const PermitPredictor: React.FC<PermitPredictorProps> = ({ onNavigateToDashboard
 
       if (dbError) throw dbError;
 
+      console.log('Prediction saved successfully:', predictionId);
+
       if (onNavigateToResults) {
         onNavigateToResults(predictionId);
       }
     } catch (err) {
       console.error('Error saving prediction:', err);
-      setError('Failed to calculate your odds. Please try again.');
+      const errorMessage = err instanceof Error ? err.message : 'Failed to calculate your odds. Please try again.';
+      setError(errorMessage);
       setIsSubmitting(false);
     }
   };
