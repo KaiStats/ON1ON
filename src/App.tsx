@@ -147,6 +147,14 @@ function AppContent() {
           window.history.pushState({}, '', '/dashboard');
           setAppState({ view: 'dashboard' });
         }}
+        onNavigateToPricing={() => {
+          window.history.pushState({}, '', '/pricing');
+          setAppState({ view: 'pricing' });
+        }}
+        onNavigateToLogin={() => {
+          window.history.pushState({}, '', '/login');
+          setAppState({ view: 'login' });
+        }}
       />;
     }
     return <Dashboard

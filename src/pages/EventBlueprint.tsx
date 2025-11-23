@@ -5,6 +5,8 @@ import { Calendar, FileText, Download, ArrowLeft, Loader2, CheckCircle2, AlertCi
 
 interface EventBlueprintProps {
   onBack: () => void;
+  onNavigateToPricing?: () => void;
+  onNavigateToLogin?: () => void;
 }
 
 interface VegasEvent {
@@ -113,7 +115,7 @@ const VEGAS_EVENTS: VegasEvent[] = [
   }
 ];
 
-export default function EventBlueprint({ onBack }: EventBlueprintProps) {
+export default function EventBlueprint({ onBack, onNavigateToPricing, onNavigateToLogin }: EventBlueprintProps) {
   const { user } = useAuth();
   const [selectedEvent, setSelectedEvent] = useState<VegasEvent | null>(null);
   const [truckName, setTruckName] = useState('');
@@ -227,6 +229,43 @@ Application generated on ${new Date().toLocaleDateString()}
     );
   }
 
+  // Not logged in - redirect to login
+  if (!user) {
+    return (
+      <div className="min-h-screen bg-vegas-gradient flex items-center justify-center px-4">
+        <div className="max-w-md w-full bg-vegas-dark-deep rounded-2xl shadow-2xl p-8 border border-vegas-neon-cyan/30 text-center">
+          <AlertCircle className="w-16 h-16 text-vegas-neon-cyan mx-auto mb-4" />
+          <h2 className="text-2xl font-bold text-white mb-4">Login Required</h2>
+          <p className="text-gray-300 mb-6">
+            Please log in or create an account to access the Event Blueprint.
+          </p>
+          <div className="flex gap-4">
+            <button
+              onClick={onBack}
+              className="flex-1 px-6 py-3 bg-vegas-dark border border-gray-600 text-gray-300 font-semibold rounded-lg hover:bg-vegas-dark-deep hover:border-vegas-neon-cyan/50 transition"
+            >
+              Go Back
+            </button>
+            <button
+              onClick={() => {
+                if (onNavigateToLogin) {
+                  onNavigateToLogin();
+                } else {
+                  window.history.pushState({}, '', '/login');
+                  window.location.reload();
+                }
+              }}
+              className="flex-1 px-6 py-3 bg-gradient-to-r from-vegas-neon-green to-vegas-neon-cyan text-black font-bold rounded-lg hover:shadow-neon-green transition"
+            >
+              Log In
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Logged in but no access - show purchase option
   if (!hasAccess) {
     return (
       <div className="min-h-screen bg-vegas-gradient flex items-center justify-center px-4">
@@ -239,16 +278,23 @@ Application generated on ${new Date().toLocaleDateString()}
           <div className="flex gap-4">
             <button
               onClick={onBack}
-              className="flex-1 px-6 py-3 bg-vegas-dark border border-vegas-neon-cyan/30 text-gray-300 font-semibold rounded-lg hover:bg-vegas-dark-deep transition"
+              className="flex-1 px-6 py-3 bg-vegas-dark border border-gray-600 text-gray-300 font-semibold rounded-lg hover:bg-vegas-dark-deep hover:border-vegas-neon-cyan/50 transition"
             >
               Go Back
             </button>
-            <a
-              href="/pricing"
-              className="flex-1 px-6 py-3 bg-gradient-to-r from-vegas-neon-green to-vegas-neon-cyan text-black font-bold rounded-lg hover:shadow-neon-green transition text-center"
+            <button
+              onClick={() => {
+                if (onNavigateToPricing) {
+                  onNavigateToPricing();
+                } else {
+                  window.history.pushState({}, '', '/pricing');
+                  window.location.reload();
+                }
+              }}
+              className="flex-1 px-6 py-3 bg-gradient-to-r from-vegas-neon-green to-vegas-neon-cyan text-black font-bold rounded-lg hover:shadow-neon-green transition"
             >
               View Pricing
-            </a>
+            </button>
           </div>
         </div>
       </div>
