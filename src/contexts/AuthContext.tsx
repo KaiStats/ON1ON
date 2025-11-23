@@ -93,7 +93,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         identities: data.user.identities?.length
       });
 
-      // Session should be created immediately if email confirmation is disabled (default)
+      // With email confirmation disabled, session should be created immediately
       if (data.session) {
         console.log('Session created - user is authenticated, setting user state');
         setUser(data.user);
@@ -101,10 +101,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setTimeout(() => loadProfile(data.user.id), 500);
         return { error: null };
       } else {
-        // No session means email confirmation is required
-        console.log('No session - email confirmation required');
+        // This shouldn't happen with email confirmation disabled, but handle gracefully
+        console.error('No session created after signup - this is unexpected');
+        console.log('User data:', data.user);
         return {
-          error: new Error('Please check your email to confirm your account, then log in.')
+          error: new Error('Account created but login failed. Please try logging in manually.')
         };
       }
 

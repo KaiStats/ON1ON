@@ -76,9 +76,7 @@ export default function SignUp({ onNavigateToLogin, onNavigateToDashboard }: Sig
     if (signUpError) {
       const errorMessage = signUpError.message.toLowerCase();
 
-      if (errorMessage.includes('email')) {
-        setError('Please check your email to confirm your account, then log in.');
-      } else if (errorMessage.includes('already') || errorMessage.includes('exists')) {
+      if (errorMessage.includes('already') || errorMessage.includes('exists')) {
         setError('This email is already in use. Try logging in?');
       } else if (errorMessage.includes('password')) {
         setError('Password must be at least 8 characters');
