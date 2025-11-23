@@ -89,10 +89,13 @@ export default function SignUp({ onNavigateToLogin, onNavigateToDashboard }: Sig
       // Success - navigate to dashboard immediately
       console.log('Signup successful, navigating to dashboard...');
       if (onNavigateToDashboard) {
-        // Small delay to allow auth state to update
+        // Give a bit more time for auth state and profile to be set
         setTimeout(() => {
           onNavigateToDashboard();
-        }, 100);
+          setLoading(false);
+        }, 1000);
+      } else {
+        setLoading(false);
       }
     }
   };

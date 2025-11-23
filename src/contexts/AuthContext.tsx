@@ -93,17 +93,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         identities: data.user.identities?.length
       });
 
-      // If session exists, set user immediately and load profile
+      // Set user state regardless of session (profile loading handles auth state)
+      console.log('Setting user state after signup');
+      setUser(data.user);
+
+      // Load profile after a delay to allow trigger to complete
       if (data.session) {
-        console.log('Session created immediately, setting user state');
-        setUser(data.user);
-        // Load profile after a short delay to allow trigger to complete
+        console.log('Session created immediately - auto logged in');
         setTimeout(() => loadProfile(data.user.id), 500);
       } else {
-        // No session means email confirmation is required
         console.log('No session - email confirmation may be required');
-        // Still set the user to allow navigation to dashboard
-        setUser(data.user);
+        // Still load profile but user might have limited access
         setTimeout(() => loadProfile(data.user.id), 500);
       }
 
