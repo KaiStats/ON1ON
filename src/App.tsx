@@ -11,11 +11,13 @@ import TestGPTVision from './pages/TestGPTVision';
 import PermitPredictor from './pages/PermitPredictor';
 import PermitPredictorResults from './pages/PermitPredictorResults';
 import EventBlueprint from './pages/EventBlueprint';
+import MyReports from './pages/MyReports';
+import AccountSettings from './pages/AccountSettings';
 import Pricing from './pages/Pricing';
 import DiagnosticTest from './pages/DiagnosticTest';
 import ButtonTest from './pages/ButtonTest';
 
-type View = 'landing' | 'signup' | 'login' | 'dashboard' | 'revenue-auditor' | 'results' | 'test' | 'test-gpt-vision' | 'permit-predictor' | 'permit-predictor-results' | 'event-blueprint' | 'pricing' | 'diagnostic' | 'button-test';
+type View = 'landing' | 'signup' | 'login' | 'dashboard' | 'revenue-auditor' | 'results' | 'test' | 'test-gpt-vision' | 'permit-predictor' | 'permit-predictor-results' | 'event-blueprint' | 'my-reports' | 'account-settings' | 'pricing' | 'diagnostic' | 'button-test';
 
 interface AppState {
   view: View;
@@ -58,6 +60,12 @@ function AppContent() {
     }
     if (path === '/event-blueprint') {
       return { view: 'event-blueprint' };
+    }
+    if (path === '/my-reports') {
+      return { view: 'my-reports' };
+    }
+    if (path === '/account-settings') {
+      return { view: 'account-settings' };
     }
     return { view: 'landing' };
   });
@@ -157,6 +165,30 @@ function AppContent() {
         }}
       />;
     }
+    if (appState.view === 'my-reports') {
+      return <MyReports
+        onBack={() => {
+          window.history.pushState({}, '', '/dashboard');
+          setAppState({ view: 'dashboard' });
+        }}
+        onViewRevenueScan={(scanId) => {
+          window.history.pushState({}, '', `/results/${scanId}`);
+          setAppState({ view: 'results', analysisId: scanId });
+        }}
+        onViewPermitPrediction={(predictionId) => {
+          window.history.pushState({}, '', `/permit-predictor/results/${predictionId}`);
+          setAppState({ view: 'permit-predictor-results', predictionId });
+        }}
+      />;
+    }
+    if (appState.view === 'account-settings') {
+      return <AccountSettings
+        onBack={() => {
+          window.history.pushState({}, '', '/dashboard');
+          setAppState({ view: 'dashboard' });
+        }}
+      />;
+    }
     return <Dashboard
       onNavigateToRevenueAuditor={() => setAppState({ view: 'revenue-auditor' })}
       onNavigateToPermitPredictor={() => {
@@ -166,6 +198,14 @@ function AppContent() {
       onNavigateToEventBlueprint={() => {
         window.history.pushState({}, '', '/event-blueprint');
         setAppState({ view: 'event-blueprint' });
+      }}
+      onNavigateToMyReports={() => {
+        window.history.pushState({}, '', '/my-reports');
+        setAppState({ view: 'my-reports' });
+      }}
+      onNavigateToAccountSettings={() => {
+        window.history.pushState({}, '', '/account-settings');
+        setAppState({ view: 'account-settings' });
       }}
     />;
   }

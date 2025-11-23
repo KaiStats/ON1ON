@@ -48,9 +48,11 @@ interface DashboardProps {
   onNavigateToRevenueAuditor: () => void;
   onNavigateToPermitPredictor?: () => void;
   onNavigateToEventBlueprint?: () => void;
+  onNavigateToMyReports?: () => void;
+  onNavigateToAccountSettings?: () => void;
 }
 
-export default function Dashboard({ onNavigateToRevenueAuditor, onNavigateToPermitPredictor, onNavigateToEventBlueprint }: DashboardProps) {
+export default function Dashboard({ onNavigateToRevenueAuditor, onNavigateToPermitPredictor, onNavigateToEventBlueprint, onNavigateToMyReports, onNavigateToAccountSettings }: DashboardProps) {
   const { profile, signOut } = useAuth();
   const [purchases, setPurchases] = useState<UserPurchase[]>([]);
   const [loading, setLoading] = useState(true);
@@ -199,6 +201,7 @@ export default function Dashboard({ onNavigateToRevenueAuditor, onNavigateToPerm
               description="View past scans and predictions"
               buttonText="View Reports →"
               owned={false}
+              onClick={onNavigateToMyReports}
             />
             <NavigationCard
               icon="⚙️"
@@ -206,6 +209,7 @@ export default function Dashboard({ onNavigateToRevenueAuditor, onNavigateToPerm
               description="Update profile and preferences"
               buttonText="Settings →"
               owned={false}
+              onClick={onNavigateToAccountSettings}
             />
           </div>
         </div>
@@ -218,9 +222,12 @@ export default function Dashboard({ onNavigateToRevenueAuditor, onNavigateToPerm
               <div>
                 <h2 className="text-2xl font-bold mb-2">Unlock Full Access</h2>
                 <p className="text-white/90 mb-6">Get all 3 products for $597 (save $144)</p>
-                <button className="bg-gradient-to-r from-[#00FF88] to-[#00D9FF] text-black font-bold py-3 px-8 rounded-lg hover:shadow-[0_0_30px_rgba(0,255,136,0.6)] transition-all transform hover:scale-105 inline-flex items-center gap-2">
+                <a
+                  href="/pricing"
+                  className="bg-gradient-to-r from-[#00FF88] to-[#00D9FF] text-black font-bold py-3 px-8 rounded-lg hover:shadow-[0_0_30px_rgba(0,255,136,0.6)] transition-all transform hover:scale-105 inline-flex items-center gap-2"
+                >
                   Buy Bundle →
-                </button>
+                </a>
               </div>
             </div>
           </div>
