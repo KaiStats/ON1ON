@@ -73,6 +73,7 @@ export default function Dashboard({ onNavigateToRevenueAuditor, onNavigateToPerm
         .order('purchased_at', { ascending: false });
 
       if (error) throw error;
+      console.log('Loaded purchases:', data);
       setPurchases(data || []);
     } catch (error) {
       console.error('Error loading purchases:', error);
@@ -131,13 +132,31 @@ export default function Dashboard({ onNavigateToRevenueAuditor, onNavigateToPerm
               </h1>
               <p className="text-gray-400 text-sm sm:text-base">{profile?.email}</p>
             </div>
-            <button
-              onClick={handleLogout}
-              className="flex items-center justify-center gap-2 px-4 py-2 text-gray-400 hover:text-[#00FF88] hover:bg-[#00FF88]/10 rounded-lg transition self-start sm:self-auto"
-            >
-              <LogOut size={20} />
-              <span className="font-semibold">Logout</span>
-            </button>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  console.log('View Pricing clicked!');
+                  window.history.pushState({}, '', '/pricing');
+                  if (onNavigateToPricing) {
+                    onNavigateToPricing();
+                  } else {
+                    window.location.href = '/pricing';
+                  }
+                }}
+                className="flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-[#00FF88] to-[#00D9FF] text-black font-bold rounded-lg hover:shadow-[0_0_20px_rgba(0,255,136,0.5)] transition-all transform hover:scale-105"
+              >
+                <CreditCard size={20} />
+                <span>View Pricing</span>
+              </button>
+              <button
+                onClick={handleLogout}
+                className="flex items-center justify-center gap-2 px-4 py-2 text-gray-400 hover:text-[#00FF88] hover:bg-[#00FF88]/10 rounded-lg transition"
+              >
+                <LogOut size={20} />
+                <span className="font-semibold">Logout</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -216,7 +235,7 @@ export default function Dashboard({ onNavigateToRevenueAuditor, onNavigateToPerm
         </div>
 
         {/* Upsell Section - Show if no purchases */}
-        {purchases.length === 0 && (
+        {!loading && purchases.length === 0 && (
           <div className="bg-gradient-to-r from-[#FF6B35] to-[#FF006E] rounded-2xl shadow-[0_0_40px_rgba(255,107,53,0.4)] border-2 border-[#FF6B35] p-8 text-white relative z-10">
             <div className="flex items-start gap-6">
               <Flame size={32} className="text-[#00FF88] flex-shrink-0" />
@@ -225,19 +244,17 @@ export default function Dashboard({ onNavigateToRevenueAuditor, onNavigateToPerm
                 <p className="text-white/90 mb-6">Get all 3 products for $597 (save $144)</p>
                 <button
                   type="button"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    console.log('Buy Bundle clicked!', { onNavigateToPricing });
+                  onClick={() => {
+                    console.log('Buy Bundle clicked! Navigating to pricing...');
+                    console.log('onNavigateToPricing exists:', !!onNavigateToPricing);
+                    window.history.pushState({}, '', '/pricing');
                     if (onNavigateToPricing) {
-                      console.log('Calling onNavigateToPricing');
                       onNavigateToPricing();
                     } else {
-                      console.log('Fallback to window.location');
                       window.location.href = '/pricing';
                     }
                   }}
-                  className="relative z-20 bg-gradient-to-r from-[#00FF88] to-[#00D9FF] text-black font-bold py-3 px-8 rounded-lg hover:shadow-[0_0_30px_rgba(0,255,136,0.6)] transition-all transform hover:scale-105 inline-flex items-center gap-2 cursor-pointer"
+                  className="relative z-20 bg-gradient-to-r from-[#00FF88] to-[#00D9FF] text-black font-bold py-3 px-8 rounded-lg hover:shadow-[0_0_30px_rgba(0,255,136,0.6)] transition-all transform hover:scale-105 inline-flex items-center gap-2 cursor-pointer active:scale-95"
                 >
                   Buy Bundle →
                 </button>
