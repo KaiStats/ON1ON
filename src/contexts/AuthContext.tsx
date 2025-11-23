@@ -101,8 +101,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setTimeout(() => loadProfile(data.user.id), 500);
         return { error: null };
       } else {
-        // No session returned - automatically log in the user
-        console.log('No session from signup, attempting automatic login...');
+        // No session returned - automatically log in the user after a brief delay
+        console.log('No session from signup, waiting then attempting automatic login...');
+
+        // Wait 1 second for account to be fully created
+        await new Promise(resolve => setTimeout(resolve, 1000));
+
         const { data: loginData, error: loginError } = await supabase.auth.signInWithPassword({
           email,
           password
@@ -110,8 +114,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         if (loginError) {
           console.error('Auto-login failed:', loginError);
+          console.error('Login error details:', {
+            message: loginError.message,
+            status: loginError.status,
+            name: loginError.name
+          });
           return {
-            error: new Error('Account created but login failed. Please try logging in manually.')
+            error: new Error(`Account created. ${loginError.message}`)
           };
         }
 
@@ -123,7 +132,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         } else {
           console.error('Auto-login did not create session');
           return {
-            error: new Error('Account created but login failed. Please try logging in manually.')
+            error: new Error('Account created. Please log in to continue.')
           };
         }
       }
@@ -136,14 +145,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signIn = async (email: string, password: string) => {
     try {
-      const { error } = await supabase.auth.signInWithPassword({
+      console.log('Attempting sign in for:', email);
+      const { data, error } = await supabase.auth.signInWithPassword({
         email,
         password,
       });
 
-      if (error) throw error;
+      if (error) {
+        console.error('Sign in error:', error);
+        throw error;
+      }
+
+      if (data.user) {
+        console.log('Sign in successful for user:', data.user.id);
+      }
+
       return { error: null };
     } catch (error) {
+      console.error('Sign in failed:', error);
       return { error: error as Error };
     }
   };
