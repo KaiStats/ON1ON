@@ -101,12 +101,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setTimeout(() => loadProfile(data.user.id), 500);
         return { error: null };
       } else {
-        // This shouldn't happen with email confirmation disabled, but handle gracefully
-        console.error('No session created after signup - this is unexpected');
-        console.log('User data:', data.user);
-        return {
-          error: new Error('Account created but login failed. Please try logging in manually.')
-        };
+        // No session returned - automatically log in the user
+        console.log('No session from signup, attempting automatic login...');
+        const { data: loginData, error: loginError } = await supabase.auth.signInWithPassword({
+          email,
+          password
+        });
+
+        if (loginError) {
+          console.error('Auto-login failed:', loginError);
+          return {
+            error: new Error('Account created but login failed. Please try logging in manually.')
+          };
+        }
+
+        if (loginData.session) {
+          console.log('Auto-login successful');
+          setUser(loginData.user);
+          setTimeout(() => loadProfile(loginData.user.id), 500);
+          return { error: null };
+        } else {
+          console.error('Auto-login did not create session');
+          return {
+            error: new Error('Account created but login failed. Please try logging in manually.')
+          };
+        }
       }
 
     } catch (error) {
