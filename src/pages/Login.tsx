@@ -70,6 +70,8 @@ export default function Login({ onNavigateToSignUp }: LoginProps) {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 disabled={loading}
+                autoComplete="current-password"
+                style={{ pointerEvents: 'auto', zIndex: 1 }}
                 className="w-full px-4 py-3 bg-vegas-dark border border-gray-600 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-vegas-neon-cyan focus:ring-2 focus:ring-vegas-neon-cyan/20 transition"
                 placeholder="Your password"
               />
