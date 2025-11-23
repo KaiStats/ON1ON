@@ -46,7 +46,7 @@ export default function AccountSettings({ onBack }: AccountSettingsProps) {
 
     try {
       const { error } = await supabase
-        .from('users')
+        .from('user_profiles')
         .update({
           truck_name: truckName,
           phone_number: phoneNumber,
@@ -54,13 +54,16 @@ export default function AccountSettings({ onBack }: AccountSettingsProps) {
         })
         .eq('id', user.id);
 
-      if (error) throw error;
+      if (error) {
+        console.error('Update error:', error);
+        throw error;
+      }
 
       setSuccess(true);
       setTimeout(() => setSuccess(false), 3000);
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error updating profile:', error);
-      alert('Failed to update profile. Please try again.');
+      alert(`Failed to update profile: ${error.message || 'Please try again.'}`);
     } finally {
       setSaving(false);
     }
