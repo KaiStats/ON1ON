@@ -10,11 +10,12 @@ import TestPage from './pages/TestPage';
 import TestGPTVision from './pages/TestGPTVision';
 import PermitPredictor from './pages/PermitPredictor';
 import PermitPredictorResults from './pages/PermitPredictorResults';
+import EventBlueprint from './pages/EventBlueprint';
 import Pricing from './pages/Pricing';
 import DiagnosticTest from './pages/DiagnosticTest';
 import ButtonTest from './pages/ButtonTest';
 
-type View = 'landing' | 'signup' | 'login' | 'dashboard' | 'revenue-auditor' | 'results' | 'test' | 'test-gpt-vision' | 'permit-predictor' | 'permit-predictor-results' | 'pricing' | 'diagnostic' | 'button-test';
+type View = 'landing' | 'signup' | 'login' | 'dashboard' | 'revenue-auditor' | 'results' | 'test' | 'test-gpt-vision' | 'permit-predictor' | 'permit-predictor-results' | 'event-blueprint' | 'pricing' | 'diagnostic' | 'button-test';
 
 interface AppState {
   view: View;
@@ -54,6 +55,9 @@ function AppContent() {
     if (path.startsWith('/permit-predictor/results/')) {
       const predictionId = path.split('/').pop();
       return { view: 'permit-predictor-results', predictionId };
+    }
+    if (path === '/event-blueprint') {
+      return { view: 'event-blueprint' };
     }
     return { view: 'landing' };
   });
@@ -137,11 +141,23 @@ function AppContent() {
         }}
       />;
     }
+    if (appState.view === 'event-blueprint') {
+      return <EventBlueprint
+        onBack={() => {
+          window.history.pushState({}, '', '/dashboard');
+          setAppState({ view: 'dashboard' });
+        }}
+      />;
+    }
     return <Dashboard
       onNavigateToRevenueAuditor={() => setAppState({ view: 'revenue-auditor' })}
       onNavigateToPermitPredictor={() => {
         window.history.pushState({}, '', '/permit-predictor');
         setAppState({ view: 'permit-predictor' });
+      }}
+      onNavigateToEventBlueprint={() => {
+        window.history.pushState({}, '', '/event-blueprint');
+        setAppState({ view: 'event-blueprint' });
       }}
     />;
   }

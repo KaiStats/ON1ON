@@ -47,9 +47,10 @@ function NavigationCard({ icon, title, description, buttonText, owned, onClick }
 interface DashboardProps {
   onNavigateToRevenueAuditor: () => void;
   onNavigateToPermitPredictor?: () => void;
+  onNavigateToEventBlueprint?: () => void;
 }
 
-export default function Dashboard({ onNavigateToRevenueAuditor, onNavigateToPermitPredictor }: DashboardProps) {
+export default function Dashboard({ onNavigateToRevenueAuditor, onNavigateToPermitPredictor, onNavigateToEventBlueprint }: DashboardProps) {
   const { profile, signOut } = useAuth();
   const [purchases, setPurchases] = useState<UserPurchase[]>([]);
   const [loading, setLoading] = useState(true);
@@ -190,6 +191,7 @@ export default function Dashboard({ onNavigateToRevenueAuditor, onNavigateToPerm
               description="Auto-generate festival applications"
               buttonText="Browse Events →"
               owned={hasPurchased('Event Blueprint')}
+              onClick={onNavigateToEventBlueprint}
             />
             <NavigationCard
               icon="📊"
