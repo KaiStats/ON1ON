@@ -12,6 +12,10 @@
   NODE_VERSION = "18"
   SECRETS_SCAN_SMART_DETECTION_ENABLED = "false"
 
+[[edge_functions]]
+  path = "/api/si-nightly-learning"
+  function = "si-nightly-learning"
+
 [[headers]]
   for = "/*"
   [headers.values]
