@@ -1,0 +1,39 @@
+
+> on1on-live@0.0.0 build
+> vite build
+
+vite v7.3.0 building client environment for production...
+transforming...
+✓ 2670 modules transformed.
+rendering chunks...
+dist/index.html                                   7.40 kB
+dist/assets/index-DdGCTT2R.css                  147.88 kB
+dist/assets/toastUtils-CAMqVUAF.js                0.05 kB
+dist/assets/useAuth-1ovoN61M.js                   0.48 kB
+dist/assets/stripe-C3xzZWXJ.js                    1.47 kB
+dist/assets/MyReports-Dr_eMjWm.js                 1.69 kB
+dist/assets/ImageUpload-Bjn59778.js               4.12 kB
+dist/assets/EnvCheck-BNk1DS54.js                  6.39 kB
+dist/assets/ViolationDatabase-CjmFZJBG.js         8.25 kB
+dist/assets/EnhancedOnboardingFlow-DOqA1Dca.js    9.04 kB
+dist/assets/RevenueScan-Bh572vaq.js               9.16 kB
+dist/assets/Referrals-C8aOQu1E.js                10.33 kB
+dist/assets/WhyOn1On-wcdMi7aZ.js                 10.45 kB
+dist/assets/Analytics-D6NigFLK.js                10.59 kB
+dist/assets/Preferences-B-vw7LtE.js              10.67 kB
+dist/assets/Terms-VRspcsUO.js                    12.61 kB
+dist/assets/Privacy-Bc1ltr3N.js                  14.65 kB
+dist/assets/AIAdvisor-BqKdVXoz.js                14.98 kB
+dist/assets/ui-icons-Crmf6xlM.js                 17.76 kB
+dist/assets/Pricing-B9o6hRUO.js                  23.40 kB
+dist/assets/PricingDetailed-DNDsxJbC.js          26.89 kB
+dist/assets/Settings-B2WYFQH3.js                 39.17 kB
+dist/assets/utils-DyCav9Ct.js                    49.52 kB
+dist/assets/vendor-C2V3q2be.js                   94.43 kB
+dist/assets/Dashboard-D3-FssPH.js                95.82 kB
+dist/assets/supabase-qrtmJnH8.js                171.34 kB
+dist/assets/react-core-CwWdvz_1.js              179.25 kB
+dist/assets/sentry-BUwQfJrv.js                  253.37 kB
+dist/assets/charts-CFrCKJu-.js                  289.70 kB
+dist/assets/index-CNojwNft.js                   297.69 kB
+✓ built in 6m 3s

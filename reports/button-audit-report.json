@@ -1,0 +1,2450 @@
+{
+  "timestamp": "2026-01-02T20:40:51.396Z",
+  "summary": {
+    "total": 389,
+    "working": 8,
+    "dead": 379,
+    "disabled": 3,
+    "commented": 0,
+    "healthPercentage": "2.1"
+  },
+  "deadButtons": [
+    {
+      "file": "App.tsx",
+      "line": 488,
+      "code": "<ButtonTest />"
+    },
+    {
+      "file": "components/AccessibleModal.tsx",
+      "line": 81,
+      "code": "<button"
+    },
+    {
+      "file": "components/AccessibleTooltip.tsx",
+      "line": 49,
+      "code": "<button"
+    },
+    {
+      "file": "components/AutopilotDashboard.tsx",
+      "line": 198,
+      "code": "<button"
+    },
+    {
+      "file": "components/AutopilotDashboard.tsx",
+      "line": 323,
+      "code": "<button"
+    },
+    {
+      "file": "components/AutopilotDashboard.tsx",
+      "line": 331,
+      "code": "<button"
+    },
+    {
+      "file": "components/AutopilotDashboard.tsx",
+      "line": 432,
+      "code": "<button"
+    },
+    {
+      "file": "components/AutopilotDashboard.tsx",
+      "line": 538,
+      "code": "<button"
+    },
+    {
+      "file": "components/AutopilotDashboard.tsx",
+      "line": 592,
+      "code": "<button"
+    },
+    {
+      "file": "components/AutopilotDashboard.tsx",
+      "line": 598,
+      "code": "<button"
+    },
+    {
+      "file": "components/BottomNavigation.tsx",
+      "line": 59,
+      "code": "<button"
+    },
+    {
+      "file": "components/Breadcrumbs.tsx",
+      "line": 49,
+      "code": "<button"
+    },
+    {
+      "file": "components/Breadcrumbs.tsx",
+      "line": 69,
+      "code": "<button"
+    },
+    {
+      "file": "components/Button.tsx",
+      "line": 65,
+      "code": "<button"
+    },
+    {
+      "file": "components/CaseStudy.tsx",
+      "line": 140,
+      "code": "<button"
+    },
+    {
+      "file": "components/CelebrationAnimation.tsx",
+      "line": 100,
+      "code": "<button"
+    },
+    {
+      "file": "components/CompetitiveAlert.tsx",
+      "line": 201,
+      "code": "<button"
+    },
+    {
+      "file": "components/CompetitiveAlert.tsx",
+      "line": 234,
+      "code": "<button"
+    },
+    {
+      "file": "components/CompetitiveAlert.tsx",
+      "line": 430,
+      "code": "<button"
+    },
+    {
+      "file": "components/CompetitiveAlert.tsx",
+      "line": 445,
+      "code": "<button"
+    },
+    {
+      "file": "components/CompetitiveAlert.tsx",
+      "line": 460,
+      "code": "<button"
+    },
+    {
+      "file": "components/CompetitorComparison.tsx",
+      "line": 224,
+      "code": "<button"
+    },
+    {
+      "file": "components/ComprehensiveAppAudit.tsx",
+      "line": 379,
+      "code": "<button"
+    },
+    {
+      "file": "components/ConfidenceSection.tsx",
+      "line": 107,
+      "code": "<button"
+    },
+    {
+      "file": "components/ConfidenceSection.tsx",
+      "line": 118,
+      "code": "<button"
+    },
+    {
+      "file": "components/ConfirmationDialog.tsx",
+      "line": 76,
+      "code": "<button"
+    },
+    {
+      "file": "components/ConfirmationDialog.tsx",
+      "line": 103,
+      "code": "<button"
+    },
+    {
+      "file": "components/ConfirmationDialog.tsx",
+      "line": 109,
+      "code": "<button"
+    },
+    {
+      "file": "components/ContextualTooltip.tsx",
+      "line": 94,
+      "code": "<button"
+    },
+    {
+      "file": "components/DemoBooking.tsx",
+      "line": 145,
+      "code": "<button"
+    },
+    {
+      "file": "components/DemoBooking.tsx",
+      "line": 197,
+      "code": "<button"
+    },
+    {
+      "file": "components/DemoInquiryForm.tsx",
+      "line": 173,
+      "code": "<button"
+    },
+    {
+      "file": "components/DemoInquiryForm.tsx",
+      "line": 197,
+      "code": "<button"
+    },
+    {
+      "file": "components/DiagnosticCheck.tsx",
+      "line": 53,
+      "code": "<button"
+    },
+    {
+      "file": "components/DiagnosticCheck.tsx",
+      "line": 59,
+      "code": "<button"
+    },
+    {
+      "file": "components/DiagnosticCheck.tsx",
+      "line": 65,
+      "code": "<button"
+    },
+    {
+      "file": "components/Drawer.tsx",
+      "line": 109,
+      "code": "<button"
+    },
+    {
+      "file": "components/EmptyState.tsx",
+      "line": 50,
+      "code": "<button"
+    },
+    {
+      "file": "components/EnhancedButton.tsx",
+      "line": 9,
+      "code": "interface EnhancedButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className'> {"
+    },
+    {
+      "file": "components/EnhancedButton.tsx",
+      "line": 86,
+      "code": "const variants: Record<ButtonVariant, string> = {"
+    },
+    {
+      "file": "components/EnhancedButton.tsx",
+      "line": 95,
+      "code": "const sizes: Record<ButtonSize, string> = {"
+    },
+    {
+      "file": "components/EnhancedButton.tsx",
+      "line": 102,
+      "code": "const stateOverrides: Record<ButtonState, string> = {"
+    },
+    {
+      "file": "components/EnhancedButton.tsx",
+      "line": 170,
+      "code": "<button"
+    },
+    {
+      "file": "components/ErrorBoundary.tsx",
+      "line": 146,
+      "code": "<button"
+    },
+    {
+      "file": "components/ErrorBoundary.tsx",
+      "line": 152,
+      "code": "<button"
+    },
+    {
+      "file": "components/ExitIntentPopup.tsx",
+      "line": 85,
+      "code": "<button"
+    },
+    {
+      "file": "components/ExitIntentPopup.tsx",
+      "line": 171,
+      "code": "<button"
+    },
+    {
+      "file": "components/FAQ.tsx",
+      "line": 15,
+      "code": "<button"
+    },
+    {
+      "file": "components/FileUploadField.tsx",
+      "line": 134,
+      "code": "<button"
+    },
+    {
+      "file": "components/FileUploadField.tsx",
+      "line": 205,
+      "code": "<button"
+    },
+    {
+      "file": "components/FinalCTASection.tsx",
+      "line": 64,
+      "code": "<button"
+    },
+    {
+      "file": "components/FirstWinExperience.tsx",
+      "line": 185,
+      "code": "<button"
+    },
+    {
+      "file": "components/FreeScanSection.tsx",
+      "line": 135,
+      "code": "<button"
+    },
+    {
+      "file": "components/Hero.tsx",
+      "line": 71,
+      "code": "<button"
+    },
+    {
+      "file": "components/Hero.tsx",
+      "line": 180,
+      "code": "<button"
+    },
+    {
+      "file": "components/Hero.tsx",
+      "line": 199,
+      "code": "<button"
+    },
+    {
+      "file": "components/ImageUpload.tsx",
+      "line": 152,
+      "code": "<button"
+    },
+    {
+      "file": "components/InteractiveTutorial.tsx",
+      "line": 85,
+      "code": "<button"
+    },
+    {
+      "file": "components/InteractiveTutorial.tsx",
+      "line": 125,
+      "code": "<button"
+    },
+    {
+      "file": "components/InteractiveTutorial.tsx",
+      "line": 137,
+      "code": "<button"
+    },
+    {
+      "file": "components/LiveChat.tsx",
+      "line": 82,
+      "code": "<button"
+    },
+    {
+      "file": "components/LiveChat.tsx",
+      "line": 135,
+      "code": "<button"
+    },
+    {
+      "file": "components/LiveChat.tsx",
+      "line": 224,
+      "code": "<button"
+    },
+    {
+      "file": "components/MobileNavigation.tsx",
+      "line": 33,
+      "code": "<button"
+    },
+    {
+      "file": "components/MobileNavigation.tsx",
+      "line": 54,
+      "code": "<button"
+    },
+    {
+      "file": "components/MobileNavigation.tsx",
+      "line": 76,
+      "code": "<button"
+    },
+    {
+      "file": "components/MobileNavigation.tsx",
+      "line": 89,
+      "code": "<button"
+    },
+    {
+      "file": "components/MobileNavigation.tsx",
+      "line": 102,
+      "code": "<button"
+    },
+    {
+      "file": "components/Modal.tsx",
+      "line": 94,
+      "code": "<button"
+    },
+    {
+      "file": "components/Navbar.tsx",
+      "line": 168,
+      "code": "<button"
+    },
+    {
+      "file": "components/Navbar.tsx",
+      "line": 181,
+      "code": "<button"
+    },
+    {
+      "file": "components/Navbar.tsx",
+      "line": 188,
+      "code": "<button"
+    },
+    {
+      "file": "components/Navbar.tsx",
+      "line": 196,
+      "code": "<button"
+    },
+    {
+      "file": "components/Navbar.tsx",
+      "line": 208,
+      "code": "<button"
+    },
+    {
+      "file": "components/Navbar.tsx",
+      "line": 216,
+      "code": "<button"
+    },
+    {
+      "file": "components/Navbar.tsx",
+      "line": 223,
+      "code": "<button"
+    },
+    {
+      "file": "components/Navbar.tsx",
+      "line": 233,
+      "code": "<button"
+    },
+    {
+      "file": "components/Navbar.tsx",
+      "line": 260,
+      "code": "<button"
+    },
+    {
+      "file": "components/Navbar.tsx",
+      "line": 283,
+      "code": "<button"
+    },
+    {
+      "file": "components/Navbar.tsx",
+      "line": 300,
+      "code": "<button"
+    },
+    {
+      "file": "components/Navbar.tsx",
+      "line": 308,
+      "code": "<button"
+    },
+    {
+      "file": "components/Navbar.tsx",
+      "line": 316,
+      "code": "<button"
+    },
+    {
+      "file": "components/Navbar.tsx",
+      "line": 327,
+      "code": "<button"
+    },
+    {
+      "file": "components/Navbar.tsx",
+      "line": 334,
+      "code": "<button"
+    },
+    {
+      "file": "components/NotificationPreferences.tsx",
+      "line": 191,
+      "code": "<button"
+    },
+    {
+      "file": "components/NotificationPreferences.tsx",
+      "line": 280,
+      "code": "<button"
+    },
+    {
+      "file": "components/NotificationPreferences.tsx",
+      "line": 327,
+      "code": "<button"
+    },
+    {
+      "file": "components/NotificationPreferences.tsx",
+      "line": 374,
+      "code": "<button"
+    },
+    {
+      "file": "components/OnboardingDashboard.tsx",
+      "line": 127,
+      "code": "<button"
+    },
+    {
+      "file": "components/OnboardingDashboard.tsx",
+      "line": 175,
+      "code": "<button"
+    },
+    {
+      "file": "components/PhotoUploadModal.tsx",
+      "line": 79,
+      "code": "<button"
+    },
+    {
+      "file": "components/PhotoUploadModal.tsx",
+      "line": 141,
+      "code": "<button"
+    },
+    {
+      "file": "components/PhotoUploadModal.tsx",
+      "line": 164,
+      "code": "<button"
+    },
+    {
+      "file": "components/PricingDecisionGuide.tsx",
+      "line": 174,
+      "code": "<button"
+    },
+    {
+      "file": "components/PricingDecisionGuide.tsx",
+      "line": 229,
+      "code": "<button"
+    },
+    {
+      "file": "components/PricingSection.tsx",
+      "line": 170,
+      "code": "<button"
+    },
+    {
+      "file": "components/PricingSection.tsx",
+      "line": 181,
+      "code": "<button"
+    },
+    {
+      "file": "components/PricingSection.tsx",
+      "line": 281,
+      "code": "<button"
+    },
+    {
+      "file": "components/PricingSection.tsx",
+      "line": 382,
+      "code": "<button"
+    },
+    {
+      "file": "components/PricingSection.tsx",
+      "line": 478,
+      "code": "<button"
+    },
+    {
+      "file": "components/PricingSection.tsx",
+      "line": 579,
+      "code": "<button"
+    },
+    {
+      "file": "components/PricingSection.tsx",
+      "line": 605,
+      "code": "<button"
+    },
+    {
+      "file": "components/QuickQuoteForm.tsx",
+      "line": 114,
+      "code": "<button"
+    },
+    {
+      "file": "components/QuickQuoteForm.tsx",
+      "line": 146,
+      "code": "<button"
+    },
+    {
+      "file": "components/QuickQuoteForm.tsx",
+      "line": 178,
+      "code": "<button"
+    },
+    {
+      "file": "components/QuickQuoteForm.tsx",
+      "line": 264,
+      "code": "<button"
+    },
+    {
+      "file": "components/QuickWins.tsx",
+      "line": 227,
+      "code": "<button"
+    },
+    {
+      "file": "components/QuickWins.tsx",
+      "line": 295,
+      "code": "<button"
+    },
+    {
+      "file": "components/QuickWins.tsx",
+      "line": 391,
+      "code": "<button"
+    },
+    {
+      "file": "components/QuickWins.tsx",
+      "line": 403,
+      "code": "<button"
+    },
+    {
+      "file": "components/QuickWins.tsx",
+      "line": 416,
+      "code": "<button"
+    },
+    {
+      "file": "components/ROICalculator.tsx",
+      "line": 100,
+      "code": "<button"
+    },
+    {
+      "file": "components/ROICalculator.tsx",
+      "line": 156,
+      "code": "<button"
+    },
+    {
+      "file": "components/RealWorldCaseStudies.tsx",
+      "line": 307,
+      "code": "<button"
+    },
+    {
+      "file": "components/RealWorldCaseStudies.tsx",
+      "line": 337,
+      "code": "<button"
+    },
+    {
+      "file": "components/RevenueAlert.tsx",
+      "line": 215,
+      "code": "<button"
+    },
+    {
+      "file": "components/RevenueAlert.tsx",
+      "line": 247,
+      "code": "<button"
+    },
+    {
+      "file": "components/RevenueAlert.tsx",
+      "line": 255,
+      "code": "<button"
+    },
+    {
+      "file": "components/RevenueAlert.tsx",
+      "line": 266,
+      "code": "<button"
+    },
+    {
+      "file": "components/RevenueAlert.tsx",
+      "line": 274,
+      "code": "<button"
+    },
+    {
+      "file": "components/RevenueAlert.tsx",
+      "line": 286,
+      "code": "<button"
+    },
+    {
+      "file": "components/RevenueDataModal.tsx",
+      "line": 100,
+      "code": "<button"
+    },
+    {
+      "file": "components/RevenueDataModal.tsx",
+      "line": 194,
+      "code": "<button"
+    },
+    {
+      "file": "components/RevenueDataModal.tsx",
+      "line": 200,
+      "code": "<button"
+    },
+    {
+      "file": "components/RevenueImpactCalculator.tsx",
+      "line": 328,
+      "code": "<button"
+    },
+    {
+      "file": "components/RevenueImpactCalculator.tsx",
+      "line": 366,
+      "code": "<button"
+    },
+    {
+      "file": "components/SMSPreferences.tsx",
+      "line": 265,
+      "code": "<button"
+    },
+    {
+      "file": "components/SMSPreferences.tsx",
+      "line": 303,
+      "code": "<button"
+    },
+    {
+      "file": "components/SMSPreferences.tsx",
+      "line": 318,
+      "code": "<button"
+    },
+    {
+      "file": "components/SMSPreferences.tsx",
+      "line": 342,
+      "code": "<button"
+    },
+    {
+      "file": "components/SMSPreferences.tsx",
+      "line": 371,
+      "code": "<button"
+    },
+    {
+      "file": "components/SMSPreferences.tsx",
+      "line": 455,
+      "code": "<button"
+    },
+    {
+      "file": "components/SessionTimeoutWarning.tsx",
+      "line": 52,
+      "code": "<button"
+    },
+    {
+      "file": "components/SessionTimeoutWarning.tsx",
+      "line": 62,
+      "code": "<button"
+    },
+    {
+      "file": "components/SessionTimeoutWarning.tsx",
+      "line": 68,
+      "code": "<button"
+    },
+    {
+      "file": "components/StartFreeDashboard.tsx",
+      "line": 167,
+      "code": "<button"
+    },
+    {
+      "file": "components/StickyCTABar.tsx",
+      "line": 51,
+      "code": "<button"
+    },
+    {
+      "file": "components/StickyCTABar.tsx",
+      "line": 60,
+      "code": "<button"
+    },
+    {
+      "file": "components/SuccessTracker.tsx",
+      "line": 131,
+      "code": "<button"
+    },
+    {
+      "file": "components/SuccessTracker.tsx",
+      "line": 190,
+      "code": "<button"
+    },
+    {
+      "file": "components/SupportWidget.tsx",
+      "line": 16,
+      "code": "<button"
+    },
+    {
+      "file": "components/SupportWidget.tsx",
+      "line": 63,
+      "code": "<button className=\"w-full mt-2 bg-gradient-to-r from-[#00FF88] to-[#00D9FF] text-black font-bold py-2 px-4 rounded-lg hover:shadow-[0_0_20px_rgba(0,255,136,0.4)] transition-all min-h-[48px] active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#00FF88] focus:ring-offset-2 focus:ring-offset-[#0a0a0a]\">"
+    },
+    {
+      "file": "components/SupportWidget.tsx",
+      "line": 83,
+      "code": "<button"
+    },
+    {
+      "file": "components/SwipeableListItem.tsx",
+      "line": 88,
+      "code": "<button"
+    },
+    {
+      "file": "components/SwipeableListItem.tsx",
+      "line": 116,
+      "code": "<button"
+    },
+    {
+      "file": "components/ThreeStepsSection.tsx",
+      "line": 85,
+      "code": "<button className=\"bg-green-500 hover:bg-green-400 text-white font-bold py-3 px-8 rounded-full flex items-center gap-2 transition-colors\">"
+    },
+    {
+      "file": "components/ThreeStepsSection.tsx",
+      "line": 89,
+      "code": "<button className=\"bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 px-8 rounded-full flex items-center gap-2 transition-colors\">"
+    },
+    {
+      "file": "components/Toast.tsx",
+      "line": 60,
+      "code": "<button"
+    },
+    {
+      "file": "components/VideoTestimonialsSection.tsx",
+      "line": 126,
+      "code": "<button"
+    },
+    {
+      "file": "components/VideoTestimonialsSection.tsx",
+      "line": 201,
+      "code": "<button"
+    },
+    {
+      "file": "components/ViolationReference.tsx",
+      "line": 160,
+      "code": "<button"
+    },
+    {
+      "file": "components/WhatIsSI.tsx",
+      "line": 228,
+      "code": "<button"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 8,
+      "code": "render(<Button>Click Me</Button>);"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 13,
+      "code": "const { rerender } = render(<Button variant=\"primary\">Primary</Button>);"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 16,
+      "code": "rerender(<Button variant=\"secondary\">Secondary</Button>);"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 19,
+      "code": "rerender(<Button variant=\"outline\">Outline</Button>);"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 22,
+      "code": "rerender(<Button variant=\"danger\">Danger</Button>);"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 27,
+      "code": "const { rerender } = render(<Button size=\"sm\">Small</Button>);"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 30,
+      "code": "rerender(<Button size=\"md\">Medium</Button>);"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 33,
+      "code": "rerender(<Button size=\"lg\">Large</Button>);"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 36,
+      "code": "rerender(<Button size=\"xl\">Extra Large</Button>);"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 41,
+      "code": "render(<Button fullWidth>Full Width</Button>);"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 47,
+      "code": "<Button leftIcon={<span data-testid=\"left-icon\">←</span>}>"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 56,
+      "code": "<Button rightIcon={<span data-testid=\"right-icon\">→</span>}>"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 66,
+      "code": "render(<Button isLoading>Submit</Button>);"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 72,
+      "code": "render(<Button isLoading>Submit</Button>);"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 77,
+      "code": "render(<Button isLoading loadingText=\"Submitting...\">Submit</Button>);"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 82,
+      "code": "render(<Button isLoading>Submit Form</Button>);"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 132,
+      "code": "render(<Button aria-label=\"Custom Label\">Click</Button>);"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 137,
+      "code": "render(<Button>Submit Form</Button>);"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 142,
+      "code": "render(<Button isLoading>Submit</Button>);"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 147,
+      "code": "render(<Button size=\"sm\">Small Button</Button>);"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 152,
+      "code": "render(<Button>Focus Me</Button>);"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 159,
+      "code": "render(<Button className=\"custom-class\">Custom</Button>);"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 165,
+      "code": "render(<Button ref={ref}>With Ref</Button>);"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 179,
+      "code": "render(<Button></Button>);"
+    },
+    {
+      "file": "components/__tests__/Button.test.tsx",
+      "line": 185,
+      "code": "render(<Button>{longText}</Button>);"
+    },
+    {
+      "file": "components/__tests__/Modal.test.tsx",
+      "line": 125,
+      "code": "<button>Button 1</button>"
+    },
+    {
+      "file": "components/__tests__/Modal.test.tsx",
+      "line": 126,
+      "code": "<button>Button 2</button>"
+    },
+    {
+      "file": "components/auth/EnhancedSignupForm.tsx",
+      "line": 220,
+      "code": "<button"
+    },
+    {
+      "file": "components/auth/EnhancedSignupForm.tsx",
+      "line": 235,
+      "code": "<button"
+    },
+    {
+      "file": "components/auth/EnhancedSignupForm.tsx",
+      "line": 331,
+      "code": "<button"
+    },
+    {
+      "file": "components/auth/EnhancedSignupForm.tsx",
+      "line": 441,
+      "code": "<button"
+    },
+    {
+      "file": "components/auth/LoginForm.tsx",
+      "line": 61,
+      "code": "<button"
+    },
+    {
+      "file": "components/auth/LoginForm.tsx",
+      "line": 122,
+      "code": "<button"
+    },
+    {
+      "file": "components/auth/LoginForm.tsx",
+      "line": 133,
+      "code": "<button"
+    },
+    {
+      "file": "components/auth/SignupForm.tsx",
+      "line": 73,
+      "code": "<button"
+    },
+    {
+      "file": "components/auth/SignupForm.tsx",
+      "line": 135,
+      "code": "<button"
+    },
+    {
+      "file": "components/auth/SignupForm.tsx",
+      "line": 181,
+      "code": "<button"
+    },
+    {
+      "file": "components/onboarding/ContextualTooltip.tsx",
+      "line": 71,
+      "code": "<button"
+    },
+    {
+      "file": "components/onboarding/FirstWinExperience.tsx",
+      "line": 103,
+      "code": "<button"
+    },
+    {
+      "file": "components/onboarding/FirstWinExperience.tsx",
+      "line": 109,
+      "code": "<button"
+    },
+    {
+      "file": "components/onboarding/InteractiveTutorial.tsx",
+      "line": 68,
+      "code": "<button"
+    },
+    {
+      "file": "components/onboarding/InteractiveTutorial.tsx",
+      "line": 108,
+      "code": "<button"
+    },
+    {
+      "file": "components/onboarding/InteractiveTutorial.tsx",
+      "line": 114,
+      "code": "<button"
+    },
+    {
+      "file": "main.tsx",
+      "line": 37,
+      "code": "<button onclick=\"window.location.reload()\" style=\"margin-top: 24px; padding: 12px 24px; background: #ef4444; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%;\">"
+    },
+    {
+      "file": "main.tsx",
+      "line": 78,
+      "code": "<button onclick=\"window.location.reload()\" style=\"margin-top: 24px; padding: 12px 24px; background: #ef4444; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%;\">"
+    },
+    {
+      "file": "pages/AIAdvisor.tsx",
+      "line": 145,
+      "code": "<button"
+    },
+    {
+      "file": "pages/AIAdvisor.tsx",
+      "line": 152,
+      "code": "<button"
+    },
+    {
+      "file": "pages/AIAdvisor.tsx",
+      "line": 220,
+      "code": "<button"
+    },
+    {
+      "file": "pages/AIAdvisor.tsx",
+      "line": 235,
+      "code": "<button"
+    },
+    {
+      "file": "pages/AIAdvisor.tsx",
+      "line": 255,
+      "code": "<button"
+    },
+    {
+      "file": "pages/AIAdvisor.tsx",
+      "line": 274,
+      "code": "<button"
+    },
+    {
+      "file": "pages/AIAdvisor.tsx",
+      "line": 309,
+      "code": "<button"
+    },
+    {
+      "file": "pages/AIAdvisorTest.tsx",
+      "line": 78,
+      "code": "<button"
+    },
+    {
+      "file": "pages/AIAdvisorTest.tsx",
+      "line": 160,
+      "code": "<button"
+    },
+    {
+      "file": "pages/AIAdvisorTest.tsx",
+      "line": 187,
+      "code": "<button"
+    },
+    {
+      "file": "pages/AIAdvisorTest.tsx",
+      "line": 209,
+      "code": "<button"
+    },
+    {
+      "file": "pages/AccountSettings.tsx",
+      "line": 114,
+      "code": "<button"
+    },
+    {
+      "file": "pages/AccountSettings.tsx",
+      "line": 185,
+      "code": "<button"
+    },
+    {
+      "file": "pages/AccountSettings.tsx",
+      "line": 229,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Analytics.tsx",
+      "line": 238,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Analytics.tsx",
+      "line": 253,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Analytics.tsx",
+      "line": 261,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Analytics.tsx",
+      "line": 279,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Billing.tsx",
+      "line": 178,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Billing.tsx",
+      "line": 245,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Billing.tsx",
+      "line": 267,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Billing.tsx",
+      "line": 383,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ButtonTest.tsx",
+      "line": 14,
+      "code": "const [results, setResults] = useState<ButtonTestResult[]>(["
+    },
+    {
+      "file": "pages/ButtonTest.tsx",
+      "line": 118,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ButtonTest.tsx",
+      "line": 158,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ButtonTest.tsx",
+      "line": 164,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ComprehensiveDiagnostic.tsx",
+      "line": 618,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ComprehensiveDiagnostic.tsx",
+      "line": 672,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Dashboard.tsx",
+      "line": 298,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Dashboard.tsx",
+      "line": 305,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Dashboard.tsx",
+      "line": 337,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Dashboard.tsx",
+      "line": 430,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Dashboard.tsx",
+      "line": 446,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Dashboard.tsx",
+      "line": 574,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Dashboard.tsx",
+      "line": 596,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Dashboard.tsx",
+      "line": 645,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Dashboard.tsx",
+      "line": 692,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Dashboard.tsx",
+      "line": 700,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Dashboard.tsx",
+      "line": 708,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Dashboard.tsx",
+      "line": 716,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Dashboard.tsx",
+      "line": 724,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Dashboard.tsx",
+      "line": 732,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Dashboard.tsx",
+      "line": 742,
+      "code": "<button"
+    },
+    {
+      "file": "pages/DataIntegrityTest.tsx",
+      "line": 247,
+      "code": "<button"
+    },
+    {
+      "file": "pages/DataIntegrityTest.tsx",
+      "line": 253,
+      "code": "<button"
+    },
+    {
+      "file": "pages/DataIntegrityTest.tsx",
+      "line": 275,
+      "code": "<button"
+    },
+    {
+      "file": "pages/DataIntegrityTest.tsx",
+      "line": 283,
+      "code": "<button"
+    },
+    {
+      "file": "pages/DataIntegrityTest.tsx",
+      "line": 310,
+      "code": "<button"
+    },
+    {
+      "file": "pages/DataIntegrityTest.tsx",
+      "line": 316,
+      "code": "<button"
+    },
+    {
+      "file": "pages/DataIntegrityTest.tsx",
+      "line": 322,
+      "code": "<button"
+    },
+    {
+      "file": "pages/DataIntegrityTest.tsx",
+      "line": 351,
+      "code": "<button"
+    },
+    {
+      "file": "pages/DataIntegrityTest.tsx",
+      "line": 371,
+      "code": "<button"
+    },
+    {
+      "file": "pages/DataIntegrityTest.tsx",
+      "line": 392,
+      "code": "<button"
+    },
+    {
+      "file": "pages/DataIntegrityTest.tsx",
+      "line": 399,
+      "code": "<button"
+    },
+    {
+      "file": "pages/DiagnosticTest.tsx",
+      "line": 307,
+      "code": "<button"
+    },
+    {
+      "file": "pages/EnvCheck.tsx",
+      "line": 72,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Experiments.tsx",
+      "line": 237,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Experiments.tsx",
+      "line": 251,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Experiments.tsx",
+      "line": 353,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Experiments.tsx",
+      "line": 371,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Experiments.tsx",
+      "line": 391,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Experiments.tsx",
+      "line": 425,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Experiments.tsx",
+      "line": 432,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Experiments.tsx",
+      "line": 441,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Login.tsx",
+      "line": 102,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Login.tsx",
+      "line": 127,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Login.tsx",
+      "line": 146,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Login.tsx",
+      "line": 158,
+      "code": "<button"
+    },
+    {
+      "file": "pages/MetricsTest.tsx",
+      "line": 122,
+      "code": "<button"
+    },
+    {
+      "file": "pages/MetricsTest.tsx",
+      "line": 129,
+      "code": "<button"
+    },
+    {
+      "file": "pages/MetricsTest.tsx",
+      "line": 136,
+      "code": "<button"
+    },
+    {
+      "file": "pages/MetricsTest.tsx",
+      "line": 143,
+      "code": "<button"
+    },
+    {
+      "file": "pages/MetricsTest.tsx",
+      "line": 150,
+      "code": "<button"
+    },
+    {
+      "file": "pages/MetricsTest.tsx",
+      "line": 157,
+      "code": "<button"
+    },
+    {
+      "file": "pages/MetricsTest.tsx",
+      "line": 180,
+      "code": "<button"
+    },
+    {
+      "file": "pages/MetricsTest.tsx",
+      "line": 208,
+      "code": "<button"
+    },
+    {
+      "file": "pages/MetricsTest.tsx",
+      "line": 219,
+      "code": "<button"
+    },
+    {
+      "file": "pages/MobileTest.tsx",
+      "line": 192,
+      "code": "<button"
+    },
+    {
+      "file": "pages/MobileTest.tsx",
+      "line": 206,
+      "code": "<button className=\"bg-[#00FF88] text-black font-bold rounded-lg min-h-[44px] min-w-[44px] p-3\">"
+    },
+    {
+      "file": "pages/MobileTest.tsx",
+      "line": 209,
+      "code": "<button className=\"bg-[#00D9FF] text-black font-bold rounded-lg min-h-[48px] min-w-[48px] p-3\">"
+    },
+    {
+      "file": "pages/MobileTest.tsx",
+      "line": 212,
+      "code": "<button className=\"bg-[#FF006E] text-white font-bold rounded-lg min-h-[56px] min-w-[56px] p-3\">"
+    },
+    {
+      "file": "pages/MyReports.tsx",
+      "line": 20,
+      "code": "<button"
+    },
+    {
+      "file": "pages/MyReports.tsx",
+      "line": 27,
+      "code": "<button"
+    },
+    {
+      "file": "pages/NotFound.tsx",
+      "line": 38,
+      "code": "<button"
+    },
+    {
+      "file": "pages/NotFound.tsx",
+      "line": 44,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ON1ONLanding.tsx",
+      "line": 161,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ON1ONLanding.tsx",
+      "line": 188,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ON1ONLanding.tsx",
+      "line": 303,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ON1ONLanding.tsx",
+      "line": 313,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ON1ONLanding.tsx",
+      "line": 338,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ON1ONLanding.tsx",
+      "line": 376,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ON1ONLanding.tsx",
+      "line": 403,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ON1ONLanding.tsx",
+      "line": 628,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ON1ONLanding.tsx",
+      "line": 1039,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ON1ONLanding.tsx",
+      "line": 1083,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ON1ONLanding.tsx",
+      "line": 1124,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ON1ONLanding.tsx",
+      "line": 1206,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ON1ONLanding.tsx",
+      "line": 1238,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Onboarding.tsx",
+      "line": 315,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Onboarding.tsx",
+      "line": 333,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Onboarding.tsx",
+      "line": 374,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Onboarding.tsx",
+      "line": 389,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Onboarding.tsx",
+      "line": 407,
+      "code": "<button"
+    },
+    {
+      "file": "pages/PolishTest.tsx",
+      "line": 121,
+      "code": "<button"
+    },
+    {
+      "file": "pages/PolishTest.tsx",
+      "line": 195,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Preferences.tsx",
+      "line": 38,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Preferences.tsx",
+      "line": 45,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Preferences.tsx",
+      "line": 79,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Preferences.tsx",
+      "line": 92,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Preferences.tsx",
+      "line": 105,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Preferences.tsx",
+      "line": 143,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Preferences.tsx",
+      "line": 180,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Preferences.tsx",
+      "line": 205,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Preferences.tsx",
+      "line": 287,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Pricing.tsx",
+      "line": 126,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Pricing.tsx",
+      "line": 146,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Pricing.tsx",
+      "line": 156,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Pricing.tsx",
+      "line": 203,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Pricing.tsx",
+      "line": 322,
+      "code": "<button"
+    },
+    {
+      "file": "pages/PricingDetailed.tsx",
+      "line": 251,
+      "code": "<button"
+    },
+    {
+      "file": "pages/PricingDetailed.tsx",
+      "line": 275,
+      "code": "<button"
+    },
+    {
+      "file": "pages/PricingDetailed.tsx",
+      "line": 285,
+      "code": "<button"
+    },
+    {
+      "file": "pages/PricingDetailed.tsx",
+      "line": 371,
+      "code": "<button"
+    },
+    {
+      "file": "pages/PricingDetailed.tsx",
+      "line": 447,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Privacy.tsx",
+      "line": 11,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Privacy.tsx",
+      "line": 237,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Referrals.tsx",
+      "line": 159,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Referrals.tsx",
+      "line": 168,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Referrals.tsx",
+      "line": 250,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Referrals.tsx",
+      "line": 380,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ResetPassword.tsx",
+      "line": 118,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ResetPassword.tsx",
+      "line": 239,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ResetPassword.tsx",
+      "line": 256,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ResultsPage.tsx",
+      "line": 336,
+      "code": "<button className=\"flex-1 bg-gradient-to-r from-[#00FF88] to-[#00D9FF] hover:shadow-[0_0_30px_rgba(0,255,136,0.6)] text-white font-bold py-4 px-6 rounded-xl transition shadow-lg hover:shadow-xl\">"
+    },
+    {
+      "file": "pages/ResultsPage.tsx",
+      "line": 339,
+      "code": "<button className=\"px-6 py-4 bg-white border-2 border-gray-300 text-gray-700 font-semibold rounded-xl hover:bg-gray-50 transition\">"
+    },
+    {
+      "file": "pages/ResultsPage.tsx",
+      "line": 511,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ResultsPage.tsx",
+      "line": 542,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ResultsPage.tsx",
+      "line": 557,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ResultsPage.tsx",
+      "line": 798,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ResultsPage.tsx",
+      "line": 863,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ResultsPage.tsx",
+      "line": 933,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ResultsPage.tsx",
+      "line": 952,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ResultsPage.tsx",
+      "line": 959,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ResultsPage.tsx",
+      "line": 996,
+      "code": "<button className=\"w-full bg-white text-[#00D9FF] font-bold py-4 px-8 rounded-xl hover:bg-gray-100 transition text-lg shadow-xl\">"
+    },
+    {
+      "file": "pages/RevenueScan.tsx",
+      "line": 111,
+      "code": "<button"
+    },
+    {
+      "file": "pages/RevenueScan.tsx",
+      "line": 128,
+      "code": "<button"
+    },
+    {
+      "file": "pages/RevenueScan.tsx",
+      "line": 253,
+      "code": "<button"
+    },
+    {
+      "file": "pages/SecretsTest.tsx",
+      "line": 126,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Settings.tsx",
+      "line": 298,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Settings.tsx",
+      "line": 305,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Settings.tsx",
+      "line": 322,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Settings.tsx",
+      "line": 393,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Settings.tsx",
+      "line": 423,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Settings.tsx",
+      "line": 431,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Settings.tsx",
+      "line": 471,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Settings.tsx",
+      "line": 507,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Settings.tsx",
+      "line": 544,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Settings.tsx",
+      "line": 561,
+      "code": "<button"
+    },
+    {
+      "file": "pages/SignUp.tsx",
+      "line": 179,
+      "code": "<button"
+    },
+    {
+      "file": "pages/SignUp.tsx",
+      "line": 223,
+      "code": "<button"
+    },
+    {
+      "file": "pages/SignUp.tsx",
+      "line": 251,
+      "code": "<button"
+    },
+    {
+      "file": "pages/SignUp.tsx",
+      "line": 272,
+      "code": "<button"
+    },
+    {
+      "file": "pages/SignupDiagnostic.tsx",
+      "line": 114,
+      "code": "<button"
+    },
+    {
+      "file": "pages/StressTest.tsx",
+      "line": 214,
+      "code": "<button"
+    },
+    {
+      "file": "pages/StressTest.tsx",
+      "line": 299,
+      "code": "<button"
+    },
+    {
+      "file": "pages/StressTest.tsx",
+      "line": 330,
+      "code": "<button"
+    },
+    {
+      "file": "pages/StressTest.tsx",
+      "line": 365,
+      "code": "<button"
+    },
+    {
+      "file": "pages/StressTest.tsx",
+      "line": 372,
+      "code": "<button"
+    },
+    {
+      "file": "pages/StressTest.tsx",
+      "line": 420,
+      "code": "<button"
+    },
+    {
+      "file": "pages/StressTest.tsx",
+      "line": 468,
+      "code": "<button"
+    },
+    {
+      "file": "pages/SuccessMetricsTest.tsx",
+      "line": 136,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Terms.tsx",
+      "line": 11,
+      "code": "<button"
+    },
+    {
+      "file": "pages/Terms.tsx",
+      "line": 239,
+      "code": "<button"
+    },
+    {
+      "file": "pages/TestGPTVision.tsx",
+      "line": 60,
+      "code": "<button"
+    },
+    {
+      "file": "pages/TestGPTVision.tsx",
+      "line": 153,
+      "code": "<button"
+    },
+    {
+      "file": "pages/TestPage.tsx",
+      "line": 37,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ViolationDatabase.tsx",
+      "line": 21,
+      "code": "<button"
+    },
+    {
+      "file": "pages/ViolationDatabase.tsx",
+      "line": 28,
+      "code": "<button"
+    },
+    {
+      "file": "pages/WhyOn1On.tsx",
+      "line": 104,
+      "code": "<button"
+    },
+    {
+      "file": "pages/WhyOn1On.tsx",
+      "line": 110,
+      "code": "<button"
+    },
+    {
+      "file": "pages/WhyOn1On.tsx",
+      "line": 290,
+      "code": "<button"
+    },
+    {
+      "file": "pages/WhyOn1On.tsx",
+      "line": 296,
+      "code": "<button"
+    }
+  ],
+  "filesWithIssues": {
+    "App.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/AccessibleModal.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/AccessibleTooltip.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/AutopilotDashboard.tsx": {
+      "total": 7,
+      "working": 0,
+      "dead": 7
+    },
+    "components/BottomNavigation.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/Breadcrumbs.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "components/Button.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/CaseStudy.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/CelebrationAnimation.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/CompetitiveAlert.tsx": {
+      "total": 5,
+      "working": 0,
+      "dead": 5
+    },
+    "components/CompetitorComparison.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/ComprehensiveAppAudit.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/ConfidenceSection.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "components/ConfirmationDialog.tsx": {
+      "total": 3,
+      "working": 0,
+      "dead": 3
+    },
+    "components/ContextualTooltip.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/DemoBooking.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "components/DemoInquiryForm.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "components/DemoPrep.tsx": {
+      "total": 1,
+      "working": 1,
+      "dead": 0
+    },
+    "components/DiagnosticCheck.tsx": {
+      "total": 3,
+      "working": 0,
+      "dead": 3
+    },
+    "components/Drawer.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/EmptyState.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/EnhancedButton.tsx": {
+      "total": 5,
+      "working": 0,
+      "dead": 5
+    },
+    "components/ErrorBoundary.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "components/ExitIntentPopup.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "components/FAQ.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/FileUploadField.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "components/FinalCTASection.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/FirstWinExperience.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/FreeScanSection.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/Hero.tsx": {
+      "total": 3,
+      "working": 0,
+      "dead": 3
+    },
+    "components/ImageUpload.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/InteractiveTutorial.tsx": {
+      "total": 3,
+      "working": 0,
+      "dead": 3
+    },
+    "components/LiveChat.tsx": {
+      "total": 3,
+      "working": 0,
+      "dead": 3
+    },
+    "components/MobileNavigation.tsx": {
+      "total": 5,
+      "working": 0,
+      "dead": 5
+    },
+    "components/Modal.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/Navbar.tsx": {
+      "total": 15,
+      "working": 0,
+      "dead": 15
+    },
+    "components/NotificationPreferences.tsx": {
+      "total": 4,
+      "working": 0,
+      "dead": 4
+    },
+    "components/OnboardingDashboard.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "components/PhotoUploadModal.tsx": {
+      "total": 3,
+      "working": 0,
+      "dead": 3
+    },
+    "components/PricingDecisionGuide.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "components/PricingSection.tsx": {
+      "total": 7,
+      "working": 0,
+      "dead": 7
+    },
+    "components/QuickQuoteForm.tsx": {
+      "total": 4,
+      "working": 0,
+      "dead": 4
+    },
+    "components/QuickWins.tsx": {
+      "total": 5,
+      "working": 0,
+      "dead": 5
+    },
+    "components/ROICalculator.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "components/RealWorldCaseStudies.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "components/RevenueAlert.tsx": {
+      "total": 6,
+      "working": 0,
+      "dead": 6
+    },
+    "components/RevenueDataModal.tsx": {
+      "total": 3,
+      "working": 0,
+      "dead": 3
+    },
+    "components/RevenueImpactCalculator.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "components/SMSPreferences.tsx": {
+      "total": 6,
+      "working": 0,
+      "dead": 6
+    },
+    "components/SessionTimeoutWarning.tsx": {
+      "total": 3,
+      "working": 0,
+      "dead": 3
+    },
+    "components/StartFreeDashboard.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/StickyCTABar.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "components/SuccessTracker.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "components/SupportWidget.tsx": {
+      "total": 3,
+      "working": 0,
+      "dead": 3
+    },
+    "components/SwipeableListItem.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "components/ThreeStepsSection.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "components/Toast.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/VideoTestimonialsSection.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "components/ViolationReference.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/WhatIsSI.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/__tests__/Button.test.tsx": {
+      "total": 33,
+      "working": 6,
+      "dead": 25
+    },
+    "components/__tests__/Modal.test.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "components/auth/EnhancedSignupForm.tsx": {
+      "total": 4,
+      "working": 0,
+      "dead": 4
+    },
+    "components/auth/LoginForm.tsx": {
+      "total": 3,
+      "working": 0,
+      "dead": 3
+    },
+    "components/auth/SignupForm.tsx": {
+      "total": 3,
+      "working": 0,
+      "dead": 3
+    },
+    "components/onboarding/ContextualTooltip.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "components/onboarding/FirstWinExperience.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "components/onboarding/InteractiveTutorial.tsx": {
+      "total": 3,
+      "working": 0,
+      "dead": 3
+    },
+    "main.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "pages/AIAdvisor.tsx": {
+      "total": 7,
+      "working": 0,
+      "dead": 7
+    },
+    "pages/AIAdvisorTest.tsx": {
+      "total": 4,
+      "working": 0,
+      "dead": 4
+    },
+    "pages/AccountSettings.tsx": {
+      "total": 3,
+      "working": 0,
+      "dead": 3
+    },
+    "pages/Analytics.tsx": {
+      "total": 4,
+      "working": 0,
+      "dead": 4
+    },
+    "pages/Billing.tsx": {
+      "total": 4,
+      "working": 0,
+      "dead": 4
+    },
+    "pages/ButtonTest.tsx": {
+      "total": 4,
+      "working": 0,
+      "dead": 4
+    },
+    "pages/ComprehensiveDiagnostic.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "pages/Dashboard.tsx": {
+      "total": 15,
+      "working": 0,
+      "dead": 15
+    },
+    "pages/DataIntegrityTest.tsx": {
+      "total": 11,
+      "working": 0,
+      "dead": 11
+    },
+    "pages/DiagnosticTest.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "pages/EnvCheck.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "pages/Experiments.tsx": {
+      "total": 8,
+      "working": 0,
+      "dead": 8
+    },
+    "pages/Login.tsx": {
+      "total": 4,
+      "working": 0,
+      "dead": 4
+    },
+    "pages/MetricsTest.tsx": {
+      "total": 9,
+      "working": 0,
+      "dead": 9
+    },
+    "pages/MobileTest.tsx": {
+      "total": 4,
+      "working": 0,
+      "dead": 4
+    },
+    "pages/MyReports.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "pages/NotFound.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "pages/ON1ONLanding.tsx": {
+      "total": 13,
+      "working": 0,
+      "dead": 13
+    },
+    "pages/Onboarding.tsx": {
+      "total": 5,
+      "working": 0,
+      "dead": 5
+    },
+    "pages/PolishTest.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "pages/Preferences.tsx": {
+      "total": 9,
+      "working": 0,
+      "dead": 9
+    },
+    "pages/Pricing.tsx": {
+      "total": 5,
+      "working": 0,
+      "dead": 5
+    },
+    "pages/PricingDetailed.tsx": {
+      "total": 6,
+      "working": 1,
+      "dead": 5
+    },
+    "pages/Privacy.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "pages/Referrals.tsx": {
+      "total": 4,
+      "working": 0,
+      "dead": 4
+    },
+    "pages/ResetPassword.tsx": {
+      "total": 3,
+      "working": 0,
+      "dead": 3
+    },
+    "pages/ResultsPage.tsx": {
+      "total": 11,
+      "working": 0,
+      "dead": 11
+    },
+    "pages/RevenueScan.tsx": {
+      "total": 3,
+      "working": 0,
+      "dead": 3
+    },
+    "pages/SecretsTest.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "pages/Settings.tsx": {
+      "total": 10,
+      "working": 0,
+      "dead": 10
+    },
+    "pages/SignUp.tsx": {
+      "total": 4,
+      "working": 0,
+      "dead": 4
+    },
+    "pages/SignupDiagnostic.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "pages/StressTest.tsx": {
+      "total": 7,
+      "working": 0,
+      "dead": 7
+    },
+    "pages/SuccessMetricsTest.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "pages/Terms.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "pages/TestGPTVision.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "pages/TestPage.tsx": {
+      "total": 1,
+      "working": 0,
+      "dead": 1
+    },
+    "pages/ViolationDatabase.tsx": {
+      "total": 2,
+      "working": 0,
+      "dead": 2
+    },
+    "pages/WhyOn1On.tsx": {
+      "total": 4,
+      "working": 0,
+      "dead": 4
+    }
+  }
+}

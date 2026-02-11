@@ -1,0 +1,49 @@
+
+> on1on-live@0.0.0 build
+> vite build
+
+vite v7.3.0 building client environment for production...
+transforming...
+✓ 2674 modules transformed.
+rendering chunks...
+dist/index.html                                   7.82 kB
+dist/assets/index-DdGCTT2R.css                  147.88 kB
+dist/assets/toastUtils-CAMqVUAF.js                0.05 kB
+dist/assets/useAuth-DKBFIDmK.js                   0.48 kB
+dist/assets/stripe-BTIcpzAh.js                    1.49 kB
+dist/assets/MyReports-BJRebgdb.js                 1.85 kB
+dist/assets/webVitals-BgdLKJh-.js                 1.97 kB
+dist/assets/Modal-DaMw6FQS.js                     2.04 kB
+dist/assets/ErrorBoundary-Dd3YZS3o.js             2.91 kB
+dist/assets/production-safeguards-B9J5vm4g.js     2.97 kB
+dist/assets/errorMonitoring-DMTVaZbd.js           3.61 kB
+dist/assets/ImageUpload-DWZpYKpv.js               4.13 kB
+dist/assets/EnvCheck-CGbDRqiy.js                  6.33 kB
+dist/assets/ViolationDatabase-DvjD-prS.js         8.42 kB
+dist/assets/index-CLt9B2Zx.js                     8.67 kB
+dist/assets/EnhancedOnboardingFlow-mar4c-Sr.js    9.26 kB
+dist/assets/RevenueScan-BAOy3VYN.js               9.33 kB
+dist/assets/Referrals-CnNE5gFf.js                10.51 kB
+dist/assets/WhyOn1On-BX8UGlfZ.js                 10.67 kB
+dist/assets/Analytics-M1sSXL4Z.js                10.76 kB
+dist/assets/Preferences-jLyjGWF0.js              10.84 kB
+dist/assets/calendly-5wY2axqO.js                 11.79 kB
+dist/assets/react-core-BRqfLbTK.js               12.01 kB
+dist/assets/Terms-BSoV0qTP.js                    12.55 kB
+dist/assets/Privacy-kMJTX-9Q.js                  14.59 kB
+dist/assets/BetaFeedbackWidget-Eivx3mZR.js       14.84 kB
+dist/assets/AIAdvisor-CkVhsPBh.js                15.15 kB
+dist/assets/ui-icons-Va6KLgn2.js                 18.38 kB
+dist/assets/Pricing-DxCAOqch.js                  23.57 kB
+dist/assets/react-router-DDZK3Adz.js             26.68 kB
+dist/assets/PricingDetailed-wOdcz3nO.js          26.84 kB
+dist/assets/Settings-TiomiqFD.js                 39.41 kB
+dist/assets/validation-DYV7wl1y.js               49.97 kB
+dist/assets/Dashboard-CZDe3Ya7.js                94.20 kB
+dist/assets/vendor-CfN4p52e.js                   98.86 kB
+dist/assets/react-dom-DdPdqD3-.js               128.74 kB
+dist/assets/supabase-C8gRWqv4.js                172.17 kB
+dist/assets/App-nIEHWHrD.js                     284.00 kB
+dist/assets/charts-Bc9eVQHn.js                  292.00 kB
+dist/assets/sentry-CR5clrp3.js                  429.45 kB
+✓ built in 47.15s

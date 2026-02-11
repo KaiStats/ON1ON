@@ -1,0 +1,118 @@
+<svg width="1200" height="700" viewBox="0 0 1200 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1200" height="700" fill="#18181B"/>
+
+  <!-- Header -->
+  <rect y="0" width="1200" height="64" fill="#27272A"/>
+  <text x="24" y="40" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#FAFAFA">Live Bookings</text>
+  <circle cx="1140" cy="32" r="8" fill="#10B981"/>
+  <text x="1090" y="40" font-family="Arial, sans-serif" font-size="14" fill="#A1A1AA">LIVE</text>
+
+  <!-- Stats Bar -->
+  <rect y="64" width="1200" height="80" fill="#27272A" opacity="0.5"/>
+
+  <!-- Stat Cards -->
+  <g>
+    <rect x="24" y="84" width="180" height="48" rx="8" fill="#18181B"/>
+    <text x="40" y="106" font-family="Arial, sans-serif" font-size="12" fill="#A1A1AA">Today's Revenue</text>
+    <text x="40" y="128" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#10B981">$47,250</text>
+  </g>
+
+  <g>
+    <rect x="220" y="84" width="180" height="48" rx="8" fill="#18181B"/>
+    <text x="236" y="106" font-family="Arial, sans-serif" font-size="12" fill="#A1A1AA">Active Bookings</text>
+    <text x="236" y="128" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#FAFAFA">23</text>
+  </g>
+
+  <g>
+    <rect x="416" y="84" width="180" height="48" rx="8" fill="#18181B"/>
+    <text x="432" y="106" font-family="Arial, sans-serif" font-size="12" fill="#A1A1AA">Pending Requests</text>
+    <text x="432" y="128" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#F59E0B">7</text>
+  </g>
+
+  <g>
+    <rect x="612" y="84" width="180" height="48" rx="8" fill="#18181B"/>
+    <text x="628" y="106" font-family="Arial, sans-serif" font-size="12" fill="#A1A1AA">Avg. Table Value</text>
+    <text x="628" y="128" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#FAFAFA">$2,054</text>
+  </g>
+
+  <!-- Booking Cards -->
+  <g>
+    <!-- Card 1 - VIP -->
+    <rect x="24" y="164" width="560" height="140" rx="12" fill="#27272A"/>
+    <rect x="24" y="164" width="560" height="140" rx="12" stroke="#10B981" stroke-width="2" opacity="0.5"/>
+
+    <rect x="40" y="180" width="80" height="24" rx="12" fill="#10B981" opacity="0.2"/>
+    <text x="50" y="197" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#10B981">VIP TABLE</text>
+
+    <text x="40" y="228" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#FAFAFA">Sarah Martinez - Party of 8</text>
+    <text x="40" y="252" font-family="Arial, sans-serif" font-size="14" fill="#A1A1AA">Table 12 • 10:30 PM • 3x Dom Pérignon</text>
+
+    <rect x="40" y="268" width="504" height="1" fill="#3F3F46"/>
+
+    <text x="40" y="292" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#10B981">$8,400</text>
+    <text x="140" y="292" font-family="Arial, sans-serif" font-size="14" fill="#A1A1AA">AI Suggested: +$1,200 upsell</text>
+
+    <rect x="460" y="272" width="100" height="32" rx="6" fill="#10B981"/>
+    <text x="485" y="294" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#18181B">Confirm</text>
+  </g>
+
+  <g>
+    <!-- Card 2 - Standard -->
+    <rect x="24" y="324" width="560" height="140" rx="12" fill="#27272A"/>
+
+    <rect x="40" y="340" width="90" height="24" rx="12" fill="#3B82F6" opacity="0.2"/>
+    <text x="50" y="357" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#3B82F6">STANDARD</text>
+
+    <text x="40" y="388" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#FAFAFA">James Chen - Party of 6</text>
+    <text x="40" y="412" font-family="Arial, sans-serif" font-size="14" fill="#A1A1AA">Table 8 • 11:00 PM • 2x Grey Goose</text>
+
+    <rect x="40" y="428" width="504" height="1" fill="#3F3F46"/>
+
+    <text x="40" y="452" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#FAFAFA">$3,200</text>
+
+    <rect x="460" y="432" width="100" height="32" rx="6" fill="#3F3F46"/>
+    <text x="485" y="454" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FAFAFA">Review</text>
+  </g>
+
+  <g>
+    <!-- Card 3 - Pending -->
+    <rect x="24" y="484" width="560" height="140" rx="12" fill="#27272A"/>
+    <rect x="24" y="484" width="560" height="140" rx="12" stroke="#F59E0B" stroke-width="2" opacity="0.3"/>
+
+    <rect x="40" y="500" width="80" height="24" rx="12" fill="#F59E0B" opacity="0.2"/>
+    <text x="50" y="517" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#F59E0B">PENDING</text>
+
+    <text x="40" y="548" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#FAFAFA">Michael Ross - Party of 12</text>
+    <text x="40" y="572" font-family="Arial, sans-serif" font-size="14" fill="#A1A1AA">Requesting Table 15 • 9:30 PM</text>
+
+    <rect x="40" y="588" width="504" height="1" fill="#3F3F46"/>
+
+    <text x="40" y="612" font-family="Arial, sans-serif" font-size="14" fill="#F59E0B">⚠️ Requires manager approval - High value booking</text>
+  </g>
+
+  <!-- Right Sidebar -->
+  <rect x="604" y="164" width="572" height="460" rx="12" fill="#27272A"/>
+
+  <text x="628" y="196" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#FAFAFA">Quick Actions</text>
+
+  <!-- Action Buttons -->
+  <rect x="628" y="220" width="524" height="56" rx="8" fill="#18181B"/>
+  <text x="656" y="252" font-family="Arial, sans-serif" font-size="16" fill="#FAFAFA">📱 Send Table Assignment</text>
+
+  <rect x="628" y="292" width="524" height="56" rx="8" fill="#18181B"/>
+  <text x="656" y="324" font-family="Arial, sans-serif" font-size="16" fill="#FAFAFA">💰 Process Payment</text>
+
+  <rect x="628" y="364" width="524" height="56" rx="8" fill="#18181B"/>
+  <text x="656" y="396" font-family="Arial, sans-serif" font-size="16" fill="#FAFAFA">📊 View Analytics</text>
+
+  <text x="628" y="456" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#FAFAFA">AI Insights</text>
+
+  <rect x="628" y="476" width="524" height="120" rx="8" fill="#10B981" opacity="0.1"/>
+  <rect x="628" y="476" width="524" height="120" rx="8" stroke="#10B981" stroke-width="2" opacity="0.3"/>
+
+  <text x="656" y="508" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#10B981">💡 Revenue Opportunity Detected</text>
+  <text x="656" y="534" font-family="Arial, sans-serif" font-size="13" fill="#D4D4D8">3 high-value guests arriving at 10 PM. Consider offering</text>
+  <text x="656" y="554" font-family="Arial, sans-serif" font-size="13" fill="#D4D4D8">premium tables 10-12. Potential additional revenue:</text>
+  <text x="656" y="578" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#10B981">+$4,500</text>
+</svg>

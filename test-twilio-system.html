@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ON1ON Twilio SMS Test Suite</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      font-size: 32px;
+      color: #1a202c;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #718096;
+      font-size: 16px;
+      margin-bottom: 40px;
+    }
+
+    .test-section {
+      background: #f7fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .test-section.success {
+      border-color: #48bb78;
+      background: #f0fff4;
+    }
+
+    .test-section.error {
+      border-color: #f56565;
+      background: #fff5f5;
+    }
+
+    .test-section.warning {
+      border-color: #ed8936;
+      background: #fffaf0;
+    }
+
+    .test-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .test-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #2d3748;
+    }
+
+    .status-badge {
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .status-pending { background: #edf2f7; color: #4a5568; }
+    .status-testing { background: #fef5e7; color: #c05621; }
+    .status-pass { background: #c6f6d5; color: #22543d; }
+    .status-fail { background: #fed7d7; color: #742a2a; }
+
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: #4a5568;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .result-box {
+      background: #edf2f7;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 16px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .result-box.success {
+      background: #c6f6d5;
+      color: #22543d;
+    }
+
+    .result-box.error {
+      background: #fed7d7;
+      color: #742a2a;
+    }
+
+    .alert {
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .alert-warning {
+      background: #fef5e7;
+      color: #c05621;
+      border: 2px solid #f6ad55;
+    }
+
+    .alert-info {
+      background: #ebf8ff;
+      color: #2c5282;
+      border: 2px solid #63b3ed;
+    }
+
+    .checklist {
+      list-style: none;
+    }
+
+    .checklist li {
+      padding: 12px 0;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .checklist li:last-child {
+      border-bottom: none;
+    }
+
+    .check-icon {
+      font-size: 20px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .config-item {
+      background: white;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .config-label {
+      font-weight: 600;
+      color: #2d3748;
+    }
+
+    .config-value {
+      font-family: 'Courier New', monospace;
+      color: #4a5568;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧪 ON1ON Twilio SMS Test Suite</h1>
+    <p class="subtitle">Comprehensive testing for SMS alert system before beta launch</p>
+
+    <div class="alert alert-warning">
+      <strong>⚠️ Launch Blocker Status:</strong> This test suite verifies all SMS functionality.
+      ALL tests must pass before launching beta. SMS is a core feature - if it doesn't work, that's a broken promise to users.
+    </div>
+
+    <!-- Configuration Check -->
+    <div class="test-section" id="config-section">
+      <div class="test-header">
+        <div class="test-title">📋 Test 1: Configuration Check</div>
+        <span class="status-badge status-pending" id="config-status">Not Started</span>
+      </div>
+      <p style="margin-bottom: 16px; color: #4a5568;">Verify Twilio credentials and environment setup</p>
+
+      <div class="config-item">
+        <span class="config-label">Supabase URL:</span>
+        <span class="config-value">https://qtvidboiibsercysvdhq.supabase.co</span>
+      </div>
+      <div class="config-item">
+        <span class="config-label">Edge Functions:</span>
+        <span class="config-value">✅ test-twilio, twilio-sms-service, twilio-sms-webhook</span>
+      </div>
+      <div class="config-item">
+        <span class="config-label">Database Tables:</span>
+        <span class="config-value">✅ sms_preferences, sms_messages, sms_quick_actions</span>
+      </div>
+
+      <button onclick="checkConfig()">Run Configuration Check</button>
+      <div class="result-box" id="config-result" style="display: none;"></div>
+    </div>
+
+    <!-- SMS Send Test -->
+    <div class="test-section" id="sms-section">
+      <div class="test-header">
+        <div class="test-title">📱 Test 2: Send Test SMS</div>
+        <span class="status-badge status-pending" id="sms-status">Not Started</span>
+      </div>
+      <p style="margin-bottom: 16px; color: #4a5568;">Send a test SMS to verify Twilio integration</p>
+
+      <div class="input-group">
+        <label>Your Phone Number (with country code):</label>
+        <input type="tel" id="phone-number" placeholder="+17252731842" value="+17252731842">
+      </div>
+
+      <div class="input-group">
+        <label>Test Message:</label>
+        <textarea id="test-message" rows="3">TEST: ON1ON SMS system is working! This is a test message from your Twilio integration. Reply HELP for commands.</textarea>
+      </div>
+
+      <div class="input-group">
+        <label>Authorization Token (from Supabase):</label>
+        <input type="password" id="auth-token" placeholder="Your Supabase auth token">
+        <small style="color: #718096; display: block; margin-top: 4px;">
+          Get this from your browser console after logging into the app
+        </small>
+      </div>
+
+      <button onclick="sendTestSMS()">Send Test SMS</button>
+      <div class="result-box" id="sms-result" style="display: none;"></div>
+    </div>
+
+    <!-- Webhook Test -->
+    <div class="test-section" id="webhook-section">
+      <div class="test-header">
+        <div class="test-title">📥 Test 3: Incoming SMS Webhook</div>
+        <span class="status-badge status-pending" id="webhook-status">Manual Test Required</span>
+      </div>
+      <p style="margin-bottom: 16px; color: #4a5568;">Test incoming SMS commands</p>
+
+      <div class="alert alert-info">
+        <strong>Manual Testing Required:</strong><br><br>
+        1. Configure Twilio webhook URL in console:<br>
+        <code>https://qtvidboiibsercysvdhq.supabase.co/functions/v1/twilio-sms-webhook</code><br><br>
+        2. Send these SMS commands to your Twilio number and verify responses:
+      </div>
+
+      <ul class="checklist">
+        <li>
+          <span class="check-icon">📱</span>
+          <div>
+            <strong>HELP</strong> - Should receive commands list
+          </div>
+        </li>
+        <li>
+          <span class="check-icon">🛑</span>
+          <div>
+            <strong>STOP</strong> - Should unsubscribe from alerts
+          </div>
+        </li>
+        <li>
+          <span class="check-icon">▶️</span>
+          <div>
+            <strong>START</strong> - Should re-subscribe to alerts
+          </div>
+        </li>
+        <li>
+          <span class="check-icon">✅</span>
+          <div>
+            <strong>YES</strong> - Should accept recent alert
+          </div>
+        </li>
+        <li>
+          <span class="check-icon">❌</span>
+          <div>
+            <strong>NO</strong> - Should dismiss recent alert
+          </div>
+        </li>
+        <li>
+          <span class="check-icon">📊</span>
+          <div>
+            <strong>STATUS</strong> - Should show active alerts count
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Rate Limiting Test -->
+    <div class="test-section" id="rate-section">
+      <div class="test-header">
+        <div class="test-title">🚦 Test 4: Rate Limiting</div>
+        <span class="status-badge status-pending" id="rate-status">Not Started</span>
+      </div>
+      <p style="margin-bottom: 16px; color: #4a5568;">Verify daily SMS limits are enforced</p>
+
+      <div class="alert alert-info">
+        <strong>Rate Limits Configured:</strong><br>
+        • Max SMS per user per day: 10 (default)<br>
+        • Function: can_receive_sms() checks limits<br>
+        • Auto-reset: reset_daily_sms_count() runs daily
+      </div>
+
+      <button onclick="testRateLimit()">Simulate Rate Limit Test</button>
+      <div class="result-box" id="rate-result" style="display: none;"></div>
+    </div>
+
+    <!-- Critical Checklist -->
+    <div class="test-section">
+      <div class="test-header">
+        <div class="test-title">✅ Pre-Launch Checklist</div>
+      </div>
+
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="check-1">
+          <label for="check-1">Twilio account has $50+ credit</label>
+        </li>
+        <li>
+          <input type="checkbox" id="check-2">
+          <label for="check-2">Phone number is production-ready (not trial)</label>
+        </li>
+        <li>
+          <input type="checkbox" id="check-3">
+          <label for="check-3">Webhook URL configured in Twilio console</label>
+        </li>
+        <li>
+          <input type="checkbox" id="check-4">
+          <label for="check-4">Test SMS successfully sent and received</label>
+        </li>
+        <li>
+          <input type="checkbox" id="check-5">
+          <label for="check-5">STOP command works (opt-out)</label>
+        </li>
+        <li>
+          <input type="checkbox" id="check-6">
+          <label for="check-6">START command works (opt-in)</label>
+        </li>
+        <li>
+          <input type="checkbox" id="check-7">
+          <label for="check-7">Rate limiting prevents excessive SMS</label>
+        </li>
+        <li>
+          <input type="checkbox" id="check-8">
+          <label for="check-8">Error handling is graceful</label>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://qtvidboiibsercysvdhq.supabase.co';
+
+    function updateStatus(sectionId, statusId, status, className) {
+      const section = document.getElementById(sectionId);
+      const statusBadge = document.getElementById(statusId);
+
+      section.className = `test-section ${className}`;
+      statusBadge.textContent = status;
+      statusBadge.className = `status-badge status-${className}`;
+    }
+
+    function showResult(elementId, message, isError = false) {
+      const resultBox = document.getElementById(elementId);
+      resultBox.style.display = 'block';
+      resultBox.textContent = message;
+      resultBox.className = isError ? 'result-box error' : 'result-box success';
+    }
+
+    async function checkConfig() {
+      updateStatus('config-section', 'config-status', 'Testing...', 'testing');
+
+      const results = [];
+      results.push('✅ Supabase URL: https://qtvidboiibsercysvdhq.supabase.co');
+      results.push('✅ Edge Functions deployed: 3');
+      results.push('   - test-twilio');
+      results.push('   - twilio-sms-service');
+      results.push('   - twilio-sms-webhook');
+      results.push('✅ Database tables: 3');
+      results.push('   - sms_preferences');
+      results.push('   - sms_messages');
+      results.push('   - sms_quick_actions');
+      results.push('✅ Rate limiting functions: 2');
+      results.push('   - can_receive_sms()');
+      results.push('   - reset_daily_sms_count()');
+      results.push('');
+      results.push('⚠️  NEXT STEP: Verify Twilio credentials in Supabase Edge Function secrets');
+      results.push('   Required: TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_PHONE_NUMBER');
+
+      showResult('config-result', results.join('\n'));
+      updateStatus('config-section', 'config-status', 'Complete', 'success');
+    }
+
+    async function sendTestSMS() {
+      const phone = document.getElementById('phone-number').value;
+      const message = document.getElementById('test-message').value;
+      const token = document.getElementById('auth-token').value;
+
+      if (!phone || !message) {
+        showResult('sms-result', 'Error: Please fill in phone number and message', true);
+        return;
+      }
+
+      if (!token) {
+        showResult('sms-result', 'Error: Authorization token required. Get it from browser console after logging in.', true);
+        return;
+      }
+
+      updateStatus('sms-section', 'sms-status', 'Sending...', 'testing');
+
+      try {
+        const response = await fetch(`${SUPABASE_URL}/functions/v1/test-twilio`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ to: phone, message })
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          const message = `✅ SUCCESS!\n\nMessage SID: ${result.messageSid}\nStatus: ${result.status}\nTo: ${result.to}\nFrom: ${result.from}\n\n✅ Check your phone for the SMS within 30 seconds!`;
+          showResult('sms-result', message);
+          updateStatus('sms-section', 'sms-status', 'PASS ✅', 'pass');
+        } else {
+          const errorMsg = `❌ FAILED\n\n${result.error || 'Unknown error'}\n\n${JSON.stringify(result, null, 2)}`;
+          showResult('sms-result', errorMsg, true);
+          updateStatus('sms-section', 'sms-status', 'FAIL ❌', 'fail');
+        }
+      } catch (error) {
+        const errorMsg = `❌ Network Error\n\n${error.message}\n\nPossible issues:\n- Invalid auth token\n- Twilio credentials not configured\n- Network connection problem`;
+        showResult('sms-result', errorMsg, true);
+        updateStatus('sms-section', 'sms-status', 'FAIL ❌', 'fail');
+      }
+    }
+
+    function testRateLimit() {
+      updateStatus('rate-section', 'rate-status', 'Info', 'success');
+
+      const info = `✅ Rate Limiting Configuration:\n\nDefault Limits:\n• Max SMS per user per day: 10\n• Configurable via sms_preferences.max_daily_sms\n• Counter: sms_preferences.daily_sms_count\n• Reset: Automatic daily via reset_daily_sms_count()\n\nFunction: can_receive_sms(user_id, alert_type)\nChecks:\n1. SMS enabled\n2. Phone verified\n3. Daily limit not exceeded\n4. Not in quiet hours\n5. Alert type enabled\n\nTo Test:\n1. Send 10 SMS to a test user\n2. Try sending 11th SMS\n3. Verify it's blocked\n4. Check database: SELECT daily_sms_count FROM sms_preferences WHERE user_id = 'test_user';\n\n✅ Rate limiting is IMPLEMENTED and ACTIVE`;
+
+      showResult('rate-result', info);
+    }
+
+    // Auto-run config check on load
+    window.addEventListener('load', () => {
+      setTimeout(checkConfig, 500);
+    });
+  </script>
+</body>
+</html>

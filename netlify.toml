@@ -1,0 +1,113 @@
+[build]
+command = "npx vite build"
+publish = "dist"
+
+[build.environment]
+NODE_VERSION = "20.19.0"
+SECRETS_SCAN_OMIT_KEYS = "VITE_APP_URL,VITE_APP_DOMAIN,VITE_CALENDLY_URL,VITE_STRIPE_PRICE_ENTERPRISE_ANNUAL,VITE_STRIPE_PRICE_ENTERPRISE_MONTHLY,VITE_STRIPE_PRICE_STARTER_ANNUAL,VITE_STRIPE_PRICE_PRO_ANNUAL,VITE_STRIPE_PRICE_PRO_MONTHLY,VITE_STRIPE_PRICE_STARTER_MONTHLY,VITE_SUPABASE_URL,VITE_STRIPE_PUBLISHABLE_KEY,VITE_SUPABASE_ANON_KEY,VITE_SENTRY_DSN,VITE_LIVECHAT_APP_ID"
+SECRETS_SCAN_SMART_DETECTION = "true"
+SECRETS_SCAN_SMART_DETECTION_OMIT_VALUES = "sk-your_key_here,sk-ant-your_key_here,sk-proj-"
+
+[[redirects]]
+from = "http://on1on.live/*"
+to = "https://on1on.live/:splat"
+status = 301
+force = true
+
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200
+
+[[headers]]
+for = "/*"
+[headers.values]
+# F1 Security Headers
+X-Frame-Options = "DENY"
+X-XSS-Protection = "1; mode=block"
+X-Content-Type-Options = "nosniff"
+X-DNS-Prefetch-Control = "on"
+X-Permitted-Cross-Domain-Policies = "none"
+Referrer-Policy = "strict-origin-when-cross-origin"
+Permissions-Policy = "geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()"
+Content-Security-Policy = "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; frame-src 'self' https://calendly.com https://*.calendly.com https://embed.tawk.to https://js.stripe.com https://assets.calendly.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://assets.calendly.com https://embed.tawk.to https://js.stripe.com https://*.supabase.co https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://assets.calendly.com; img-src 'self' data: blob: https:; connect-src 'self' https://calendly.com https://*.calendly.com https://embed.tawk.to https://*.tawk.to https://*.supabase.co wss://*.supabase.co https://api.openai.com https://api.anthropic.com https://api.stripe.com https://api.brave.com https://api.tavily.com; font-src 'self' data: https://assets.calendly.com; object-src 'none'; media-src 'self'; worker-src 'self' blob:; manifest-src 'self'; form-action 'self' https://calendly.com https://api.stripe.com; upgrade-insecure-requests; block-all-mixed-content;"
+Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+X-Download-Options = "noopen"
+Cross-Origin-Embedder-Policy = "unsafe-none"
+Cross-Origin-Opener-Policy = "same-origin"
+Cross-Origin-Resource-Policy = "same-origin"
+
+[[headers]]
+for = "/assets/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+X-Content-Type-Options = "nosniff"
+
+[[headers]]
+for = "/assets/*.js"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+Content-Type = "text/javascript; charset=utf-8"
+
+[[headers]]
+for = "/assets/*.css"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+Content-Type = "text/css; charset=utf-8"
+
+[[headers]]
+for = "*.js"
+[headers.values]
+Content-Type = "text/javascript; charset=utf-8"
+
+[[headers]]
+for = "*.css"
+[headers.values]
+Content-Type = "text/css; charset=utf-8"
+
+[[headers]]
+for = "*.svg"
+[headers.values]
+Content-Type = "image/svg+xml"
+Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+for = "/sw.js"
+[headers.values]
+Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+for = "/manifest.json"
+[headers.values]
+Content-Type = "application/manifest+json"
+Cache-Control = "public, max-age=604800"
+
+[[headers]]
+for = "/*.webp"
+[headers.values]
+Content-Type = "image/webp"
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/*.avif"
+[headers.values]
+Content-Type = "image/avif"
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/*.png"
+[headers.values]
+Content-Type = "image/png"
+Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+for = "/*.jpg"
+[headers.values]
+Content-Type = "image/jpeg"
+Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+for = "/index.html"
+[headers.values]
+Cache-Control = "public, max-age=0, must-revalidate"
+X-Content-Type-Options = "nosniff"

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ON1ON Deployment Check</title>
+    <style>
+        body {
+            font-family: monospace;
+            background: #1a1a1a;
+            color: #f5f5f5;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .check { color: #d4af37; }
+        .fail { color: #a8001a; }
+        h1 { color: #d4af37; }
+        .box {
+            background: #2a2a2a;
+            border: 2px solid #d4af37;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 ON1ON.live Deployment Checker</h1>
+
+    <div class="box">
+        <h2>Instructions:</h2>
+        <ol>
+            <li>Open https://on1on.live in a new tab</li>
+            <li>Press F12 to open DevTools</li>
+            <li>Go to Console tab</li>
+            <li>Paste this code and press Enter:</li>
+        </ol>
+        <pre style="background: #1a1a1a; padding: 15px; overflow-x: auto;">
+console.log('%c🔍 Checking what page is loaded...', 'font-size: 20px; color: #d4af37');
+
+if (document.body.innerHTML.includes('Most Vegas Food Trucks')) {
+    console.log('%c✅ NEW LANDING PAGE DEPLOYED!', 'font-size: 18px; color: #10b981; font-weight: bold');
+    console.log('The food truck landing page is live!');
+} else if (document.body.innerHTML.includes('Vegas operators lose')) {
+    console.log('%c⚠️ OLD LANDING PAGE STILL SHOWING', 'font-size: 18px; color: #f59e0b; font-weight: bold');
+    console.log('Solution: Clear cache with Ctrl+Shift+R (or Cmd+Shift+R on Mac)');
+} else {
+    console.log('%c❌ UNKNOWN PAGE LOADED', 'font-size: 18px; color: #ef4444; font-weight: bold');
+    console.log('Neither the old nor new landing page is showing');
+}
+
+// Check build timestamp
+const scripts = Array.from(document.querySelectorAll('script[src*="assets"]'));
+if (scripts.length > 0) {
+    console.log('%c📦 JavaScript Bundle:', 'font-size: 14px; color: #d4af37');
+    console.log(scripts[0].src);
+}
+
+// Check if it's the React app or static HTML
+if (document.getElementById('root')) {
+    console.log('%c✅ React app detected', 'color: #10b981');
+} else {
+    console.log('%c❌ React root missing', 'color: #ef4444');
+}
+        </pre>
+    </div>
+
+    <div class="box">
+        <h2>What the results mean:</h2>
+        <p><strong class="check">✅ NEW LANDING PAGE DEPLOYED:</strong> It worked! The food truck page is live.</p>
+        <p><strong class="fail">⚠️ OLD LANDING PAGE STILL SHOWING:</strong> Your browser has cached the old page. Hard refresh with Ctrl+Shift+R.</p>
+        <p><strong class="fail">❌ UNKNOWN PAGE:</strong> Something else is wrong. Check Netlify deploy logs.</p>
+    </div>
+
+    <div class="box">
+        <h2>Still showing old page after hard refresh?</h2>
+        <p>Then Netlify hasn't deployed the new code yet. Check:</p>
+        <ol>
+            <li>Go to https://app.netlify.com/sites/YOUR_SITE/deploys</li>
+            <li>Is the latest deploy "Published" or "Failed"?</li>
+            <li>Click on the latest deploy to see logs</li>
+            <li>Look for any error messages</li>
+        </ol>
+    </div>
+</body>
+</html>

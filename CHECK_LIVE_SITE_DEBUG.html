@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ON1ON.Live - Debug Checker</title>
+    <style>
+        body {
+            font-family: 'Monaco', 'Courier New', monospace;
+            background: #0f172a;
+            color: #00ff88;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 { color: #00d9ff; }
+        .check { margin: 20px 0; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 8px; }
+        .pass { border-left: 4px solid #10b981; }
+        .fail { border-left: 4px solid #ef4444; }
+        .warn { border-left: 4px solid #f59e0b; }
+        button {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 10px 5px;
+        }
+        button:hover { background: #059669; }
+        .code {
+            background: rgba(0,0,0,0.3);
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        #results { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>🔍 ON1ON.Live Debug Checker</h1>
+    <p>This tool checks if the live site is serving the correct build</p>
+
+    <button onclick="runChecks()">🚀 Run All Checks</button>
+    <button onclick="clearCache()">🗑️ Clear Browser Cache</button>
+    <button onclick="checkNetlify()">☁️ Check Netlify Status</button>
+
+    <div id="results"></div>
+
+    <script>
+        const SITE_URL = 'https://on1on.live';
+
+        function addResult(title, status, details, action = null) {
+            const div = document.createElement('div');
+            div.className = `check ${status}`;
+            let html = `<h3>${status === 'pass' ? '✓' : status === 'fail' ? '✗' : '⚠'} ${title}</h3><p>${details}</p>`;
+            if (action) {
+                html += `<div class="code">${action}</div>`;
+            }
+            div.innerHTML = html;
+            document.getElementById('results').appendChild(div);
+        }
+
+        async function runChecks() {
+            document.getElementById('results').innerHTML = '<h2>Running checks...</h2>';
+
+            // Check 1: Can we reach the site?
+            try {
+                const response = await fetch(SITE_URL, { method: 'HEAD', cache: 'no-store' });
+                if (response.ok) {
+                    addResult('Site Reachability', 'pass', `Site is online (${response.status})`);
+                } else {
+                    addResult('Site Reachability', 'fail', `Site returned ${response.status}`, 'Check Netlify dashboard for deployment status');
+                }
+            } catch (e) {
+                addResult('Site Reachability', 'fail', `Cannot reach site: ${e.message}`, 'Site may be down or DNS issue');
+            }
+
+            // Check 2: Fetch and analyze the HTML
+            try {
+                const response = await fetch(SITE_URL, { cache: 'no-store' });
+                const html = await response.text();
+
+                // Check for main script
+                const scriptMatch = html.match(/src="\/assets\/index-([a-zA-Z0-9_-]+)\.js"/);
+                if (scriptMatch) {
+                    const hash = scriptMatch[1];
+                    addResult('Main Script Found', 'pass', `Found: index-${hash}.js`);
+
+                    // Try to fetch the script
+                    try {
+                        const scriptResponse = await fetch(`${SITE_URL}/assets/index-${hash}.js`, { cache: 'no-store' });
+                        if (scriptResponse.ok) {
+                            const scriptText = await scriptResponse.text();
+
+                            // Check for key markers
+                            if (scriptText.includes('VITE_SUPABASE_URL')) {
+                                addResult('Environment Variables', 'pass', 'Environment variables are baked into the build');
+                            } else {
+                                addResult('Environment Variables', 'fail', 'Environment variables missing from build', 'Rebuild with env vars set');
+                            }
+
+                            if (scriptText.includes('react') || scriptText.includes('React')) {
+                                addResult('React Loaded', 'pass', 'React library found in bundle');
+                            } else {
+                                addResult('React Loaded', 'fail', 'React not found in bundle', 'Build corruption detected');
+                            }
+
+                            // Check size
+                            const sizeKB = (scriptText.length / 1024).toFixed(2);
+                            if (scriptText.length > 1000) {
+                                addResult('Bundle Size', 'pass', `Main bundle: ${sizeKB} KB`);
+                            } else {
+                                addResult('Bundle Size', 'fail', `Bundle too small: ${sizeKB} KB`, 'Incomplete build - force clean rebuild');
+                            }
+
+                        } else {
+                            addResult('Main Script', 'fail', `Script returned ${scriptResponse.status}`, 'Assets not deployed correctly');
+                        }
+                    } catch (e) {
+                        addResult('Main Script', 'fail', `Cannot fetch script: ${e.message}`, 'Asset loading issue');
+                    }
+
+                } else {
+                    addResult('Main Script', 'fail', 'No main script tag found in HTML', 'Vite build not generated correctly');
+                }
+
+                // Check for CSS
+                if (html.includes('.css')) {
+                    addResult('CSS Found', 'pass', 'Stylesheet linked in HTML');
+                } else {
+                    addResult('CSS Found', 'warn', 'No CSS found (may be inline)');
+                }
+
+            } catch (e) {
+                addResult('HTML Analysis', 'fail', `Cannot analyze: ${e.message}`, 'CORS or fetch issue');
+            }
+
+            // Check 3: Check React chunks
+            try {
+                const response = await fetch(SITE_URL, { cache: 'no-store' });
+                const html = await response.text();
+
+                if (html.includes('react-core') && html.includes('react-dom')) {
+                    addResult('React Chunks', 'pass', 'React chunks properly split');
+                } else {
+                    addResult('React Chunks', 'warn', 'React chunks may not be optimally split');
+                }
+            } catch (e) {
+                addResult('React Chunks', 'warn', 'Could not verify React chunks');
+            }
+
+            // Summary
+            addResult('Diagnosis', 'warn',
+                'If you see "l is not a function" error on the live site, but these checks show the bundle is valid, then:<br><br>' +
+                '1. Netlify is serving a CACHED version<br>' +
+                '2. CDN needs to be purged<br>' +
+                '3. Force clean rebuild needed<br><br>' +
+                '<strong>ACTION: Go to Netlify Dashboard → Clear cache and deploy site</strong>',
+                'See NETLIFY_FORCE_REDEPLOY.md for detailed instructions'
+            );
+        }
+
+        function clearCache() {
+            if (confirm('This will reload the page and try to bypass cache. Continue?')) {
+                window.location.href = SITE_URL + '?cachebust=' + Date.now();
+            }
+        }
+
+        async function checkNetlify() {
+            addResult('Netlify Check', 'warn',
+                'To check Netlify build status:<br>' +
+                '1. Go to Netlify Dashboard<br>' +
+                '2. Check latest deploy status<br>' +
+                '3. Review build logs for errors<br>' +
+                '4. Verify environment variables are set<br>' +
+                '5. Check Node version is 18.x',
+                'If build succeeded but site fails = CDN cache issue'
+            );
+        }
+
+        // Auto-run on load
+        // runChecks();
+    </script>
+</body>
+</html>

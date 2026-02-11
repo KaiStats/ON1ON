@@ -1,0 +1,86 @@
+
+> on1on-live@0.0.0 build
+> vite build
+
+vite v7.3.0 building client environment for production...
+transforming...
+✓ 3296 modules transformed.
+rendering chunks...
+[plugin vite:reporter] 
+(!) /tmp/cc-agent/61468358/project/src/components/LiveChat.tsx is dynamically imported by /tmp/cc-agent/61468358/project/src/pages/LandingPage.tsx but also statically imported by /tmp/cc-agent/61468358/project/src/App.tsx, /tmp/cc-agent/61468358/project/src/pages/Pricing.tsx, /tmp/cc-agent/61468358/project/src/pages/WhyOn1On.tsx, dynamic import will not move module into another chunk.
+
+computing gzip size...
+dist/index.html                                     9.09 kB │ gzip:   3.08 kB
+dist/assets/vendor-maps-Dgihpmma.css               15.04 kB │ gzip:   6.38 kB
+dist/assets/index-CPmC12Z6.css                    157.57 kB │ gzip:  21.02 kB
+dist/assets/toastUtils-DVal0NI6.js                  0.20 kB │ gzip:   0.16 kB
+dist/assets/useAuth-CQ11AO3k.js                     0.48 kB │ gzip:   0.31 kB
+dist/assets/vendor-stripe-3M3MKDZ5.js               1.55 kB │ gzip:   0.75 kB
+dist/assets/SocialProofBar-B0Un0AhA.js              1.61 kB │ gzip:   0.74 kB
+dist/assets/MyReports-cGUg21Vz.js                   1.76 kB │ gzip:   0.83 kB
+dist/assets/Modal-Df0aIaqO.js                       2.07 kB │ gzip:   1.12 kB
+dist/assets/webVitals-CklXX9GF.js                   2.15 kB │ gzip:   0.91 kB
+dist/assets/Footer-Ds7gkn2h.js                      2.39 kB │ gzip:   0.74 kB
+dist/assets/production-safeguards-y_MwgFlt.js       3.42 kB │ gzip:   1.59 kB
+dist/assets/DemoPrepSection-BWLLCNDh.js             3.44 kB │ gzip:   1.30 kB
+dist/assets/ErrorBoundary-Cm8z9abH.js               3.45 kB │ gzip:   1.56 kB
+dist/assets/ThreeStepsSection-DIj_0Fbn.js           3.54 kB │ gzip:   1.45 kB
+dist/assets/performanceOptimizer-DdvKoB2N.js        3.61 kB │ gzip:   1.61 kB
+dist/assets/HowItWorksSection-DJHI1gPx.js           3.68 kB │ gzip:   1.44 kB
+dist/assets/FinalCTASection-BwPmKmGY.js             3.99 kB │ gzip:   1.54 kB
+dist/assets/ImageUpload-B1LzuFd4.js                 4.15 kB │ gzip:   1.81 kB
+dist/assets/errorMonitoring-BCLcFhGO.js             4.19 kB │ gzip:   1.78 kB
+dist/assets/SocialProofSection-ClckahTg.js          4.45 kB │ gzip:   1.02 kB
+dist/assets/ROIFactorsSection-DG5G5b38.js           4.80 kB │ gzip:   1.67 kB
+dist/assets/DataTransparencySection-3VhX_q3N.js     4.81 kB │ gzip:   1.76 kB
+dist/assets/ConfidenceSection-C8HYNwxg.js           5.10 kB │ gzip:   1.78 kB
+dist/assets/ExitIntentPopup-ukNZLT2K.js             5.21 kB │ gzip:   1.96 kB
+dist/assets/BetaInviteSection-CrkPMYz3.js           5.28 kB │ gzip:   1.91 kB
+dist/assets/DemoValueCalculator-CtLz_z5p.js         5.61 kB │ gzip:   1.76 kB
+dist/assets/EnvCheck-CnEUWThK.js                    6.07 kB │ gzip:   2.00 kB
+dist/assets/ProductShowcase-DGjEAP8A.js             6.36 kB │ gzip:   2.23 kB
+dist/assets/GuaranteeSection-DQ30Zp0r.js            6.46 kB │ gzip:   1.93 kB
+dist/assets/FAQSection-CDHShaVB.js                  6.60 kB │ gzip:   3.06 kB
+dist/assets/PricingDecisionGuide-DisQ6Jdt.js        6.73 kB │ gzip:   2.35 kB
+dist/assets/vendor-ai-FVTdvKHl.js                   7.39 kB │ gzip:   2.49 kB
+dist/assets/InteractiveROICalculator-DnjWDUgk.js    7.73 kB │ gzip:   1.94 kB
+dist/assets/index-vU_cZdrs.js                       7.93 kB │ gzip:   2.98 kB
+dist/assets/ViolationDatabase-CjtbFBx8.js           8.38 kB │ gzip:   2.56 kB
+dist/assets/BeforeAfterComparison-B1-O9wCE.js       8.52 kB │ gzip:   2.37 kB
+dist/assets/FreeScanSection-B-9XEIM7.js             8.79 kB │ gzip:   2.25 kB
+dist/assets/QuickQuoteForm-Cdm3xcP5.js              9.03 kB │ gzip:   2.62 kB
+dist/assets/EnhancedOnboardingFlow-C6s5AHSi.js      9.27 kB │ gzip:   2.91 kB
+dist/assets/RevenueScan-B2bmjuYL.js                 9.29 kB │ gzip:   2.80 kB
+dist/assets/ExampleScenarios-B7enM-zJ.js            9.41 kB │ gzip:   2.72 kB
+dist/assets/WhyOn1On-BvrFlmp2.js                   10.54 kB │ gzip:   3.03 kB
+dist/assets/Referrals-BaGkvvAb.js                  10.58 kB │ gzip:   3.00 kB
+dist/assets/Analytics-wbuwSlfK.js                  10.74 kB │ gzip:   3.16 kB
+dist/assets/Preferences-B3VGoqCX.js                10.75 kB │ gzip:   2.30 kB
+dist/assets/CompetitorComparison-BBzhPJGw.js       11.02 kB │ gzip:   2.73 kB
+dist/assets/Terms-BrIFMLDC.js                      12.65 kB │ gzip:   3.77 kB
+dist/assets/Privacy-0q2_n_Y_.js                    14.69 kB │ gzip:   3.88 kB
+dist/assets/BetaFeedbackWidget-mL724eA4.js         15.31 kB │ gzip:   3.95 kB
+dist/assets/AIAdvisor-RtzRenbS.js                  15.43 kB │ gzip:   4.07 kB
+dist/assets/DemoBookingSection-a4sbMTd2.js         15.59 kB │ gzip:   4.67 kB
+dist/assets/vendor-date-CvTzWEAT.js                22.51 kB │ gzip:   6.74 kB
+dist/assets/Pricing-D7MW0-Gt.js                    23.50 kB │ gzip:   5.88 kB
+dist/assets/PricingDetailed-DjF1Wj5Y.js            26.94 kB │ gzip:   6.81 kB
+dist/assets/PricingSection-CoBCZ6bA.js             39.76 kB │ gzip:   6.86 kB
+dist/assets/Settings-Cfv_wk0B.js                   40.24 kB │ gzip:   9.25 kB
+dist/assets/VegasIntelligence-oi0ChriN.js          48.03 kB │ gzip:  11.02 kB
+dist/assets/vendor-validation-BXtRip63.js          64.97 kB │ gzip:  17.81 kB
+dist/assets/ComplianceToolkit-9joS8mmQ.js          79.22 kB │ gzip:  15.86 kB
+dist/assets/Dashboard-CGhJyZG1.js                  98.66 kB │ gzip:  21.40 kB
+dist/assets/App-Cn-Kq-hU.js                       108.14 kB │ gzip:  24.21 kB
+dist/assets/vendor-maps-BIHBQbiU.js               149.44 kB │ gzip:  43.25 kB
+dist/assets/vendor-supabase-DdZIff3T.js           162.71 kB │ gzip:  42.47 kB
+dist/assets/vendor-react-DY1jh-Pt.js              240.47 kB │ gzip:  79.85 kB
+dist/assets/vendor-charts-Bq0LGWxp.js             298.37 kB │ gzip:  82.99 kB
+dist/assets/vendor-pdf-c-9mNOh-.js                338.14 kB │ gzip: 110.28 kB
+dist/assets/vendor-nA-VQ-i8.js                    920.47 kB │ gzip: 288.87 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 22.16s

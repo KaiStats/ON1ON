@@ -1,0 +1,124 @@
+<svg width="1200" height="700" viewBox="0 0 1200 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1200" height="700" fill="#18181B"/>
+
+  <!-- Header -->
+  <rect y="0" width="1200" height="64" fill="#27272A"/>
+  <text x="24" y="40" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#FAFAFA">Revenue Analytics</text>
+  <text x="1050" y="40" font-family="Arial, sans-serif" font-size="14" fill="#A1A1AA">Last 30 Days</text>
+
+  <!-- Key Metrics Row -->
+  <g>
+    <rect x="24" y="84" width="280" height="120" rx="12" fill="#27272A"/>
+    <text x="44" y="116" font-family="Arial, sans-serif" font-size="14" fill="#A1A1AA">Total Revenue</text>
+    <text x="44" y="152" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="#10B981">$1.24M</text>
+    <text x="44" y="182" font-family="Arial, sans-serif" font-size="14" fill="#10B981">↑ 23.4% vs last month</text>
+  </g>
+
+  <g>
+    <rect x="320" y="84" width="280" height="120" rx="12" fill="#27272A"/>
+    <text x="340" y="116" font-family="Arial, sans-serif" font-size="14" fill="#A1A1AA">Avg. Transaction</text>
+    <text x="340" y="152" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="#FAFAFA">$2,847</text>
+    <text x="340" y="182" font-family="Arial, sans-serif" font-size="14" fill="#10B981">↑ 12.1%</text>
+  </g>
+
+  <g>
+    <rect x="616" y="84" width="280" height="120" rx="12" fill="#27272A"/>
+    <text x="636" y="116" font-family="Arial, sans-serif" font-size="14" fill="#A1A1AA">Total Bookings</text>
+    <text x="636" y="152" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="#FAFAFA">436</text>
+    <text x="636" y="182" font-family="Arial, sans-serif" font-size="14" fill="#10B981">↑ 8.7%</text>
+  </g>
+
+  <g>
+    <rect x="912" y="84" width="264" height="120" rx="12" fill="#27272A"/>
+    <text x="932" y="116" font-family="Arial, sans-serif" font-size="14" fill="#A1A1AA">Lost Revenue</text>
+    <text x="932" y="152" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="#EF4444">$84K</text>
+    <text x="932" y="182" font-family="Arial, sans-serif" font-size="14" fill="#A1A1AA">Recoverable</text>
+  </g>
+
+  <!-- Revenue Chart -->
+  <rect x="24" y="228" width="760" height="380" rx="12" fill="#27272A"/>
+  <text x="44" y="264" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#FAFAFA">Daily Revenue Trend</text>
+
+  <!-- Chart Grid Lines -->
+  <line x1="64" y1="540" x2="764" y2="540" stroke="#3F3F46" stroke-width="1"/>
+  <line x1="64" y1="480" x2="764" y2="480" stroke="#3F3F46" stroke-width="1"/>
+  <line x1="64" y1="420" x2="764" y2="420" stroke="#3F3F46" stroke-width="1"/>
+  <line x1="64" y1="360" x2="764" y2="360" stroke="#3F3F46" stroke-width="1"/>
+  <line x1="64" y1="300" x2="764" y2="300" stroke="#3F3F46" stroke-width="1"/>
+
+  <!-- Y-axis labels -->
+  <text x="44" y="304" font-family="Arial, sans-serif" font-size="11" fill="#71717A">$50K</text>
+  <text x="44" y="364" font-family="Arial, sans-serif" font-size="11" fill="#71717A">$40K</text>
+  <text x="44" y="424" font-family="Arial, sans-serif" font-size="11" fill="#71717A">$30K</text>
+  <text x="44" y="484" font-family="Arial, sans-serif" font-size="11" fill="#71717A">$20K</text>
+  <text x="44" y="544" font-family="Arial, sans-serif" font-size="11" fill="#71717A">$10K</text>
+
+  <!-- Revenue Area Chart -->
+  <defs>
+    <linearGradient id="revenueGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#10B981;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#10B981;stop-opacity:0" />
+    </linearGradient>
+  </defs>
+
+  <path d="M 64 520 L 144 480 L 224 460 L 304 420 L 384 390 L 464 340 L 544 360 L 624 320 L 704 310 L 764 300 L 764 540 L 64 540 Z" fill="url(#revenueGradient)"/>
+  <path d="M 64 520 L 144 480 L 224 460 L 304 420 L 384 390 L 464 340 L 544 360 L 624 320 L 704 310 L 764 300" stroke="#10B981" stroke-width="3" fill="none"/>
+
+  <!-- Data points -->
+  <circle cx="144" cy="480" r="5" fill="#10B981"/>
+  <circle cx="304" cy="420" r="5" fill="#10B981"/>
+  <circle cx="464" cy="340" r="5" fill="#10B981"/>
+  <circle cx="624" cy="320" r="5" fill="#10B981"/>
+  <circle cx="764" cy="300" r="5" fill="#10B981"/>
+
+  <!-- X-axis labels -->
+  <text x="60" y="565" font-family="Arial, sans-serif" font-size="11" fill="#71717A">Mon</text>
+  <text x="220" y="565" font-family="Arial, sans-serif" font-size="11" fill="#71717A">Wed</text>
+  <text x="380" y="565" font-family="Arial, sans-serif" font-size="11" fill="#71717A">Fri</text>
+  <text x="540" y="565" font-family="Arial, sans-serif" font-size="11" fill="#71717A">Sun</text>
+  <text x="700" y="565" font-family="Arial, sans-serif" font-size="11" fill="#71717A">Tue</text>
+
+  <!-- Forecast Indicator -->
+  <rect x="680" y="280" width="80" height="28" rx="14" fill="#F59E0B" opacity="0.2"/>
+  <text x="690" y="299" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#F59E0B">FORECAST</text>
+
+  <!-- Right Panel - AI Insights -->
+  <rect x="800" y="228" width="376" height="380" rx="12" fill="#27272A"/>
+  <text x="820" y="264" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#FAFAFA">AI Insights</text>
+
+  <!-- Insight Card 1 -->
+  <rect x="820" y="284" width="336" height="90" rx="8" fill="#10B981" opacity="0.1"/>
+  <rect x="820" y="284" width="336" height="90" rx="8" stroke="#10B981" stroke-width="1.5"/>
+
+  <text x="840" y="310" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#10B981">💰 Revenue Peak Detected</text>
+  <text x="840" y="333" font-family="Arial, sans-serif" font-size="12" fill="#D4D4D8">Friday nights show 45% higher</text>
+  <text x="840" y="351" font-family="Arial, sans-serif" font-size="12" fill="#D4D4D8">revenue. Optimize staffing for</text>
+  <text x="840" y="369" font-family="Arial, sans-serif" font-size="12" fill="#D4D4D8">next weekend.</text>
+
+  <!-- Insight Card 2 -->
+  <rect x="820" y="390" width="336" height="90" rx="8" fill="#3B82F6" opacity="0.1"/>
+  <rect x="820" y="390" width="336" height="90" rx="8" stroke="#3B82F6" stroke-width="1.5"/>
+
+  <text x="840" y="416" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#3B82F6">📊 Trend Analysis</text>
+  <text x="840" y="439" font-family="Arial, sans-serif" font-size="12" fill="#D4D4D8">VIP tables are up 32% this month.</text>
+  <text x="840" y="457" font-family="Arial, sans-serif" font-size="12" fill="#D4D4D8">Consider adding premium tier</text>
+  <text x="840" y="475" font-family="Arial, sans-serif" font-size="12" fill="#D4D4D8">pricing.</text>
+
+  <!-- Insight Card 3 -->
+  <rect x="820" y="496" width="336" height="90" rx="8" fill="#EF4444" opacity="0.1"/>
+  <rect x="820" y="496" width="336" height="90" rx="8" stroke="#EF4444" stroke-width="1.5"/>
+
+  <text x="840" y="522" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#EF4444">⚠️ Lost Opportunity</text>
+  <text x="840" y="545" font-family="Arial, sans-serif" font-size="12" fill="#D4D4D8">$12K in declined bookings last</text>
+  <text x="840" y="563" font-family="Arial, sans-serif" font-size="12" fill="#D4D4D8">week. Adjust pricing strategy or</text>
+  <text x="840" y="581" font-family="Arial, sans-serif" font-size="12" fill="#D4D4D8">increase capacity.</text>
+
+  <!-- Bottom Stats -->
+  <rect x="24" y="628" width="1152" height="48" rx="8" fill="#10B981" opacity="0.15"/>
+  <text x="44" y="658" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#10B981">🎯 This Week's Target: $310K</text>
+  <text x="340" y="658" font-family="Arial, sans-serif" font-size="14" fill="#D4D4D8">Current: $287K</text>
+  <text x="520" y="658" font-family="Arial, sans-serif" font-size="14" fill="#10B981">92.6% Complete</text>
+  <rect x="700" y="640" width="450" height="8" rx="4" fill="#27272A"/>
+  <rect x="700" y="640" width="416" rx="4" height="8" fill="#10B981"/>
+</svg>

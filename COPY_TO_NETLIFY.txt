@@ -1,0 +1,50 @@
+==========================================
+COPY THESE TO NETLIFY ENVIRONMENT VARIABLES
+==========================================
+
+Go to: https://app.netlify.com → Your Site → Site Settings → Environment Variables
+
+Click "Add a variable" and paste each line below:
+
+CRITICAL - REQUIRED FOR SITE TO LOAD:
+--------------------------------------
+VITE_SUPABASE_URL=https://qtvidboiibsercysvdhq.supabase.co
+VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF0dmlkYm9paWJzZXJjeXN2ZGhxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjU2ODA5NTEsImV4cCI6MjA4MTI1Njk1MX0.RHrbkikOul673Tl5T2mxoSQYDg3rapsMdevVPe3Cdn8
+
+IMPORTANT - APP CONFIGURATION:
+--------------------------------------
+VITE_APP_DOMAIN=on1on.live
+VITE_APP_URL=https://on1on.live
+VITE_APP_VERSION=1.0.0
+VITE_CALENDLY_URL=https://calendly.com/on1on/new-meeting
+VITE_FORMSPREE_URL=https://formspree.io/f/xanygjko
+VITE_SUPPORT_PHONE=+17252731842
+VITE_SUPPORT_EMAIL=hello@on1on.live
+
+STRIPE CONFIGURATION:
+--------------------------------------
+VITE_STRIPE_PUBLISHABLE_KEY=pk_test_51SU5FbEO0va11GrIC5MvLmhSK146pa9B8hRhXWUYKQIxLL34P6t14qxYIt0lZOETzBSK66zkwJR1nZ6rghDfLOPC00TXMZA98V
+VITE_STRIPE_STARTER_ID=prod_TilMRR6LdbvQtn
+VITE_STRIPE_PRO_ID=prod_TilLMhmIf2myi2
+VITE_STRIPE_ENTERPRISE_ID=prod_TilGZvcLLRyl7h
+VITE_STRIPE_AUTOPILOT_ID=prod_Til2G4RCwmlWVE
+VITE_STRIPE_PRICE_STARTER_ANNUAL=price_1SlJpiEO0va11GrIGb6AE4D2
+VITE_STRIPE_PRICE_PRO_ANNUAL=price_1SlJoLEO0va11GrIR9CEZuPZ
+VITE_STRIPE_PRICE_ENTERPRISE_ANNUAL=price_1SlJjgEO0va11GrIsbow3LGg
+VITE_STRIPE_PRICE_AUTOPILOT_ANNUAL=price_1SlJWhEO0va11GrIOmAQVcdG
+
+OPTIONAL - ANALYTICS & MONITORING:
+--------------------------------------
+VITE_SENTRY_DSN=https://b111589fd20085831c758b100f62c0cf@o4510642913607680.ingest.us.sentry.io/4510642922323968
+VITE_LIVECHAT_ENABLED=false
+VITE_LIVECHAT_PROVIDER=
+VITE_LIVECHAT_APP_ID=
+
+==========================================
+AFTER ADDING:
+==========================================
+1. Click "Save" in Netlify
+2. Netlify will auto-deploy (takes 2-3 minutes)
+3. Your site will load properly at on1on.live
+
+==========================================

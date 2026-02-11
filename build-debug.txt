@@ -1,0 +1,78 @@
+
+> on1on-live@0.0.0 build
+> vite build
+
+vite v7.3.0 building client environment for production...
+transforming...
+✓ 2632 modules transformed.
+rendering chunks...
+[plugin vite:reporter] 
+(!) /tmp/cc-agent/61468358/project/src/components/LiveChat.tsx is dynamically imported by /tmp/cc-agent/61468358/project/src/pages/LandingPage.tsx but also statically imported by /tmp/cc-agent/61468358/project/src/App.tsx, /tmp/cc-agent/61468358/project/src/pages/Pricing.tsx, /tmp/cc-agent/61468358/project/src/pages/WhyOn1On.tsx, dynamic import will not move module into another chunk.
+
+dist/index.html                                     7.82 kB
+dist/assets/index-BZBBoqbG.css                    147.61 kB
+dist/assets/toastUtils-CAMqVUAF.js                  0.05 kB
+dist/assets/useAuth-BBhz6Z3H.js                     0.48 kB
+dist/assets/stripe-BTIcpzAh.js                      1.49 kB
+dist/assets/SocialProofBar-CH2ecvsf.js              1.52 kB
+dist/assets/MyReports-BIPY4pXb.js                   1.79 kB
+dist/assets/webVitals-BgdLKJh-.js                   1.97 kB
+dist/assets/Modal-Bf7i9dxT.js                       2.04 kB
+dist/assets/Footer-8PkcQn9h.js                      2.29 kB
+dist/assets/ErrorBoundary-C9cpMj7k.js               2.91 kB
+dist/assets/production-safeguards-B9J5vm4g.js       2.97 kB
+dist/assets/DemoPrepSection-DxasnOnv.js             3.33 kB
+dist/assets/ThreeStepsSection-BqKzDpMW.js           3.44 kB
+dist/assets/HowItWorksSection-cTYb9aVb.js           3.59 kB
+dist/assets/errorMonitoring-DslBfSgU.js             3.61 kB
+dist/assets/FinalCTASection-B3L_i-ml.js             3.88 kB
+dist/assets/ImageUpload-COAe6ONc.js                 4.13 kB
+dist/assets/GuaranteeSection-BaLoPKHc.js            4.19 kB
+dist/assets/SocialProofSection-BrtOS5JX.js          4.35 kB
+dist/assets/ROIFactorsSection-DrL4DARK.js           4.70 kB
+dist/assets/DataTransparencySection-BosoN2mO.js     4.74 kB
+dist/assets/ConfidenceSection-BDjsJHY4.js           5.00 kB
+dist/assets/BetaInviteSection-UniJkCGl.js           5.18 kB
+dist/assets/DemoValueCalculator-I-ke2M_s.js         5.48 kB
+dist/assets/ExitIntentPopup-djrln5jf.js             5.50 kB
+dist/assets/ProductShowcase-BBVDua7k.js             6.25 kB
+dist/assets/EnvCheck-x4lSRGk2.js                    6.33 kB
+dist/assets/PricingDecisionGuide-B-oYaDui.js        6.63 kB
+dist/assets/FAQSection-B0sniVBa.js                  6.63 kB
+dist/assets/CompetitorComparison-CXL8VlwA.js        6.85 kB
+dist/assets/CaseStudySection-DeRF6gZ7.js            7.29 kB
+dist/assets/InteractiveROICalculator-BQJ19b_I.js    7.63 kB
+dist/assets/ViolationDatabase-CyaBiz9o.js           8.36 kB
+dist/assets/BeforeAfterComparison-CYHjhWQB.js       8.42 kB
+dist/assets/index-COzAsVQL.js                       8.61 kB
+dist/assets/FreeScanSection-DqzV7q0d.js             8.68 kB
+dist/assets/QuickQuoteForm-iMYrCfkK.js              8.88 kB
+dist/assets/EnhancedOnboardingFlow-6HjwVCzM.js      9.20 kB
+dist/assets/RevenueScan-DhKrgfcR.js                 9.28 kB
+dist/assets/ExampleScenarios-BBuirxZc.js            9.31 kB
+dist/assets/Referrals-k5wVMPXo.js                  10.45 kB
+dist/assets/WhyOn1On-CIDyt-bs.js                   10.61 kB
+dist/assets/Analytics-CXKrlDcV.js                  10.70 kB
+dist/assets/Preferences-DEZewmlb.js                10.77 kB
+dist/assets/react-core-Dk5XV9fS.js                 11.49 kB
+dist/assets/calendly-8AxGFfkw.js                   11.79 kB
+dist/assets/Terms-CgPUerX3.js                      12.54 kB
+dist/assets/DemoBookingSection-Bjt-M5dK.js         14.14 kB
+dist/assets/Privacy-L9H96eyt.js                    14.59 kB
+dist/assets/BetaFeedbackWidget-CIOVZFH6.js         14.78 kB
+dist/assets/AIAdvisor-CBO5X427.js                  15.10 kB
+dist/assets/ui-icons-0U2rXcrs.js                   18.38 kB
+dist/assets/Pricing-DG6I7HL9.js                    23.52 kB
+dist/assets/PricingDetailed-xzmdYnW-.js            26.84 kB
+dist/assets/react-router-CUFRONFi.js               28.69 kB
+dist/assets/PricingSection-CfglO2SZ.js             38.76 kB
+dist/assets/Settings-dbVwdxnk.js                   39.35 kB
+dist/assets/validation-BHXjEUwk.js                 62.69 kB
+dist/assets/vendor-CWJvSHds.js                     88.77 kB
+dist/assets/Dashboard-DmTZglMj.js                  94.14 kB
+dist/assets/App-MJ6h3Gzw.js                       105.90 kB
+dist/assets/react-dom-C9QG7FKJ.js                 128.74 kB
+dist/assets/supabase-BdpTQQ81.js                  162.06 kB
+dist/assets/charts-Dpo2z6Y0.js                    294.55 kB
+dist/assets/sentry-Bcft7jCP.js                    429.45 kB
+✓ built in 1m 4s

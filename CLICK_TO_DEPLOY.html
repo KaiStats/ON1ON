@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deploy ON1ON Strategic Update</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: #fff;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #00FF88, #00D9FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .header p {
+            font-size: 1.2em;
+            color: #aaa;
+        }
+        .status {
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid #00FF88;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .status h2 {
+            color: #00FF88;
+            margin-bottom: 20px;
+        }
+        .status ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .status li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .status li:before {
+            content: "✅ ";
+            margin-right: 10px;
+        }
+        .deploy-options {
+            display: grid;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+        .option:hover {
+            border-color: #00FF88;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.2);
+        }
+        .option h3 {
+            color: #00FF88;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .option p {
+            color: #ccc;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #FF006E, #FF6B35);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 0, 110, 0.4);
+        }
+        .btn-secondary {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: black;
+        }
+        .btn-secondary:hover {
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+        }
+        .changes {
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid #FFD700;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .changes h2 {
+            color: #FFD700;
+            margin-bottom: 20px;
+        }
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .before, .after {
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .before {
+            background: rgba(255, 0, 110, 0.1);
+            border: 2px solid #FF006E;
+        }
+        .after {
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid #00FF88;
+        }
+        .before h4, .after h4 {
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        .before h4 { color: #FF006E; }
+        .after h4 { color: #00FF88; }
+        code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #00D9FF;
+        }
+        .countdown {
+            text-align: center;
+            font-size: 4em;
+            color: #FFD700;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Deploy Strategic Update</h1>
+            <p>Your changes are ready to go live</p>
+        </div>
+
+        <div class="status">
+            <h2>✅ Build Status: READY</h2>
+            <ul>
+                <li>All code committed to git</li>
+                <li>Production bundle built successfully</li>
+                <li>ConfidenceSection created</li>
+                <li>Landing page updated</li>
+                <li>Strategic positioning shift complete</li>
+            </ul>
+        </div>
+
+        <div class="changes">
+            <h2>🎯 What's Changing</h2>
+            <div class="comparison">
+                <div class="before">
+                    <h4>❌ BEFORE (Risky)</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin: 10px 0;">• $5,000 guarantee</li>
+                        <li style="margin: 10px 0;">• High liability exposure</li>
+                        <li style="margin: 10px 0;">• Complex terms</li>
+                        <li style="margin: 10px 0;">• Skeptical customers</li>
+                    </ul>
+                </div>
+                <div class="after">
+                    <h4>✅ AFTER (Confident)</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin: 10px 0;">• 30-day money-back</li>
+                        <li style="margin: 10px 0;">• 97% less liability</li>
+                        <li style="margin: 10px 0;">• Simple terms</li>
+                        <li style="margin: 10px 0;">• Quality-focused customers</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <h2 style="color: #00D9FF; margin-bottom: 20px; text-align: center;">Choose Your Deployment Method:</h2>
+
+        <div class="deploy-options">
+            <div class="option">
+                <h3>⚡ FASTEST: Netlify Dashboard</h3>
+                <p>Trigger a new deployment directly from Netlify's dashboard. Takes 2-3 minutes.</p>
+                <a href="https://app.netlify.com/sites/mellifluous-marigold-75814f/deploys"
+                   target="_blank"
+                   class="btn">
+                    Open Netlify Dashboard →
+                </a>
+                <p style="margin-top: 15px; font-size: 0.9em; color: #888;">
+                    Click "Trigger deploy" → "Clear cache and deploy site"
+                </p>
+            </div>
+
+            <div class="option">
+                <h3>📦 EASY: Drag & Drop</h3>
+                <p>Drag your <code>dist</code> folder directly to Netlify. No CLI needed.</p>
+                <a href="https://app.netlify.com/drop"
+                   target="_blank"
+                   class="btn btn-secondary">
+                    Open Netlify Drop →
+                </a>
+                <p style="margin-top: 15px; font-size: 0.9em; color: #888;">
+                    Just drag the dist folder from your project
+                </p>
+            </div>
+
+            <div class="option">
+                <h3>🔧 MANUAL: Command Line</h3>
+                <p>Use Netlify CLI if you have it installed:</p>
+                <pre style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; overflow-x: auto; margin-top: 15px;">
+<code>npm install -g netlify-cli
+netlify login
+netlify deploy --prod --dir=dist</code></pre>
+            </div>
+        </div>
+
+        <div style="background: rgba(0, 217, 255, 0.1); border: 2px solid #00D9FF; border-radius: 12px; padding: 30px; text-align: center;">
+            <h3 style="color: #00D9FF; margin-bottom: 20px;">After Deploying, Verify:</h3>
+            <ul style="list-style: none; padding: 0; text-align: left; max-width: 500px; margin: 0 auto;">
+                <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    ✅ Visit <a href="https://on1on.live" target="_blank" style="color: #00FF88; text-decoration: none;">https://on1on.live</a>
+                </li>
+                <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    ✅ Look for "Try ON1ON With Confidence" section
+                </li>
+                <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    ✅ No "$5,000 guarantee" section
+                </li>
+                <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    ✅ Clear pricing: $297, $597, $997
+                </li>
+                <li style="padding: 10px 0;">
+                    ✅ "No contracts, cancel anytime" message
+                </li>
+            </ul>
+            <div style="margin-top: 30px;">
+                <a href="https://on1on.live" target="_blank" class="btn">
+                    Check Live Site →
+                </a>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; text-align: center; color: #888; font-size: 0.9em;">
+            <p>GitHub Repository: <a href="https://github.com/KaiStats/ON1ON" target="_blank" style="color: #00D9FF; text-decoration: none;">github.com/KaiStats/ON1ON</a></p>
+            <p style="margin-top: 10px;">Supabase Project: <a href="https://supabase.com/dashboard/project/qtvidboiibsercysvdhq" target="_blank" style="color: #00D9FF; text-decoration: none;">qtvidboiibsercysvdhq</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Auto-open Netlify dashboard after 3 seconds if user wants
+        let countdown = 10;
+        const countdownEl = document.createElement('div');
+        countdownEl.className = 'countdown';
+        countdownEl.textContent = countdown;
+
+        // Uncomment to enable auto-redirect:
+        // document.body.prepend(countdownEl);
+        // const interval = setInterval(() => {
+        //     countdown--;
+        //     countdownEl.textContent = countdown;
+        //     if (countdown === 0) {
+        //         clearInterval(interval);
+        //         window.open('https://app.netlify.com/sites/mellifluous-marigold-75814f/deploys', '_blank');
+        //     }
+        // }, 1000);
+    </script>
+</body>
+</html>

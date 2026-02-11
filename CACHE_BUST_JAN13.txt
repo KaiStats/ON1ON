@@ -1,0 +1,3 @@
+Cache Bust - January 13, 2026
+Updated AsSeenOnSection.tsx to show 25 Founding Members
+Build verified with correct value
