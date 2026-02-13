@@ -274,3 +274,4 @@ if (missingEnvVars.length > 0) {
     showErrorScreen('Loading Error', `Failed to load application. This may be a connection issue.<br><br>Error: ${error.message}`);
   });
 }
+// Deploy trigger Fri Feb 13 04:44:16 PST 2026
