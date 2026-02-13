@@ -1,0 +1,12 @@
+EMERGENCY DEPLOYMENT TRIGGER
+Timestamp: 2026-01-04T14:05:00Z
+
+This file triggers a fresh Netlify deployment to fix the "l is not a function" error.
+
+Changes deployed:
+- Removed Testimonials.tsx component
+- Removed TestimonialsSection.tsx wrapper
+- Clean build verified
+- No remaining imports
+
+Deploy this immediately to production.

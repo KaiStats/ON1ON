@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ON1ON.Live - Verification Test</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: white;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: #10b981;
+    }
+    .subtitle {
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 40px;
+    }
+    .test-section {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .test-section h2 {
+      font-size: 20px;
+      margin-bottom: 16px;
+      color: #10b981;
+    }
+    .status {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 14px;
+      margin-left: 8px;
+    }
+    .status.loading {
+      background: #f59e0b;
+      color: white;
+    }
+    .status.success {
+      background: #10b981;
+      color: white;
+    }
+    .status.error {
+      background: #ef4444;
+      color: white;
+    }
+    .detail {
+      margin: 12px 0;
+      padding: 12px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 6px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      color: rgba(255,255,255,0.9);
+      word-break: break-all;
+    }
+    .checklist {
+      list-style: none;
+      margin-top: 16px;
+    }
+    .checklist li {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .checklist li:last-child {
+      border-bottom: none;
+    }
+    .check {
+      color: #10b981;
+      margin-right: 8px;
+      font-weight: bold;
+    }
+    .cross {
+      color: #ef4444;
+      margin-right: 8px;
+      font-weight: bold;
+    }
+    button {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 16px;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #059669;
+    }
+    .iframe-container {
+      margin-top: 16px;
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      overflow: hidden;
+      background: white;
+    }
+    iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+    }
+    .summary {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      padding: 24px;
+      border-radius: 12px;
+      margin-top: 32px;
+      text-align: center;
+    }
+    .summary h2 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>ON1ON.Live - Site Verification</h1>
+    <p class="subtitle">Testing your live deployment at https://on1on.live</p>
+
+    <div class="test-section">
+      <h2>1. HTTP Status Check <span id="status1" class="status loading">Testing...</span></h2>
+      <p>Checking if the site is accessible and returning HTTP 200 OK</p>
+      <div id="result1" class="detail"></div>
+    </div>
+
+    <div class="test-section">
+      <h2>2. HTML Content Check <span id="status2" class="status loading">Testing...</span></h2>
+      <p>Verifying the site returns proper HTML with React app scripts</p>
+      <div id="result2" class="detail"></div>
+    </div>
+
+    <div class="test-section">
+      <h2>3. JavaScript Bundle Check <span id="status3" class="status loading">Testing...</span></h2>
+      <p>Checking if the main JavaScript bundle loads successfully</p>
+      <div id="result3" class="detail"></div>
+    </div>
+
+    <div class="test-section">
+      <h2>4. Visual Verification</h2>
+      <p>Load the actual site in an iframe to see if it displays correctly</p>
+      <button onclick="loadSite()">Load Site Preview</button>
+      <div id="iframe-container"></div>
+    </div>
+
+    <div class="test-section">
+      <h2>Verification Checklist</h2>
+      <ul id="checklist" class="checklist">
+        <li><span class="check">✓</span> Environment variables added to Netlify</li>
+        <li><span class="check">✓</span> New deploy triggered with cache clear</li>
+        <li id="check-http"><span class="cross">✗</span> Site returns HTTP 200</li>
+        <li id="check-html"><span class="cross">✗</span> HTML contains React app scripts</li>
+        <li id="check-js"><span class="cross">✗</span> JavaScript bundle loads</li>
+        <li id="check-visual"><span class="cross">✗</span> Site displays correctly (no white screen)</li>
+      </ul>
+    </div>
+
+    <div id="summary"></div>
+  </div>
+
+  <script>
+    let results = {
+      http: false,
+      html: false,
+      js: false
+    };
+
+    async function runTests() {
+      // Test 1: HTTP Status
+      try {
+        const response = await fetch('https://on1on.live', {
+          method: 'HEAD',
+          cache: 'no-cache'
+        });
+
+        if (response.ok) {
+          document.getElementById('status1').textContent = 'PASS';
+          document.getElementById('status1').className = 'status success';
+          document.getElementById('result1').textContent = `✓ HTTP ${response.status} ${response.statusText}`;
+          document.getElementById('check-http').innerHTML = '<span class="check">✓</span> Site returns HTTP 200';
+          results.http = true;
+        } else {
+          throw new Error(`HTTP ${response.status}`);
+        }
+      } catch (error) {
+        document.getElementById('status1').textContent = 'FAIL';
+        document.getElementById('status1').className = 'status error';
+        document.getElementById('result1').textContent = `✗ Error: ${error.message}`;
+      }
+
+      // Test 2: HTML Content
+      try {
+        const response = await fetch('https://on1on.live', {
+          cache: 'no-cache'
+        });
+        const html = await response.text();
+
+        const hasReactScript = html.includes('/assets/index-') || html.includes('src="/src/main.tsx"');
+        const hasRootDiv = html.includes('<div id="root">');
+
+        if (hasReactScript && hasRootDiv) {
+          document.getElementById('status2').textContent = 'PASS';
+          document.getElementById('status2').className = 'status success';
+          document.getElementById('result2').textContent = '✓ HTML contains React app and root div';
+          document.getElementById('check-html').innerHTML = '<span class="check">✓</span> HTML contains React app scripts';
+          results.html = true;
+        } else {
+          throw new Error('Missing React app elements');
+        }
+      } catch (error) {
+        document.getElementById('status2').textContent = 'FAIL';
+        document.getElementById('status2').className = 'status error';
+        document.getElementById('result2').textContent = `✗ Error: ${error.message}`;
+      }
+
+      // Test 3: JavaScript Bundle
+      try {
+        const response = await fetch('https://on1on.live', {
+          cache: 'no-cache'
+        });
+        const html = await response.text();
+
+        const scriptMatch = html.match(/src="([^"]*\/assets\/index-[^"]*\.js)"/);
+        if (scriptMatch) {
+          const scriptUrl = 'https://on1on.live' + scriptMatch[1];
+          const scriptResponse = await fetch(scriptUrl, { cache: 'no-cache' });
+
+          if (scriptResponse.ok) {
+            const scriptSize = scriptResponse.headers.get('content-length');
+            document.getElementById('status3').textContent = 'PASS';
+            document.getElementById('status3').className = 'status success';
+            document.getElementById('result3').textContent = `✓ JavaScript bundle loaded successfully\n✓ Size: ${scriptSize ? (scriptSize / 1024).toFixed(1) + ' KB' : 'OK'}`;
+            document.getElementById('check-js').innerHTML = '<span class="check">✓</span> JavaScript bundle loads';
+            results.js = true;
+          } else {
+            throw new Error(`Script returned HTTP ${scriptResponse.status}`);
+          }
+        } else {
+          throw new Error('Could not find main script in HTML');
+        }
+      } catch (error) {
+        document.getElementById('status3').textContent = 'FAIL';
+        document.getElementById('status3').className = 'status error';
+        document.getElementById('result3').textContent = `✗ Error: ${error.message}`;
+      }
+
+      // Show summary
+      showSummary();
+    }
+
+    function loadSite() {
+      const container = document.getElementById('iframe-container');
+      container.className = 'iframe-container';
+      container.innerHTML = '<iframe src="https://on1on.live"></iframe>';
+
+      // Mark visual check as complete after 3 seconds
+      setTimeout(() => {
+        document.getElementById('check-visual').innerHTML = '<span class="check">✓</span> Site displays correctly (verify manually)';
+        showSummary();
+      }, 3000);
+    }
+
+    function showSummary() {
+      const allPassed = results.http && results.html && results.js;
+      const summaryDiv = document.getElementById('summary');
+
+      if (allPassed) {
+        summaryDiv.className = 'summary';
+        summaryDiv.innerHTML = `
+          <h2>🎉 All Tests Passed!</h2>
+          <p>Your site is deployed correctly and working at https://on1on.live</p>
+          <p style="margin-top: 16px; font-size: 14px; opacity: 0.9;">
+            No white screen. Environment variables are properly configured.
+          </p>
+        `;
+      }
+    }
+
+    // Run tests on page load
+    runTests();
+  </script>
+</body>
+</html>

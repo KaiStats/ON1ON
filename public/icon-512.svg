@@ -1,0 +1,51 @@
+<svg width="512" height="512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="iconGradient512" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:rgba(16, 185, 129, 0.1);stop-opacity:1" />
+      <stop offset="100%" style="stop-color:rgba(16, 185, 129, 0);stop-opacity:0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="#0f172a"/>
+  <rect width="512" height="512" fill="url(#bgGlow)"/>
+
+  <!-- Main icon design -->
+  <g transform="translate(256, 256)">
+    <!-- "1" on left -->
+    <rect x="-200" y="-120" width="48" height="240" fill="url(#iconGradient512)" rx="8"/>
+    <rect x="-210" y="-120" width="60" height="40" fill="url(#iconGradient512)" rx="8"/>
+
+    <!-- "on" in middle -->
+    <circle cx="-80" cy="0" r="55" fill="none" stroke="#10b981" stroke-width="26"/>
+    <text x="-10" y="25" font-family="Arial, sans-serif" font-size="100" font-weight="bold" fill="#10b981">n</text>
+
+    <!-- "1" on right -->
+    <rect x="90" y="-120" width="48" height="240" fill="url(#iconGradient512)" rx="8"/>
+    <rect x="80" y="-120" width="60" height="40" fill="url(#iconGradient512)" rx="8"/>
+
+    <!-- Chart accent - more detailed for larger icon -->
+    <rect x="-180" y="145" width="25" height="50" fill="rgba(16, 185, 129, 0.4)" rx="4"/>
+    <rect x="-145" y="130" width="25" height="65" fill="rgba(16, 185, 129, 0.5)" rx="4"/>
+    <rect x="-110" y="150" width="25" height="45" fill="rgba(16, 185, 129, 0.4)" rx="4"/>
+    <rect x="-75" y="115" width="25" height="80" fill="rgba(16, 185, 129, 0.6)" rx="4"/>
+    <rect x="-40" y="140" width="25" height="55" fill="rgba(16, 185, 129, 0.5)" rx="4"/>
+    <rect x="-5" y="125" width="25" height="70" fill="rgba(16, 185, 129, 0.6)" rx="4"/>
+
+    <!-- Trend line over bars -->
+    <polyline points="-167.5,175 -132.5,155 -97.5,168 -62.5,145 -27.5,160 7.5,145"
+      fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Dots on trend line -->
+    <circle cx="-167.5" cy="175" r="8" fill="#10b981"/>
+    <circle cx="-132.5" cy="155" r="8" fill="#10b981"/>
+    <circle cx="-97.5" cy="168" r="8" fill="#10b981"/>
+    <circle cx="-62.5" cy="145" r="8" fill="#10b981"/>
+    <circle cx="-27.5" cy="160" r="8" fill="#10b981"/>
+    <circle cx="7.5" cy="145" r="8" fill="#10b981"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+Contact: mailto:security@on1on.live
+Expires: 2026-12-31T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://on1on.live/.well-known/security.txt
+Policy: https://on1on.live/security-policy
+Acknowledgments: https://on1on.live/security-acknowledgments
+
+# Security Policy
+
+If you discover a security vulnerability, please report it to us at security@on1on.live.
+
+We appreciate your help in keeping ON1ON.Live secure for all users.
+
+Thank you for your responsible disclosure.

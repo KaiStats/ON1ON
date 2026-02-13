@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Scan Diagnostic Test</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .test-card {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .test-card h2 {
+      margin-top: 0;
+      color: #333;
+    }
+    .btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-right: 10px;
+      margin-bottom: 10px;
+    }
+    .btn:hover {
+      background: #1d4ed8;
+    }
+    .btn:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+    .result {
+      background: #f9fafb;
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 16px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      max-height: 400px;
+      overflow-y: auto;
+      border-left: 4px solid #2563eb;
+    }
+    .error {
+      border-left-color: #dc2626;
+      background: #fef2f2;
+    }
+    .success {
+      border-left-color: #059669;
+      background: #f0fdf4;
+    }
+    .loading {
+      color: #6b7280;
+      font-style: italic;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+    .badge-success { background: #d1fae5; color: #065f46; }
+    .badge-error { background: #fee2e2; color: #991b1b; }
+    .badge-warning { background: #fef3c7; color: #92400e; }
+  </style>
+</head>
+<body>
+  <h1>🔍 Free Scan Diagnostic Test</h1>
+  <p><strong>Current Site:</strong> <span id="current-origin"></span></p>
+
+  <!-- Test 1: Health Check -->
+  <div class="test-card">
+    <h2>Test 1: Edge Function Health Check</h2>
+    <p>Tests if the edge function is deployed and CORS is configured correctly.</p>
+    <button class="btn" onclick="testHealth()">Run Health Check</button>
+    <div id="health-result"></div>
+  </div>
+
+  <!-- Test 2: CORS Preflight -->
+  <div class="test-card">
+    <h2>Test 2: CORS Preflight (OPTIONS)</h2>
+    <p>Tests if the browser preflight request is allowed.</p>
+    <button class="btn" onclick="testCORS()">Run CORS Test</button>
+    <div id="cors-result"></div>
+  </div>
+
+  <!-- Test 3: Minimal Request -->
+  <div class="test-card">
+    <h2>Test 3: Minimal Free Scan Request</h2>
+    <p>Tests if the edge function accepts and processes requests.</p>
+    <button class="btn" onclick="testMinimalRequest()">Run Minimal Test</button>
+    <div id="minimal-result"></div>
+  </div>
+
+  <!-- Test 4: Full Request with Sample Images -->
+  <div class="test-card">
+    <h2>Test 4: Full Request (Using Test Images)</h2>
+    <p>Tests the complete flow with sample food truck images.</p>
+    <button class="btn" onclick="testFullRequest()">Run Full Test</button>
+    <div id="full-result"></div>
+  </div>
+
+  <script>
+    // Get Supabase config from environment
+    const SUPABASE_URL = 'https://qtvidboiibsercysvdhq.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF0dmlkYm9paWJzZXJjeXN2ZGhxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjU2ODA5NTEsImV4cCI6MjA4MTI1Njk1MX0.RHrbkikOul673Tl5T2mxoSQYDg3rapsMdevVPe3Cdn8';
+
+    document.getElementById('current-origin').textContent = window.location.origin;
+
+    function showResult(elementId, content, type = 'info') {
+      const el = document.getElementById(elementId);
+      el.className = `result ${type}`;
+      el.innerHTML = content;
+    }
+
+    function showLoading(elementId) {
+      showResult(elementId, 'Testing... Please wait.', 'loading');
+    }
+
+    async function testHealth() {
+      showLoading('health-result');
+      try {
+        const response = await fetch(`${SUPABASE_URL}/functions/v1/test-free-scan`, {
+          method: 'GET',
+          headers: {
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+          },
+        });
+
+        const data = await response.json();
+
+        let result = `<strong>Status:</strong> ${response.status} ${response.statusText}\n\n`;
+        result += `<strong>Response:</strong>\n${JSON.stringify(data, null, 2)}\n\n`;
+        result += `<strong>CORS Headers:</strong>\n`;
+        result += `Access-Control-Allow-Origin: ${response.headers.get('Access-Control-Allow-Origin') || 'NOT SET'}\n`;
+        result += `Access-Control-Allow-Methods: ${response.headers.get('Access-Control-Allow-Methods') || 'NOT SET'}\n`;
+
+        showResult('health-result', result, response.ok ? 'success' : 'error');
+      } catch (error) {
+        showResult('health-result', `<strong>Error:</strong>\n${error.message}\n\n<strong>Details:</strong>\n${error.stack}`, 'error');
+      }
+    }
+
+    async function testCORS() {
+      showLoading('cors-result');
+      try {
+        const response = await fetch(`${SUPABASE_URL}/functions/v1/ai-free-scan`, {
+          method: 'OPTIONS',
+          headers: {
+            'Origin': window.location.origin,
+            'Access-Control-Request-Method': 'POST',
+            'Access-Control-Request-Headers': 'Content-Type, Authorization',
+          },
+        });
+
+        let result = `<strong>Status:</strong> ${response.status} ${response.statusText}\n\n`;
+        result += `<strong>Request Origin:</strong> ${window.location.origin}\n\n`;
+        result += `<strong>CORS Response Headers:</strong>\n`;
+        result += `Access-Control-Allow-Origin: ${response.headers.get('Access-Control-Allow-Origin') || '❌ NOT SET'}\n`;
+        result += `Access-Control-Allow-Methods: ${response.headers.get('Access-Control-Allow-Methods') || '❌ NOT SET'}\n`;
+        result += `Access-Control-Allow-Headers: ${response.headers.get('Access-Control-Allow-Headers') || '❌ NOT SET'}\n`;
+        result += `Access-Control-Allow-Credentials: ${response.headers.get('Access-Control-Allow-Credentials') || 'NOT SET'}\n\n`;
+
+        if (response.status === 200 && response.headers.get('Access-Control-Allow-Origin')) {
+          result += `\n✅ CORS is configured correctly!`;
+          showResult('cors-result', result, 'success');
+        } else {
+          result += `\n❌ CORS configuration problem detected!`;
+          showResult('cors-result', result, 'error');
+        }
+      } catch (error) {
+        showResult('cors-result', `<strong>Error:</strong>\n${error.message}\n\nThis usually means CORS is blocking the request entirely.`, 'error');
+      }
+    }
+
+    async function testMinimalRequest() {
+      showLoading('minimal-result');
+      try {
+        const response = await fetch(`${SUPABASE_URL}/functions/v1/ai-free-scan`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+          },
+          body: JSON.stringify({
+            email: 'test@example.com',
+            photos: [
+              { url: 'https://via.placeholder.com/800x600/FF6B6B/FFFFFF?text=Menu', type: 'menu' },
+              { url: 'https://via.placeholder.com/800x600/4ECDC4/FFFFFF?text=Interior', type: 'interior' },
+              { url: 'https://via.placeholder.com/800x600/45B7D1/FFFFFF?text=Exterior', type: 'exterior' },
+            ],
+          }),
+        });
+
+        const data = await response.json();
+
+        let result = `<strong>Status:</strong> ${response.status} ${response.statusText}\n\n`;
+        result += `<strong>Response:</strong>\n${JSON.stringify(data, null, 2)}\n\n`;
+        result += `<strong>CORS Headers:</strong>\n`;
+        result += `Access-Control-Allow-Origin: ${response.headers.get('Access-Control-Allow-Origin') || 'NOT SET'}\n`;
+
+        showResult('minimal-result', result, response.ok ? 'success' : 'error');
+      } catch (error) {
+        showResult('minimal-result', `<strong>Error:</strong>\n${error.message}\n\n<strong>Stack:</strong>\n${error.stack}`, 'error');
+      }
+    }
+
+    async function testFullRequest() {
+      showLoading('full-result');
+      try {
+        const response = await fetch(`${SUPABASE_URL}/functions/v1/ai-free-scan`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+          },
+          body: JSON.stringify({
+            email: 'test@example.com',
+            photos: [
+              {
+                url: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800',
+                type: 'menu'
+              },
+              {
+                url: 'https://images.pexels.com/photos/4253320/pexels-photo-4253320.jpeg?auto=compress&cs=tinysrgb&w=800',
+                type: 'interior'
+              },
+              {
+                url: 'https://images.pexels.com/photos/4393426/pexels-photo-4393426.jpeg?auto=compress&cs=tinysrgb&w=800',
+                type: 'exterior'
+              },
+            ],
+          }),
+        });
+
+        const data = await response.json();
+
+        let result = `<strong>Status:</strong> ${response.status} ${response.statusText}\n\n`;
+
+        if (response.ok) {
+          result += `<strong>✅ SUCCESS!</strong>\n\n`;
+          result += `<strong>Report Received:</strong>\n`;
+          if (data.report) {
+            result += `Token Usage: ${data.report.tokenUsage || 'Unknown'}\n`;
+            result += `Model: ${data.report.model || 'Unknown'}\n\n`;
+            if (data.report.sections) {
+              result += `Menu Items: ${data.report.sections.menuItems?.length || 0} detected\n`;
+              result += `Pricing: ${data.report.sections.pricing ? '✓' : '✗'}\n`;
+              result += `Location: ${data.report.sections.location ? '✓' : '✗'}\n`;
+              result += `Opportunity: ${data.report.sections.opportunity ? '✓' : '✗'}\n`;
+            }
+          }
+        } else {
+          result += `<strong>❌ FAILED</strong>\n\n`;
+          result += `Error: ${data.error || 'Unknown error'}\n`;
+        }
+
+        result += `\n<strong>Full Response:</strong>\n${JSON.stringify(data, null, 2)}`;
+
+        showResult('full-result', result, response.ok ? 'success' : 'error');
+      } catch (error) {
+        showResult('full-result', `<strong>Error:</strong>\n${error.message}\n\n<strong>Stack:</strong>\n${error.stack}`, 'error');
+      }
+    }
+  </script>
+</body>
+</html>

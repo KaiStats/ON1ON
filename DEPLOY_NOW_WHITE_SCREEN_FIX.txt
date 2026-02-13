@@ -1,0 +1,111 @@
+============================================
+WHITE SCREEN FIX - COMPLETE SOLUTION
+============================================
+
+ROOT CAUSE IDENTIFIED:
+Vite replaces environment variables during BUILD time.
+Netlify is building WITHOUT the required env vars.
+Result: The JavaScript bundle has "undefined" for all env vars.
+
+============================================
+WHAT I FIXED IN THE CODE:
+============================================
+✅ Improved error screen in src/main.tsx
+✅ Better error messages showing what's missing
+✅ Clear instructions for Netlify deployment
+✅ Build verified - no errors
+
+============================================
+WHAT YOU MUST DO NOW (CRITICAL):
+============================================
+
+STEP 1: Add Environment Variables to Netlify
+----------------------------------------------
+1. Go to: https://app.netlify.com/
+2. Select your "on1on-live" site
+3. Click: Site Settings → Environment Variables
+4. Add Variable #1:
+   Key: VITE_SUPABASE_URL
+   Value: https://qtvidboiibsercysvdhq.supabase.co
+   Scope: All scopes (or minimum "Builds")
+
+5. Add Variable #2:
+   Key: VITE_SUPABASE_ANON_KEY
+   Value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF0dmlkYm9paWJzZXJjeXN2ZGhxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjU2ODA5NTEsImV4cCI6MjA4MTI1Njk1MX0.RHrbkikOul673Tl5T2mxoSQYDg3rapsMdevVPe3Cdn8
+   Scope: All scopes (or minimum "Builds")
+
+6. Click Save for each variable
+
+STEP 2: Redeploy with Cache Clear
+-----------------------------------
+1. Go to: Deploys tab
+2. Click: Trigger deploy
+3. Select: Clear cache and deploy site
+4. Wait 2-3 minutes for build to complete
+
+STEP 3: Verify the Fix
+-----------------------
+1. Visit: https://on1on.live
+2. You should see the landing page (NOT a white/blank screen)
+3. Check browser console (F12) - no env var errors
+
+============================================
+WHY THE WHITE SCREEN HAPPENED:
+============================================
+1. Vite embeds env vars during build
+2. Netlify built without env vars set
+3. App loaded with undefined values
+4. Error screen tried to render but failed
+5. Result: Blank/white screen
+
+============================================
+DETAILED GUIDES CREATED:
+============================================
+See these files for more info:
+- NETLIFY_FIX_COMPLETE_GUIDE.md (Step-by-step with screenshots description)
+- WHITE_SCREEN_FIX_JAN13.md (Quick reference)
+- This file (Quick action checklist)
+
+============================================
+VERIFICATION CHECKLIST:
+============================================
+Before adding env vars:
+[ ] Read this entire file
+[ ] Have Netlify dashboard access
+[ ] Know where to add env vars
+
+After adding env vars:
+[ ] Both variables added
+[ ] Scopes set to include "Builds"
+[ ] Triggered clear cache deploy
+[ ] Build completed successfully
+[ ] Site loads without white screen
+[ ] No console errors
+
+============================================
+IF STILL NOT WORKING:
+============================================
+1. Check Netlify build log:
+   - Look for "Environment variables" section
+   - Verify both VITE_ variables are listed
+
+2. Check what's actually deployed:
+   - Open https://on1on.live
+   - View source (right-click → View Page Source)
+   - Look for /assets/index-[hash].js file
+   - Check if it's loading
+
+3. Hard refresh browser:
+   - Windows: Ctrl + Shift + R
+   - Mac: Cmd + Shift + R
+
+4. Contact me with:
+   - Netlify build log
+   - Browser console errors
+   - Screenshot of env vars page (values hidden)
+
+============================================
+STATUS: Code Fixed, Build Verified
+ACTION: Add env vars to Netlify and redeploy
+DATE: January 13, 2026 7:35 PM UTC
+============================================

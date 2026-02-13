@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ON1ON.Live Debug Check</title>
+  <style>
+    body { font-family: monospace; padding: 20px; background: #1a1a2e; color: #fff; }
+    .result { margin: 10px 0; padding: 10px; background: #16213e; border-radius: 5px; }
+    .error { background: #ef4444; }
+    .success { background: #10b981; }
+    .warning { background: #f59e0b; }
+    pre { white-space: pre-wrap; word-wrap: break-word; }
+  </style>
+</head>
+<body>
+  <h1>ON1ON.Live Site Debug Check</h1>
+  <div id="results"></div>
+
+  <script>
+    const results = document.getElementById('results');
+
+    function addResult(title, content, type = 'result') {
+      const div = document.createElement('div');
+      div.className = `result ${type}`;
+      div.innerHTML = `<h3>${title}</h3><pre>${content}</pre>`;
+      results.appendChild(div);
+    }
+
+    async function checkSite() {
+      try {
+        addResult('Step 1: Checking if site is accessible...', 'Testing...', 'warning');
+
+        const response = await fetch('https://on1on.live', {
+          method: 'GET',
+          cache: 'no-cache'
+        });
+
+        const html = await response.text();
+        addResult('Site Status', `HTTP ${response.status} ${response.statusText}`, 'success');
+
+        // Check if HTML contains the app scripts
+        const hasReactApp = html.includes('/assets/index-') || html.includes('src="/src/main.tsx"');
+        addResult('React App Script Found', hasReactApp ? 'YES' : 'NO', hasReactApp ? 'success' : 'error');
+
+        // Check for environment variable references
+        const envVarCheck = html.includes('VITE_SUPABASE');
+        addResult('Env Var References in HTML', envVarCheck ? 'YES' : 'NO', 'result');
+
+        // Try to load the main JS file
+        const scriptMatch = html.match(/src="([^"]*index-[^"]*\.js)"/);
+        if (scriptMatch) {
+          addResult('Main Script Path', scriptMatch[1], 'success');
+
+          try {
+            const scriptUrl = 'https://on1on.live' + scriptMatch[1];
+            const scriptResponse = await fetch(scriptUrl);
+            const scriptContent = await scriptResponse.text();
+            addResult('Main Script Size', `${scriptContent.length} bytes`, 'success');
+
+            // Check for error messages in the bundle
+            const hasErrorScreen = scriptContent.includes('Configuration Missing') ||
+                                  scriptContent.includes('showErrorScreen');
+            addResult('Error Screen Code Present', hasErrorScreen ? 'YES' : 'NO', 'result');
+
+            const hasSupabaseCheck = scriptContent.includes('VITE_SUPABASE_URL');
+            addResult('Env Check in Bundle', hasSupabaseCheck ? 'YES (app will check for env vars)' : 'NO', hasSupabaseCheck ? 'warning' : 'success');
+
+          } catch (err) {
+            addResult('Script Loading Error', err.message, 'error');
+          }
+        }
+
+        // Check HTML size
+        addResult('HTML Document Size', `${html.length} bytes`, 'result');
+
+        // Show first 1000 chars of body content
+        const bodyMatch = html.match(/<body[^>]*>([\s\S]*)<\/body>/);
+        if (bodyMatch) {
+          addResult('Body Content (first 500 chars)', bodyMatch[1].substring(0, 500), 'result');
+        }
+
+      } catch (error) {
+        addResult('Fatal Error', error.message + '\n\n' + error.stack, 'error');
+      }
+    }
+
+    checkSite();
+  </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+  "name": "ON1ON.Live - AI Revenue Advisor",
+  "short_name": "ON1ON.Live",
+  "description": "AI-powered revenue advisor for Las Vegas food trucks. Stop losing $14K/year to fixable problems.",
+  "start_url": "/?source=pwa",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "background_color": "#0f172a",
+  "theme_color": "#10b981",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en-US",
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "business",
+    "finance",
+    "productivity"
+  ],
+  "screenshots": [
+    {
+      "src": "/og-image.svg",
+      "sizes": "1200x630",
+      "type": "image/svg+xml",
+      "label": "ON1ON.Live Dashboard",
+      "form_factor": "wide"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "description": "View your revenue dashboard",
+      "url": "/dashboard",
+      "icons": [{ "src": "/dashboard-analytics.svg", "sizes": "96x96" }]
+    },
+    {
+      "name": "Revenue Scan",
+      "short_name": "Scan",
+      "description": "Start a new revenue scan",
+      "url": "/revenue-scan",
+      "icons": [{ "src": "/dashboard-bookings.svg", "sizes": "96x96" }]
+    },
+    {
+      "name": "Calendar",
+      "short_name": "Calendar",
+      "description": "View event calendar",
+      "url": "/dashboard#calendar",
+      "icons": [{ "src": "/dashboard-calendar.svg", "sizes": "96x96" }]
+    }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "photos",
+          "accept": ["image/*"]
+        }
+      ]
+    }
+  }
+}

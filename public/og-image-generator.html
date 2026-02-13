@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OG Image Generator - ON1ON.Live</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    #canvas {
+      border: 2px solid #333;
+      border-radius: 8px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      padding: 12px 24px;
+      background: #10b981;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background: #059669;
+    }
+
+    .info {
+      color: #888;
+      text-align: center;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="color: #fff; margin: 0;">ON1ON.Live - OG Image Generator</h1>
+  <p class="info">
+    This generates a 1200x630px Open Graph image for social media sharing.
+    Click "Download PNG" to save the image as og-image.png.
+  </p>
+
+  <canvas id="canvas" width="1200" height="630"></canvas>
+
+  <div class="controls">
+    <button onclick="generateImage()">Regenerate</button>
+    <button onclick="downloadImage()">Download PNG</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    function generateImage() {
+      // Background gradient
+      const gradient = ctx.createLinearGradient(0, 0, 1200, 630);
+      gradient.addColorStop(0, '#0f172a');
+      gradient.addColorStop(1, '#1e293b');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, 1200, 630);
+
+      // Accent gradient overlay
+      const accentGradient = ctx.createRadialGradient(1000, 100, 100, 1000, 100, 600);
+      accentGradient.addColorStop(0, 'rgba(16, 185, 129, 0.2)');
+      accentGradient.addColorStop(1, 'rgba(16, 185, 129, 0)');
+      ctx.fillStyle = accentGradient;
+      ctx.fillRect(0, 0, 1200, 630);
+
+      // Grid pattern for tech feel
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.1)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 1200; i += 60) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, 630);
+        ctx.stroke();
+      }
+      for (let i = 0; i < 630; i += 60) {
+        ctx.beginPath();
+        ctx.moveTo(0, i);
+        ctx.lineTo(1200, i);
+        ctx.stroke();
+      }
+
+      // Logo/Brand area - left side accent
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.15)';
+      ctx.fillRect(50, 50, 6, 530);
+
+      // Main heading
+      ctx.font = 'bold 72px Inter, system-ui, sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('Stop Losing', 100, 180);
+
+      ctx.fillStyle = '#10b981';
+      ctx.fillText('$14K/Year', 100, 270);
+
+      // Subheading
+      ctx.font = '600 36px Inter, system-ui, sans-serif';
+      ctx.fillStyle = '#e5e7eb';
+      ctx.fillText('AI Revenue Advisor for', 100, 350);
+      ctx.fillText('Vegas Food Trucks', 100, 400);
+
+      // Feature bullets
+      const features = [
+        '✓ Finds pricing errors daily',
+        '✓ Spots location issues',
+        '✓ Identifies permit problems'
+      ];
+
+      ctx.font = '500 24px Inter, system-ui, sans-serif';
+      ctx.fillStyle = '#9ca3af';
+      features.forEach((feature, index) => {
+        ctx.fillText(feature, 100, 470 + (index * 35));
+      });
+
+      // Call to action badge
+      ctx.fillStyle = '#10b981';
+      ctx.fillRect(850, 480, 280, 70);
+      ctx.font = 'bold 28px Inter, system-ui, sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('Free 15-min', 880, 515);
+      ctx.fillText('Demo', 930, 545);
+
+      // Domain name at bottom
+      ctx.font = '600 32px Inter, system-ui, sans-serif';
+      ctx.fillStyle = '#10b981';
+      ctx.fillText('ON1ON.Live', 100, 570);
+
+      // Decorative elements - chart icon suggestion
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = 3;
+
+      // Simplified chart bars
+      const bars = [
+        { x: 920, height: 60 },
+        { x: 960, height: 90 },
+        { x: 1000, height: 75 },
+        { x: 1040, height: 110 },
+        { x: 1080, height: 95 }
+      ];
+
+      bars.forEach(bar => {
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.3)';
+        ctx.fillRect(bar.x, 320 - bar.height, 30, bar.height);
+        ctx.strokeStyle = '#10b981';
+        ctx.strokeRect(bar.x, 320 - bar.height, 30, bar.height);
+      });
+
+      // Trend line
+      ctx.beginPath();
+      ctx.moveTo(920, 280);
+      ctx.lineTo(960, 250);
+      ctx.lineTo(1000, 260);
+      ctx.lineTo(1040, 220);
+      ctx.lineTo(1110, 210);
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      // Dots on trend line
+      [920, 960, 1000, 1040, 1110].forEach((x, i) => {
+        const y = [280, 250, 260, 220, 210][i];
+        ctx.beginPath();
+        ctx.arc(x, y, 6, 0, Math.PI * 2);
+        ctx.fillStyle = '#10b981';
+        ctx.fill();
+      });
+    }
+
+    function downloadImage() {
+      const link = document.createElement('a');
+      link.download = 'og-image.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    // Generate on load
+    generateImage();
+  </script>
+</body>
+</html>

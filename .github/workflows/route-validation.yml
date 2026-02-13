@@ -1,0 +1,109 @@
+name: Route Validation
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'src/App.tsx'
+      - 'src/pages/**'
+      - 'src/components/**'
+      - 'src/tests/routeValidation.test.ts'
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - 'src/App.tsx'
+      - 'src/pages/**'
+      - 'src/components/**'
+      - 'src/tests/routeValidation.test.ts'
+
+jobs:
+  validate-routes:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run route validation tests
+        run: npm test -- src/tests/routeValidation.test.ts
+
+      - name: Check for broken links
+        run: |
+          echo "Checking for href='#' (dead links)..."
+          if grep -r "href=['\"]#['\"]" src/ --exclude-dir=node_modules --exclude-dir=dist; then
+            echo "ERROR: Found dead links (href='#'). Please fix these links."
+            exit 1
+          else
+            echo "No dead links found!"
+          fi
+
+      - name: Verify all routes in App.tsx
+        run: |
+          echo "Checking for undefined routes..."
+          node -e "
+          const fs = require('fs');
+          const appContent = fs.readFileSync('src/App.tsx', 'utf8');
+
+          // Extract View type definition
+          const viewTypeMatch = appContent.match(/type View = ([^;]+);/);
+          if (!viewTypeMatch) {
+            console.error('ERROR: Could not find View type definition');
+            process.exit(1);
+          }
+
+          const views = viewTypeMatch[1]
+            .split('|')
+            .map(v => v.trim().replace(/'/g, ''))
+            .filter(v => v && v !== 'not-found');
+
+          console.log('Defined views:', views.length);
+          console.log('Views:', views.join(', '));
+
+          // Check that each view has a corresponding route handler
+          // Special cases: 'landing' is the default return, 'dashboard' is the default for authenticated users
+          const specialCases = ['landing', 'dashboard'];
+          const missingHandlers = [];
+
+          views.forEach(view => {
+            // Skip validation for special default views
+            if (specialCases.includes(view)) {
+              return;
+            }
+
+            const routePattern = new RegExp('if.*view.*===.*[' + String.fromCharCode(34) + String.fromCharCode(39) + ']' + view + '[' + String.fromCharCode(34) + String.fromCharCode(39) + ']', 'i');
+            if (!routePattern.test(appContent)) {
+              missingHandlers.push(view);
+            }
+          });
+
+          if (missingHandlers.length > 0) {
+            console.error('ERROR: Views without route handlers:', missingHandlers.join(', '));
+            process.exit(1);
+          }
+
+          console.log('All views have route handlers!');
+          "
+
+      - name: Build check
+        run: npm run build
+
+      - name: Comment PR with results
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '✅ Route validation passed! All routes are properly configured.'
+            })

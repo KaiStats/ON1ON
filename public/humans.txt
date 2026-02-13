@@ -1,0 +1,18 @@
+/* TEAM */
+Product: ON1ON.Live
+Site: https://on1on.live
+Description: AI Revenue Advisor for Vegas Food Trucks
+Location: Las Vegas, Nevada, USA
+
+/* THANKS */
+To all Vegas food truck operators pushing the limits every day.
+
+/* SITE */
+Last update: 2025-12-12
+Language: English
+Doctype: HTML5
+IDE: Modern web technologies
+Standards: HTML5, CSS3, JavaScript ES6+
+Components: React, TypeScript, Vite
+Backend: Supabase, Stripe
+AI: OpenAI GPT-4, Anthropic Claude

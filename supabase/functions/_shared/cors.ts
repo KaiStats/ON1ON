@@ -1,0 +1,26 @@
+const allowedOrigins = [
+  'https://on1on.live',
+  'https://www.on1on.live',
+  'https://on1on.netlify.app',
+  'https://on1on-production.netlify.app',
+  'https://mellifluous-marigold-75814f.netlify.app',
+  'http://localhost:5173',
+  'http://localhost:4173',
+  'http://127.0.0.1:5173',
+  'http://127.0.0.1:4173',
+];
+
+export function getCorsHeaders(requestOrigin?: string | null): Record<string, string> {
+  const origin = requestOrigin && allowedOrigins.includes(requestOrigin)
+    ? requestOrigin
+    : 'https://on1on.live';
+
+  return {
+    'Access-Control-Allow-Origin': origin,
+    'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Client-Info, Apikey',
+    'Access-Control-Allow-Credentials': 'true',
+  };
+}
+
+export const corsHeaders = getCorsHeaders();

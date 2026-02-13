@@ -1,0 +1,45 @@
+
+> on1on-live@0.0.0 build
+> vite build
+
+vite v7.3.0 building client environment for production...
+transforming...
+✓ 2674 modules transformed.
+rendering chunks...
+dist/index.html                                   8.44 kB
+dist/assets/index-DdGCTT2R.css                  147.88 kB
+dist/assets/toastUtils-CAMqVUAF.js                0.05 kB
+dist/assets/useAuth-BndLZcDk.js                   0.48 kB
+dist/assets/stripe-BTIcpzAh.js                    1.49 kB
+dist/assets/MyReports-BLytxanF.js                 1.75 kB
+dist/assets/webVitals-BgdLKJh-.js                 1.97 kB
+dist/assets/Modal-DaMw6FQS.js                     2.04 kB
+dist/assets/ImageUpload-B1jpyBuq.js               4.13 kB
+dist/assets/EnvCheck-CGbDRqiy.js                  6.33 kB
+dist/assets/ViolationDatabase-B7nXMbRY.js         8.32 kB
+dist/assets/EnhancedOnboardingFlow-hGlMBBMu.js    9.16 kB
+dist/assets/RevenueScan-CjYfEw-v.js               9.23 kB
+dist/assets/Referrals-Dk7cM292.js                10.41 kB
+dist/assets/WhyOn1On-BUKal477.js                 10.57 kB
+dist/assets/Analytics-CkK_14KX.js                10.66 kB
+dist/assets/Preferences-D3wRbZCk.js              10.74 kB
+dist/assets/calendly-5wY2axqO.js                 11.79 kB
+dist/assets/react-core-BRqfLbTK.js               12.01 kB
+dist/assets/Terms-BSoV0qTP.js                    12.55 kB
+dist/assets/Privacy-kMJTX-9Q.js                  14.59 kB
+dist/assets/BetaFeedbackWidget-WR9FnZyy.js       14.74 kB
+dist/assets/AIAdvisor-sAjtIyl3.js                15.05 kB
+dist/assets/ui-icons-Va6KLgn2.js                 18.38 kB
+dist/assets/Pricing-CWjLtlSn.js                  23.47 kB
+dist/assets/react-router-DDZK3Adz.js             26.68 kB
+dist/assets/PricingDetailed-wOdcz3nO.js          26.84 kB
+dist/assets/Settings-Rp4V9YBJ.js                 39.31 kB
+dist/assets/validation-DYV7wl1y.js               49.97 kB
+dist/assets/Dashboard-DbIuLvtn.js                94.07 kB
+dist/assets/vendor-BE9vy23k.js                   95.21 kB
+dist/assets/react-dom-DdPdqD3-.js               128.74 kB
+dist/assets/supabase-D0uzOzDP.js                172.17 kB
+dist/assets/sentry-Vp-08_kU.js                  255.20 kB
+dist/assets/charts-CTrFGlRI.js                  292.00 kB
+dist/assets/index-KJeuhNcF.js                   298.48 kB
+✓ built in 44.42s
