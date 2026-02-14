@@ -31,21 +31,14 @@ export default function RevenueScan({ onNavigateToResults, onBack }: RevenueScan
     if (!allImagesUploaded) return;
 
     try {
-      setAnalyzing(true);
-      setError(null);
-
-      // Create scan record in database
-      const { data: scanData, error: scanError } = await supabase
-        .from('revenue_scans')
-        .insert({
-          user_id: user?.id || null,
-          menu_photo_url: menuImage.url,
-          interior_photo_url: interiorImage.url,
-          exterior_photo_url: exteriorImage.url,
-          scan_status: 'processing'
-        })
-        .select()
-        .single();
+      // Create scan record using database function
+      const { data: scanId, error: scanError } = await supabase
+        .rpc('create_revenue_scan', {
+          p_user_id: user?.id || null,
+          p_menu_url: menuImage.url,
+          p_interior_url: interiorImage.url,
+          p_exterior_url: exteriorImage.url
+        });
 
       if (scanError) throw scanError;
 
@@ -54,7 +47,7 @@ export default function RevenueScan({ onNavigateToResults, onBack }: RevenueScan
         supabase,
         'ai-revenue-analysis',
         {
-          scanId: scanData.id,
+          scanId: scanId,
           menuImageUrl: menuImage.url,
           interiorImageUrl: interiorImage.url,
           exteriorImageUrl: exteriorImage.url
@@ -63,17 +56,22 @@ export default function RevenueScan({ onNavigateToResults, onBack }: RevenueScan
 
       if (analysisError) throw analysisError;
 
-      // Update scan with results
+      // Update scan with results using database function
       const { error: updateError } = await supabase
-        .from('revenue_scans')
-        .update({
-          status: 'completed',
-          ai_analysis: analysisData.analysis,
-          revenue_opportunities: analysisData.opportunities,
-          efficiency_score: analysisData.efficiencyScore
-        })
-        .eq('id', scanData.id);
+        .rpc('update_scan_results', {
+          p_scan_id: scanId,
+          p_ai_analysis: analysisData,
+          p_scan_results: analysisData
+        });
 
+      if (updateError) throw updateError;
+
+      // Navigate to results
+      if (onNavigateToResults) {
+        onNavigateToResults(scanId);
+      } else {
+        navigate(`/results/${scanId}`);
+      }
       if (updateError) throw updateError;
 
       // Navigate to results
