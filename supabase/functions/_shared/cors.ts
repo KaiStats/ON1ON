@@ -15,12 +15,13 @@ const allowedOrigins = [
 export function getCorsHeaders(requestOrigin?: string | null): Record<string, string> {
   const origin = requestOrigin && allowedOrigins.includes(requestOrigin)
     ? requestOrigin
-    : 'https://onion.live';
+    : '*';  // Fallback to wildcard for maximum compatibility
 
   return {
     'Access-Control-Allow-Origin': origin,
-    'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Client-Info, Apikey, x-application-name',
+    'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS, PATCH',
+    'Access-Control-Allow-Headers': '*',  // Allow ALL headers
+    'Access-Control-Max-Age': '86400',
     'Access-Control-Allow-Credentials': 'true',
   };
 }
