@@ -1,4 +1,6 @@
 const allowedOrigins = [
+  'https://onion.live',
+  'https://www.onion.live',
   'https://on1on.live',
   'https://www.on1on.live',
   'https://on1on.netlify.app',
@@ -13,12 +15,12 @@ const allowedOrigins = [
 export function getCorsHeaders(requestOrigin?: string | null): Record<string, string> {
   const origin = requestOrigin && allowedOrigins.includes(requestOrigin)
     ? requestOrigin
-    : 'https://on1on.live';
+    : 'https://onion.live';
 
   return {
     'Access-Control-Allow-Origin': origin,
     'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Client-Info, Apikey',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Client-Info, Apikey, x-application-name',
     'Access-Control-Allow-Credentials': 'true',
   };
 }
