@@ -45,7 +45,7 @@ export default function RevenueScan({ onNavigateToResults, onBack }: RevenueScan
       // Call AI analysis edge function with 30-second timeout
       const { data: analysisData, error: analysisError } = await invokeWithTimeout(
         supabase,
-        'ai-revenue-analysis',
+        'ai-scan-v2',
         {
           scanId: scanId,
           menuImageUrl: menuImage.url,
