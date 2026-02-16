@@ -32,7 +32,7 @@ export const ROUTES = {
   VIOLATION_DATABASE: '/violation-database',
   REVENUE_SCAN: '/revenue-scan',
   FREE_SCAN: '/free-scan',
-  RESULTS: '/results/:id',
+  TEST_SCAN: '/test-scan',  RESULTS: '/results/:id',
   VEGAS_INTELLIGENCE: '/vegas-intelligence',
   COMPLIANCE_TOOLKIT: '/compliance-toolkit',
   FREE_VEGAS_REPORT: '/free-vegas-report',
