@@ -541,4 +541,4 @@ function App() {
   );
 }
 
-export default App;
+export default App;const FreeScanV3 = lazy(() => import('./pages/FreeScanV3'));

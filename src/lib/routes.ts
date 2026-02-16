@@ -61,3 +61,4 @@ export const navigate = {
   signup: () => navigate.to(ROUTES.SIGNUP),
   dashboard: () => navigate.to(ROUTES.DASHBOARD),
 };
+  FREE_SCAN_V3: '/scan-v3',
