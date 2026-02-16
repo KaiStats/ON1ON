@@ -1,5 +1,5 @@
 // Service Worker for ON1ON.Live - F1 Championship Performance
-const CACHE_VERSION = 'v1.1.0';
+const CACHE_VERSION = 'v2.0.0';
 const STATIC_CACHE = `on1on-static-${CACHE_VERSION}`;
 const DYNAMIC_CACHE = `on1on-dynamic-${CACHE_VERSION}`;
 const IMAGE_CACHE = `on1on-images-${CACHE_VERSION}`;
