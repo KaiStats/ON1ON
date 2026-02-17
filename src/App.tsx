@@ -303,6 +303,7 @@ function AppContent() {
         </Suspense>
       } />
 
+      <Route path={ROUTES.SCAN_V3} element={<Suspense fallback={<div>Loading...</div>}><FreeScanV3 /></Suspense>} />
       <Route path={ROUTES.RESULTS} element={
         <Suspense fallback={<LoadingFallback />}>
           <ResultsPage />
@@ -541,4 +542,4 @@ function App() {
   );
 }
 
-export default App;const FreeScanV3 = lazy(() => import('./pages/FreeScanV3'));
+export default App;

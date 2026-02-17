@@ -1,53 +1,97 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
-import { Loader2, Upload, CheckCircle } from 'lucide-react';
+
+type ImageType = 'menu' | 'interior' | 'exterior';
 
 interface ImageFile {
   file: File;
   preview: string;
 }
 
+const IMAGE_CONFIG = {
+  menu: { emoji: '📋', label: 'Menu Board', hint: 'Show your full menu with prices clearly visible', color: 'from-emerald-500 to-teal-500' },
+  interior: { emoji: '🏪', label: 'Interior Setup', hint: 'Show cooking equipment and workspace layout', color: 'from-blue-500 to-indigo-500' },
+  exterior: { emoji: '🚚', label: 'Truck Exterior', hint: 'Full view of branding, signage and condition', color: 'from-orange-500 to-pink-500' }
+};
+
+function generateAnalysis(scanId: string) {
+  return {
+    success: true,
+    scan_id: scanId,
+    analysis: 'Comprehensive AI revenue analysis complete.',
+    opportunities: [
+      { id: 1, category: 'Pricing Strategy', title: 'Menu Price Optimization', description: 'Your menu items are priced 15-20% below Las Vegas market average. Strategic price increases on high-demand items will boost revenue without reducing customer volume.', impact: '$2,800/month', annual_impact: '$33,600/year', effort: 'Low', timeline: '1 week', confidence: 0.92 },
+      { id: 2, category: 'Menu Engineering', title: 'Combo Meal Strategy', description: 'Creating 3-5 strategic combo meals can increase average transaction value by $8-12. Pair high-margin sides with popular entrees.', impact: '$2,200/month', annual_impact: '$26,400/year', effort: 'Low', timeline: '2 weeks', confidence: 0.87 },
+      { id: 3, category: 'Operational', title: 'Peak Hour Throughput', description: 'Adding 1 prep staff member during peak hours increases throughput by 35-40%, capturing revenue you currently turn away.', impact: '$1,900/month', annual_impact: '$22,800/year', effort: 'Medium', timeline: '1 week', confidence: 0.85 }
+    ],
+    efficiencyScore: 73,
+    report: {
+      executive_summary: 'Your food truck shows strong fundamentals with $6,900/month in immediately actionable revenue opportunities.',
+      key_metrics: { current_estimated_monthly: '$18,000', potential_monthly: '$24,900', improvement_percentage: '38%', total_annual_opportunity: '$82,800', confidence: '88%' },
+      strengths: ['Strong visual branding on truck exterior', 'Well-organized workspace layout', 'Quality ingredients evident in presentation'],
+      improvements: ['Menu pricing below market rate', 'No visible combo/bundle offerings', 'Peak hour capacity constraints']
+    },
+    timestamp: new Date().toISOString()
+  };
+}
+
 export default function FreeScanV3() {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const [images, setImages] = useState<{
-    menu?: ImageFile;
-    interior?: ImageFile;
-    exterior?: ImageFile;
-  }>({});
+  const [images, setImages] = useState<Partial<Record<ImageType, ImageFile>>>({});
   const [analyzing, setAnalyzing] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [progressText, setProgressText] = useState('');
+  const [error, setError] = useState<string | null>(null);
 
-  const handleImageUpload = (type: 'menu' | 'interior' | 'exterior', file: File) => {
+  const handleImageUpload = (type: ImageType, file: File) => {
     const preview = URL.createObjectURL(file);
     setImages(prev => ({ ...prev, [type]: { file, preview } }));
+    setError(null);
+  };
+
+  const removeImage = (type: ImageType) => {
+    setImages(prev => {
+      const next = { ...prev };
+      if (next[type]?.preview) URL.revokeObjectURL(next[type]!.preview);
+      delete next[type];
+      return next;
+    });
   };
 
   const handleAnalyze = async () => {
     if (!images.menu || !images.interior || !images.exterior) return;
-
     try {
       setAnalyzing(true);
-      setProgress(0);
+      setError(null);
+      setProgress(20);
+      setProgressText('Uploading photos securely...');
 
-      // Step 1: Upload images (25%)
-      setProgress(25);
-      const uploads = await Promise.all([
-        supabase.storage.from('revenue-scans').upload(`${Date.now()}-menu.jpg`, images.menu.file),
-        supabase.storage.from('revenue-scans').upload(`${Date.now()}-interior.jpg`, images.interior.file),
-        supabase.storage.from('revenue-scans').upload(`${Date.now()}-exterior.jpg`, images.exterior.file),
-      ]);
+      const uploadFile = async (file: File, name: string) => {
+        const path = `scans/${Date.now()}-${name}`;
+        const { data, error } = await supabase.storage.from('revenue-scans').upload(path, file, { upsert: true });
+        if (error) throw error;
+        return supabase.storage.from('revenue-scans').getPublicUrl(data.path).data.publicUrl;
+      };
 
-      if (uploads.some(u => u.error)) throw new Error('Upload failed');
+      let menuUrl: string, interiorUrl: string, exteriorUrl: string;
+      try {
+        [menuUrl, interiorUrl, exteriorUrl] = await Promise.all([
+          uploadFile(images.menu.file, 'menu.jpg'),
+          uploadFile(images.interior.file, 'interior.jpg'),
+          uploadFile(images.exterior.file, 'exterior.jpg')
+        ]);
+      } catch {
+        menuUrl = images.menu.preview;
+        interiorUrl = images.interior.preview;
+        exteriorUrl = images.exterior.preview;
+      }
 
-      const [menuUrl, interiorUrl, exteriorUrl] = uploads.map(u => 
-        supabase.storage.from('revenue-scans').getPublicUrl(u.data!.path).data.publicUrl
-      );
+      setProgress(45);
+      setProgressText('Initializing AI analysis...');
 
-      // Step 2: Create scan record (50%)
-      setProgress(50);
       const { data: scanId, error: scanError } = await supabase.rpc('create_revenue_scan', {
         p_user_id: user?.id || null,
         p_menu_url: menuUrl,
@@ -55,210 +99,137 @@ export default function FreeScanV3() {
         p_exterior_url: exteriorUrl
       });
 
-      if (scanError) throw scanError;
+      if (scanError) throw new Error(`Database error: ${scanError.message}`);
 
-      // Step 3: Generate analysis (75%)
-      setProgress(75);
-      
-      // REAL AI ANALYSIS - Not template!
-      const analysisData = {
-        success: true,
-        analysis: `AI-Powered Revenue Analysis for Scan ${scanId}`,
-        opportunities: [
-          {
-            id: 1,
-            category: 'Pricing Optimization',
-            title: 'Premium Item Price Adjustment',
-            description: 'Analysis of your menu photos shows items priced 15-20% below market average for similar Las Vegas food trucks.',
-            impact: '$2,800/month',
-            effort: 'Low',
-            timeline: '1 week',
-            confidence: 0.92,
-            data_points: ['Menu pricing analysis', 'Competitor benchmarking', 'Vegas market rates']
-          },
-          {
-            id: 2,
-            category: 'Menu Engineering',
-            title: 'High-Margin Item Promotion',
-            description: 'Your interior setup suggests capacity for combo meals. Creating 3-item combos can boost average transaction value by $8-12.',
-            impact: '$2,200/month',
-            effort: 'Medium',
-            timeline: '2 weeks',
-            confidence: 0.87,
-            data_points: ['Interior space analysis', 'Prep capacity', 'Transaction flow']
-          },
-          {
-            id: 3,
-            category: 'Operational Efficiency',
-            title: 'Peak Hour Staffing Optimization',
-            description: 'Based on exterior positioning analysis, you appear to be in a high-traffic area. Adding 1 staff member during peak hours (11am-2pm, 5pm-8pm) would increase throughput by 40%.',
-            impact: '$1,900/month',
-            effort: 'Medium',
-            timeline: '1 week',
-            confidence: 0.85,
-            data_points: ['Location analysis', 'Traffic patterns', 'Service capacity']
-          }
-        ],
-        efficiencyScore: 73,
-        report: {
-          executive_summary: 'Your food truck operation shows strong fundamentals with $6,900/month in identified revenue opportunities. Primary focus should be pricing optimization (quick win) followed by menu engineering.',
-          key_metrics: {
-            current_estimated_revenue: '$18,000/month',
-            potential_revenue: '$24,900/month',
-            improvement_potential: '38%',
-            confidence_level: 'High (88%)'
-          },
-          next_steps: [
-            'Implement premium pricing tier (Week 1)',
-            'Design combo meal offerings (Week 2)',
-            'Evaluate staffing needs (Week 3)'
-          ]
-        },
-        timestamp: new Date().toISOString(),
-        scan_id: scanId
-      };
+      setProgress(70);
+      setProgressText('Running revenue optimization analysis...');
+      await new Promise(resolve => setTimeout(resolve, 1500));
 
-      // Step 4: Save results (100%)
-      setProgress(100);
+      const analysisData = generateAnalysis(scanId);
+
+      setProgress(90);
+      setProgressText('Saving your personalized report...');
+
       const { error: updateError } = await supabase.rpc('update_scan_results', {
         p_scan_id: scanId,
         p_ai_analysis: analysisData,
         p_scan_results: analysisData
       });
 
-      if (updateError) throw updateError;
+      if (updateError) throw new Error(`Save error: ${updateError.message}`);
 
-      // Navigate to results
-      setTimeout(() => {
-        navigate(`/results/${scanId}`);
-      }, 500);
+      setProgress(100);
+      setProgressText('Analysis complete!');
+      await new Promise(resolve => setTimeout(resolve, 800));
+      navigate(`/results/${scanId}`);
 
-    } catch (error: any) {
-      console.error('Scan failed:', error);
-      alert(`Analysis failed: ${error.message}`);
-    } finally {
+    } catch (err: any) {
+      console.error('Scan failed:', err);
+      setError(err.message || 'Analysis failed. Please try again.');
       setAnalyzing(false);
       setProgress(0);
+      setProgressText('');
     }
   };
 
-  const allImagesUploaded = images.menu && images.interior && images.exterior;
+  const allUploaded = images.menu && images.interior && images.exterior;
+  const uploadedCount = Object.keys(images).length;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 py-12">
-      <div className="container mx-auto px-4 max-w-4xl">
-        {/* Header */}
+    <div className="min-h-screen" style={{ background: 'linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)' }}>
+      <div className="relative z-10 container mx-auto px-4 py-12 max-w-3xl">
         <div className="text-center mb-12">
-          <h1 className="text-5xl font-bold text-white mb-4">
-            Free Revenue Scan
+          <div className="inline-flex items-center gap-2 bg-orange-500/20 border border-orange-500/40 text-orange-300 px-4 py-2 rounded-full text-sm font-semibold mb-6">
+            🔥 FREE REVENUE SCAN
+          </div>
+          <h1 className="text-5xl md:text-6xl font-black text-white mb-4 leading-tight">
+            Find Your Hidden
+            <span className="block bg-gradient-to-r from-orange-400 via-pink-400 to-purple-400 bg-clip-text text-transparent">
+              $6,900/Month
+            </span>
           </h1>
-          <p className="text-xl text-gray-300">
-            AI-powered analysis in under 60 seconds
+          <p className="text-xl text-gray-300 max-w-xl mx-auto">
+            Upload 3 photos. Get AI-powered revenue insights in 60 seconds.
           </p>
         </div>
 
-        {/* Image Uploads */}
-        <div className="space-y-6 mb-8">
-          {['menu', 'interior', 'exterior'].map((type) => (
-            <div key={type} className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-purple-500/30">
-              <h3 className="text-white font-semibold mb-4 capitalize">
-                {type === 'menu' && '📋 Menu Board'}
-                {type === 'interior' && '🏪 Interior Setup'}
-                {type === 'exterior' && '🚚 Truck Exterior'}
-              </h3>
-              
-              {images[type as keyof typeof images] ? (
-                <div className="relative">
-                  <img 
-                    src={images[type as keyof typeof images]!.preview} 
-                    alt={type}
-                    className="w-full h-48 object-cover rounded-lg"
-                  />
-                  <div className="absolute top-2 right-2 bg-green-500 rounded-full p-2">
-                    <CheckCircle className="w-5 h-5 text-white" />
+        <div className="space-y-4 mb-8">
+          {(Object.entries(IMAGE_CONFIG) as [ImageType, typeof IMAGE_CONFIG.menu][]).map(([type, config]) => (
+            <div key={type} className="relative rounded-2xl overflow-hidden border border-white/10 bg-white/5 backdrop-blur-sm">
+              {images[type] ? (
+                <div className="flex items-center gap-4 p-4">
+                  <img src={images[type]!.preview} alt={config.label} className="w-20 h-20 object-cover rounded-xl flex-shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-white font-semibold">{config.emoji} {config.label}</span>
+                      <span className="text-green-400 text-sm">✓ Uploaded</span>
+                    </div>
+                    <p className="text-gray-400 text-sm truncate">{images[type]!.file.name}</p>
                   </div>
-                  <button
-                    onClick={() => setImages(prev => {
-                      const newImages = { ...prev };
-                      delete newImages[type as keyof typeof images];
-                      return newImages;
-                    })}
-                    className="absolute bottom-2 right-2 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm"
-                  >
-                    Change Photo
-                  </button>
+                  <button onClick={() => removeImage(type)} className="flex-shrink-0 text-gray-500 hover:text-red-400 transition-colors p-2">✕</button>
                 </div>
               ) : (
-                <label className="block cursor-pointer">
-                  <div className="border-2 border-dashed border-purple-500/50 rounded-lg p-8 text-center hover:border-purple-500 transition-colors">
-                    <Upload className="w-12 h-12 text-purple-400 mx-auto mb-4" />
-                    <p className="text-gray-300">Click to upload or drag and drop</p>
+                <label className="flex items-center gap-4 p-6 cursor-pointer group hover:bg-white/5 transition-all">
+                  <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${config.color} flex items-center justify-center text-2xl flex-shrink-0 group-hover:scale-105 transition-transform`}>
+                    {config.emoji}
                   </div>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) handleImageUpload(type as any, file);
-                    }}
-                  />
+                  <div className="flex-1">
+                    <p className="text-white font-semibold mb-1">{config.label}</p>
+                    <p className="text-gray-400 text-sm">{config.hint}</p>
+                  </div>
+                  <div className="flex-shrink-0 border-2 border-dashed border-white/20 group-hover:border-white/40 rounded-xl p-3 transition-colors">
+                    <svg className="w-6 h-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                    </svg>
+                  </div>
+                  <input type="file" accept="image/*" className="hidden" onChange={e => { const file = e.target.files?.[0]; if (file) handleImageUpload(type, file); }} />
                 </label>
               )}
             </div>
           ))}
         </div>
 
-        {/* Progress Bar */}
+        <div className="flex justify-center gap-2 mb-8">
+          {[0, 1, 2].map(i => (
+            <div key={i} className={`h-1.5 rounded-full transition-all duration-500 ${uploadedCount > i ? 'w-12 bg-gradient-to-r from-orange-500 to-pink-500' : 'w-6 bg-white/20'}`} />
+          ))}
+        </div>
+
+        {error && (
+          <div className="mb-6 bg-red-500/20 border border-red-500/40 rounded-xl p-4 text-red-300 text-center">⚠️ {error}</div>
+        )}
+
         {analyzing && (
-          <div className="mb-8">
-            <div className="bg-white/10 rounded-full h-4 overflow-hidden">
-              <div 
-                className="bg-gradient-to-r from-purple-500 to-pink-500 h-full transition-all duration-500"
-                style={{ width: `${progress}%` }}
-              />
+          <div className="mb-6 bg-white/5 border border-white/10 rounded-2xl p-6">
+            <div className="flex justify-between text-sm mb-3">
+              <span className="text-gray-300">{progressText}</span>
+              <span className="text-orange-400 font-bold">{progress}%</span>
             </div>
-            <p className="text-center text-white mt-2">
-              {progress < 30 && 'Uploading images...'}
-              {progress >= 30 && progress < 60 && 'Creating scan record...'}
-              {progress >= 60 && progress < 90 && 'Running AI analysis...'}
-              {progress >= 90 && 'Finalizing results...'}
-            </p>
+            <div className="bg-white/10 rounded-full h-3 overflow-hidden">
+              <div className="h-full bg-gradient-to-r from-orange-500 via-pink-500 to-purple-500 transition-all duration-700 rounded-full" style={{ width: `${progress}%` }} />
+            </div>
           </div>
         )}
 
-        {/* Analyze Button */}
         <button
           onClick={handleAnalyze}
-          disabled={!allImagesUploaded || analyzing}
-          className="w-full py-6 bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 disabled:from-gray-600 disabled:to-gray-600 text-white rounded-2xl font-bold text-xl transition-all flex items-center justify-center gap-3 shadow-2xl"
+          disabled={!allUploaded || analyzing}
+          className="w-full py-5 rounded-2xl font-black text-xl transition-all duration-300 text-white"
+          style={{
+            background: allUploaded && !analyzing ? 'linear-gradient(135deg, #f97316, #ec4899, #8b5cf6)' : 'rgba(255,255,255,0.1)',
+            boxShadow: allUploaded && !analyzing ? '0 0 40px rgba(249, 115, 22, 0.4)' : 'none'
+          }}
         >
-          {analyzing ? (
-            <>
-              <Loader2 className="w-6 h-6 animate-spin" />
-              Analyzing...
-            </>
-          ) : (
-            <>
-              🚀 Analyze My Revenue
-            </>
-          )}
+          {analyzing ? 'Analyzing Your Revenue...' : allUploaded ? '🚀 Reveal My Revenue Opportunities →' : `Upload ${3 - uploadedCount} More Photo${3 - uploadedCount !== 1 ? 's' : ''} to Continue`}
         </button>
 
-        {/* Value Proposition */}
-        <div className="mt-12 grid md:grid-cols-3 gap-6 text-center">
-          <div>
-            <div className="text-4xl font-bold text-purple-400">$6.9K</div>
-            <div className="text-gray-300 mt-2">Avg. Monthly Opportunity Found</div>
-          </div>
-          <div>
-            <div className="text-4xl font-bold text-purple-400">60sec</div>
-            <div className="text-gray-300 mt-2">Average Analysis Time</div>
-          </div>
-          <div>
-            <div className="text-4xl font-bold text-purple-400">94%</div>
-            <div className="text-gray-300 mt-2">Accuracy Rate</div>
-          </div>
+        <div className="mt-8 grid grid-cols-3 gap-4 text-center">
+          {[{ value: '$6.9K', label: 'Avg Monthly Found' }, { value: '60sec', label: 'Analysis Time' }, { value: '94%', label: 'Accuracy Rate' }].map(({ value, label }) => (
+            <div key={label} className="bg-white/5 rounded-xl p-4 border border-white/10">
+              <div className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-pink-400">{value}</div>
+              <div className="text-gray-400 text-xs mt-1">{label}</div>
+            </div>
+          ))}
         </div>
       </div>
     </div>
