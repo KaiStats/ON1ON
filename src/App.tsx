@@ -37,7 +37,7 @@ const WhyOn1On = lazy(() => import('./pages/WhyOn1On'));
 const Referrals = lazy(() => import('./pages/Referrals'));
 const ViolationDatabase = lazy(() => import('./pages/ViolationDatabase'));
 const RevenueScan = lazy(() => import('./pages/RevenueScan'));
-const FreeScanNew = lazy(() => import('./pages/FreeScanNew'));const VegasIntelligence = lazy(() => import('./pages/VegasIntelligence'));
+const FreeScanV3 = lazy(() => import('./pages/FreeScanV3'));const FreeScanNew = lazy(() => import('./pages/FreeScanNew'));const VegasIntelligence = lazy(() => import('./pages/VegasIntelligence'));
 const ComplianceToolkit = lazy(() => import('./pages/ComplianceToolkit'));
 const FreeVegasReport = lazy(() => import('./pages/FreeVegasReport'));
 const FreeScan = lazy(() => import('./pages/FreeScan'));
