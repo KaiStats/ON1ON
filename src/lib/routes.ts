@@ -1,37 +1,50 @@
 /**
  * Centralized route configuration for ON1ON.Live
+ * Routes use PascalCase as per platform spec
  */
 
 export const ROUTES = {
-  HOME: '/',
+  // Public pages
+  LANDING: '/',
+  HOME: '/Home',
+  FREE_SCAN: '/FreeScan',
+  PRICING: '/Pricing',
+  DEFAULT_PREDICTOR: '/DefaultPredictor',
+  PERMIT_PREDICTION: '/PermitPrediction',
+  CHECKOUT: '/Checkout',
+
+  // Auth pages
   LOGIN: '/login',
   SIGNUP: '/signup',
   RESET_PASSWORD: '/reset-password',
-  PRICING: '/pricing',
-  PRICING_DETAILED: '/pricing-detailed',
+
+  // Protected pages (any plan)
+  DASHBOARD: '/Dashboard',
+  EVENT_CALENDAR: '/EventCalendar',
+  PREDICTION_DASHBOARD: '/PredictionDashboard',
+  TRACK_RESULTS: '/TrackResults',
+  REPORT_RESULTS: '/ReportResults',
+
+  // Protected pages (Starter+)
+  LOCATION_AI: '/LocationAI',
+  MENU_ANALYZER: '/MenuAnalyzer',
+  PRICING_AI: '/PricingAI',
+
+  // Protected pages (Pro+)
+  BUSINESS_ANALYTICS: '/BusinessAnalytics',
+
+  // Admin only
+  ADMIN_ANALYTICS: '/AdminAnalytics',
+
+  // Legacy/utility routes
+  ONBOARDING: '/onboarding',
+  SETTINGS: '/settings',
+  PREFERENCES: '/preferences',
+  REFERRALS: '/referrals',
+  RESULTS: '/results/:id',
   PRIVACY: '/privacy',
   TERMS: '/terms',
   SECURITY: '/security',
-  WHY_ON1ON: '/why-on1on',
-  DASHBOARD: '/dashboard',
-  ONBOARDING: '/onboarding',
-  MY_REPORTS: '/my-reports',
-  SETTINGS: '/settings',
-  PREFERENCES: '/preferences',
-  ANALYTICS: '/analytics',
-  AI_ADVISOR: '/ai-advisor',
-  REFERRALS: '/referrals',
-  VIOLATION_DATABASE: '/violation-database',
-  REVENUE_SCAN: '/revenue-scan',
-  FREE_SCAN: '/free-scan',
-  SCAN_V3: '/scan-v3',
-  RESULTS: '/results/:id',
-  VEGAS_INTELLIGENCE: '/vegas-intelligence',
-  COMPLIANCE_TOOLKIT: '/compliance-toolkit',
-  FREE_VEGAS_REPORT: '/free-vegas-report',
-  EARLY_WARNING: '/early-warning',
-  PREDICTION_ACCURACY: '/prediction-accuracy',
-  ENV_CHECK: '/env-check',
   NOT_FOUND: '/404',
 } as const;
 
@@ -41,7 +54,7 @@ export type RoutePath = typeof ROUTES[RouteKey];
 export const navigate = {
   to: (path: RoutePath) => { window.location.href = path; },
   replace: (path: RoutePath) => { window.location.replace(path); },
-  home: () => navigate.to(ROUTES.HOME),
+  home: () => navigate.to(ROUTES.LANDING),
   login: () => navigate.to(ROUTES.LOGIN),
   signup: () => navigate.to(ROUTES.SIGNUP),
   dashboard: () => navigate.to(ROUTES.DASHBOARD),

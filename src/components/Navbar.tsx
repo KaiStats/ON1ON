@@ -145,10 +145,11 @@ export default function Navbar() {
               </a>
             </div>
 
-            <div className="hidden lg:flex items-center space-x-4">
-              <div className="text-gray-400 text-sm font-medium">
-                Vegas Beta - Looking for 25 Founding Members
-              </div>
+            <div className="hidden lg:flex items-center space-x-6">
+              <button onClick={() => navigate(ROUTES.FREE_SCAN)} className="text-gray-300 hover:text-[#00FF88] text-sm font-medium transition-colors">Free Scan</button>
+              <button onClick={() => navigate(ROUTES.PRICING)} className="text-gray-300 hover:text-[#00FF88] text-sm font-medium transition-colors">Pricing</button>
+              <button onClick={() => navigate(ROUTES.DEFAULT_PREDICTOR)} className="text-gray-300 hover:text-[#00FF88] text-sm font-medium transition-colors">Default Predictor</button>
+              <button onClick={() => navigate(ROUTES.PERMIT_PREDICTION)} className="text-gray-300 hover:text-[#00FF88] text-sm font-medium transition-colors">Permit Predictor</button>
             </div>
 
             <div className="flex items-center space-x-2 sm:space-x-3">
