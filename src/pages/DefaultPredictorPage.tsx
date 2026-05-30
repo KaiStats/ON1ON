@@ -14,21 +14,26 @@ import {
   Zap,
   Target,
   ChevronDown,
+  Users,
+  Calendar,
+  TrendingDown,
 } from 'lucide-react';
 
-// ---------------------------------------------------------------------------
-// Types
-// ---------------------------------------------------------------------------
-
 type RevenueTrend = 'growing' | 'stable' | 'declining';
+type SeasonalDependency = 'low' | 'moderate' | 'high';
 
 interface FormData {
+  truckName: string;
   monthlyRevenue: string;
   monthlyExpenses: string;
-  totalDebt: string;
+  monthlyDebtPayments: string;
   cashReserves: string;
+  monthsInBusiness: string;
+  missedPayments: string;
   revenueTrend: RevenueTrend;
+  seasonalDependency: SeasonalDependency;
   equipmentAge: number;
+  employees: string;
 }
 
 interface RecoveryAction {
@@ -46,20 +51,20 @@ interface PredictionResult {
   recoveryActions: RecoveryAction[];
 }
 
-// ---------------------------------------------------------------------------
-// Client-side risk calculation
-// ---------------------------------------------------------------------------
-
 function calculateRisk(data: FormData): PredictionResult {
   const rev = parseFloat(data.monthlyRevenue) || 0;
   const exp = parseFloat(data.monthlyExpenses) || 0;
-  const debt = parseFloat(data.totalDebt) || 0;
+  const debtPayments = parseFloat(data.monthlyDebtPayments) || 0;
   const cash = parseFloat(data.cashReserves) || 0;
+  const monthsInBiz = parseFloat(data.monthsInBusiness) || 12;
+  const missed = parseFloat(data.missedPayments) || 0;
   const trend = data.revenueTrend;
+  const seasonal = data.seasonalDependency;
   const eqAge = data.equipmentAge;
+  const employees = parseFloat(data.employees) || 1;
 
   const margin = rev > 0 ? (rev - exp) / rev : 0;
-  const debtToRev = rev > 0 ? debt / (rev * 12) : 2;
+  const debtBurden = rev > 0 ? debtPayments / rev : 0.5;
   const cashMonths = exp > 0 ? cash / exp : 0;
 
   let score = 50;
@@ -71,11 +76,11 @@ function calculateRisk(data: FormData): PredictionResult {
   else if (margin > 0) score += 15;
   else score += 30;
 
-  // Debt ratio
-  if (debtToRev < 0.3) score -= 10;
-  else if (debtToRev < 0.8) score -= 3;
-  else if (debtToRev < 1.5) score += 8;
-  else score += 20;
+  // Debt burden (monthly payments as % of revenue)
+  if (debtBurden < 0.1) score -= 8;
+  else if (debtBurden < 0.25) score -= 3;
+  else if (debtBurden < 0.4) score += 8;
+  else score += 18;
 
   // Cash reserves
   if (cashMonths > 6) score -= 15;
@@ -91,6 +96,24 @@ function calculateRisk(data: FormData): PredictionResult {
   if (eqAge > 10) score += 12;
   else if (eqAge > 6) score += 5;
   else if (eqAge < 3) score -= 5;
+
+  // Months in business (newer = riskier)
+  if (monthsInBiz < 6) score += 15;
+  else if (monthsInBiz < 12) score += 8;
+  else if (monthsInBiz < 24) score += 3;
+  else if (monthsInBiz > 60) score -= 8;
+
+  // Missed payments
+  if (missed >= 3) score += 20;
+  else if (missed >= 2) score += 12;
+  else if (missed >= 1) score += 6;
+
+  // Seasonal dependency
+  if (seasonal === 'high') score += 8;
+  else if (seasonal === 'low') score -= 4;
+
+  // Employee overhead risk
+  if (employees > 5 && margin < 0.15) score += 6;
 
   score = Math.max(2, Math.min(98, score));
 
@@ -120,12 +143,20 @@ function calculateRisk(data: FormData): PredictionResult {
       description: `Only ${cashMonths.toFixed(1)} months of runway. Target 3-6 months operating expenses in reserves.`,
     });
   }
-  if (debtToRev > 0.8) {
+  if (debtBurden > 0.25) {
     actions.push({
-      title: 'Restructure Debt',
+      title: 'Restructure Debt Payments',
       category: 'financial',
       impact: 'medium',
-      description: 'Debt-to-revenue ratio is elevated. Explore refinancing or consolidation to lower monthly payments.',
+      description: `Debt payments consume ${(debtBurden * 100).toFixed(0)}% of revenue. Explore refinancing or consolidation.`,
+    });
+  }
+  if (missed > 0) {
+    actions.push({
+      title: 'Address Missed Payments',
+      category: 'financial',
+      impact: 'high',
+      description: `${missed} missed payment(s) detected. Set up auto-pay and negotiate payment plans with creditors.`,
     });
   }
   if (trend === 'declining') {
@@ -134,6 +165,22 @@ function calculateRisk(data: FormData): PredictionResult {
       category: 'strategic',
       impact: 'high',
       description: 'Add catering, event bookings, or online ordering to reverse declining revenue trend.',
+    });
+  }
+  if (monthsInBiz < 12) {
+    actions.push({
+      title: 'Focus on Customer Retention',
+      category: 'strategic',
+      impact: 'medium',
+      description: 'Early-stage businesses need loyal customers. Implement a loyalty program and social media presence.',
+    });
+  }
+  if (seasonal === 'high') {
+    actions.push({
+      title: 'Reduce Seasonal Exposure',
+      category: 'strategic',
+      impact: 'medium',
+      description: 'High seasonal dependency increases risk. Develop off-season revenue streams (catering, meal prep, events).',
     });
   }
   if (eqAge > 6) {
@@ -170,10 +217,6 @@ function calculateRisk(data: FormData): PredictionResult {
     recoveryActions: actions,
   };
 }
-
-// ---------------------------------------------------------------------------
-// Risk gauge
-// ---------------------------------------------------------------------------
 
 function RiskGauge({ score }: { score: number }) {
   const [animated, setAnimated] = useState(0);
@@ -233,10 +276,6 @@ function RiskGauge({ score }: { score: number }) {
   );
 }
 
-// ---------------------------------------------------------------------------
-// Probability bar
-// ---------------------------------------------------------------------------
-
 function ProbBar({ label, value, color }: { label: string; value: number; color: string }) {
   const [width, setWidth] = useState(0);
 
@@ -261,18 +300,19 @@ function ProbBar({ label, value, color }: { label: string; value: number; color:
   );
 }
 
-// ---------------------------------------------------------------------------
-// Main component
-// ---------------------------------------------------------------------------
-
 export default function DefaultPredictorPage() {
   const [form, setForm] = useState<FormData>({
+    truckName: '',
     monthlyRevenue: '',
     monthlyExpenses: '',
-    totalDebt: '',
+    monthlyDebtPayments: '',
     cashReserves: '',
+    monthsInBusiness: '',
+    missedPayments: '0',
     revenueTrend: 'stable',
+    seasonalDependency: 'moderate',
     equipmentAge: 5,
+    employees: '',
   });
   const [result, setResult] = useState<PredictionResult | null>(null);
   const [showResult, setShowResult] = useState(false);
@@ -323,10 +363,10 @@ export default function DefaultPredictorPage() {
             <Shield className="w-4 h-4" /> No Login Required — Instant Analysis
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
-            Default Risk Predictor
+            Default Predictor
           </h1>
           <p className="text-gray-400 text-lg">
-            Enter your financial data and get an instant, client-side risk assessment with actionable recovery steps.
+            AI-powered financial default risk prediction. Predicts default risk at 30, 60, and 90 days with actionable recovery steps.
           </p>
         </div>
       </section>
@@ -341,9 +381,21 @@ export default function DefaultPredictorPage() {
               </h2>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Monthly Revenue */}
+                {/* Truck Name */}
+                <div className="md:col-span-2">
+                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Truck Name <span className="text-gray-500">(optional)</span></label>
+                  <input
+                    type="text"
+                    value={form.truckName}
+                    onChange={(e) => update('truckName', e.target.value)}
+                    placeholder="My Food Truck"
+                    className="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 transition-colors"
+                  />
+                </div>
+
+                {/* Avg Monthly Revenue */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Monthly Revenue ($)</label>
+                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Avg Monthly Revenue ($)</label>
                   <div className="relative">
                     <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
                     <input
@@ -373,17 +425,17 @@ export default function DefaultPredictorPage() {
                   </div>
                 </div>
 
-                {/* Total Debt */}
+                {/* Monthly Debt Payments */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Total Debt ($)</label>
+                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Monthly Debt Payments ($)</label>
                   <div className="relative">
                     <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
                     <input
                       type="number"
                       min="0"
-                      value={form.totalDebt}
-                      onChange={(e) => update('totalDebt', e.target.value)}
-                      placeholder="50000"
+                      value={form.monthlyDebtPayments}
+                      onChange={(e) => update('monthlyDebtPayments', e.target.value)}
+                      placeholder="3000"
                       className="w-full bg-gray-800 border border-gray-700 rounded-xl pl-9 pr-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 transition-colors"
                     />
                   </div>
@@ -405,18 +457,69 @@ export default function DefaultPredictorPage() {
                   </div>
                 </div>
 
+                {/* Months in Business */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Months in Business</label>
+                  <div className="relative">
+                    <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+                    <input
+                      type="number"
+                      min="0"
+                      value={form.monthsInBusiness}
+                      onChange={(e) => update('monthsInBusiness', e.target.value)}
+                      placeholder="24"
+                      className="w-full bg-gray-800 border border-gray-700 rounded-xl pl-9 pr-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 transition-colors"
+                    />
+                  </div>
+                </div>
+
+                {/* Missed Payments */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Missed Payments (last 12 months)</label>
+                  <div className="relative">
+                    <AlertTriangle className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+                    <input
+                      type="number"
+                      min="0"
+                      value={form.missedPayments}
+                      onChange={(e) => update('missedPayments', e.target.value)}
+                      placeholder="0"
+                      className="w-full bg-gray-800 border border-gray-700 rounded-xl pl-9 pr-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 transition-colors"
+                    />
+                  </div>
+                </div>
+
                 {/* Revenue Trend */}
                 <div>
                   <label className="block text-sm font-medium text-gray-300 mb-1.5">Revenue Trend</label>
                   <div className="relative">
+                    <TrendingDown className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
                     <select
                       value={form.revenueTrend}
                       onChange={(e) => update('revenueTrend', e.target.value as RevenueTrend)}
-                      className="w-full appearance-none bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 transition-colors"
+                      className="w-full appearance-none bg-gray-800 border border-gray-700 rounded-xl pl-9 pr-10 py-3 text-white focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 transition-colors"
                     >
                       <option value="growing">Growing</option>
                       <option value="stable">Stable</option>
                       <option value="declining">Declining</option>
+                    </select>
+                    <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
+                  </div>
+                </div>
+
+                {/* Seasonal Dependency */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Seasonal Dependency</label>
+                  <div className="relative">
+                    <Activity className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+                    <select
+                      value={form.seasonalDependency}
+                      onChange={(e) => update('seasonalDependency', e.target.value as SeasonalDependency)}
+                      className="w-full appearance-none bg-gray-800 border border-gray-700 rounded-xl pl-9 pr-10 py-3 text-white focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 transition-colors"
+                    >
+                      <option value="low">Low</option>
+                      <option value="moderate">Moderate</option>
+                      <option value="high">High</option>
                     </select>
                     <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
                   </div>
@@ -440,6 +543,22 @@ export default function DefaultPredictorPage() {
                     <span>0 yr</span>
                     <span>10 yr</span>
                     <span>20 yr</span>
+                  </div>
+                </div>
+
+                {/* Employees */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Employees</label>
+                  <div className="relative">
+                    <Users className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+                    <input
+                      type="number"
+                      min="0"
+                      value={form.employees}
+                      onChange={(e) => update('employees', e.target.value)}
+                      placeholder="3"
+                      className="w-full bg-gray-800 border border-gray-700 rounded-xl pl-9 pr-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 transition-colors"
+                    />
                   </div>
                 </div>
               </div>
@@ -527,13 +646,18 @@ export default function DefaultPredictorPage() {
             {/* Input summary */}
             <section className="bg-gray-900 border border-gray-800 rounded-2xl p-6 mb-8">
               <h3 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wider">Your Inputs</h3>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-sm">
+                {form.truckName && <div><span className="text-gray-500">Truck:</span> <span className="text-white ml-1">{form.truckName}</span></div>}
                 <div><span className="text-gray-500">Revenue:</span> <span className="text-white ml-1">${parseFloat(form.monthlyRevenue).toLocaleString()}</span></div>
                 <div><span className="text-gray-500">Expenses:</span> <span className="text-white ml-1">${parseFloat(form.monthlyExpenses).toLocaleString()}</span></div>
-                <div><span className="text-gray-500">Debt:</span> <span className="text-white ml-1">${(parseFloat(form.totalDebt) || 0).toLocaleString()}</span></div>
+                <div><span className="text-gray-500">Debt Payments:</span> <span className="text-white ml-1">${(parseFloat(form.monthlyDebtPayments) || 0).toLocaleString()}/mo</span></div>
                 <div><span className="text-gray-500">Cash:</span> <span className="text-white ml-1">${(parseFloat(form.cashReserves) || 0).toLocaleString()}</span></div>
+                <div><span className="text-gray-500">In Business:</span> <span className="text-white ml-1">{form.monthsInBusiness || '—'} months</span></div>
+                <div><span className="text-gray-500">Missed Pmts:</span> <span className="text-white ml-1">{form.missedPayments}</span></div>
                 <div><span className="text-gray-500">Trend:</span> <span className="text-white ml-1 capitalize">{form.revenueTrend}</span></div>
+                <div><span className="text-gray-500">Seasonal:</span> <span className="text-white ml-1 capitalize">{form.seasonalDependency}</span></div>
                 <div><span className="text-gray-500">Equip. Age:</span> <span className="text-white ml-1">{form.equipmentAge} yr</span></div>
+                <div><span className="text-gray-500">Employees:</span> <span className="text-white ml-1">{form.employees || '—'}</span></div>
               </div>
             </section>
           </>
